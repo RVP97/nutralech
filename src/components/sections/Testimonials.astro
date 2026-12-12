@@ -25,41 +25,74 @@ const testimonials = [
 	},
 ];
 ---
-<section class="py-24 bg-[oklch(97.5%_0.008_12)]">
-	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="max-w-2xl">
-			<p class="text-sm font-medium tracking-wide uppercase text-[#B5404F]">Testimonios</p>
-			<h2 class="mt-3 font-serif text-3xl font-medium tracking-tight text-[oklch(18%_0.005_12)] sm:text-4xl">
-				Lo que dicen mis pacientes
-			</h2>
+<section class="relative overflow-hidden bg-[#171210] py-24 text-[#FAF5EE] sm:py-28">
+	{/* Subtle warm candlelight ambient glow echoing Board 5 */}
+	<div
+		aria-hidden="true"
+		class="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[780px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(218,95,111,0.09),transparent)]"
+	></div>
+
+	<div class="relative mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-14">
+		<div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+			<div>
+				<p class="text-[11px] font-medium tracking-[0.2em] uppercase text-[#E98A97]">
+					Historias reales · +780K comunidad
+				</p>
+				<h2
+					class="mt-3 font-serif text-4xl font-normal tracking-[-0.025em] text-[#FAF5EE] sm:text-5xl lg:text-[3.4rem]"
+					style="line-height: 1.06;"
+				>
+					Lo que dicen mis pacientes.
+				</h2>
+			</div>
+
+			<div class="inline-flex w-fit items-center gap-2.5 rounded-full border border-[#FAF5EE]/14 bg-[#221B18]/80 px-4 py-2 text-xs text-[#DED3C8]">
+				<span>Pacientes en 6 continentes</span>
+				<span aria-hidden="true" class="text-[#C54B5B]">·</span>
+				<span>Sin dietas restrictivas</span>
+			</div>
 		</div>
 
-		<div class="mt-14 grid gap-6 md:grid-cols-3">
+		<div class="mt-14 grid gap-6 md:grid-cols-3 lg:gap-7">
 			{
 				testimonials.map((testimonial) => (
-					<figure class="rounded-2xl bg-white p-8 transition-shadow duration-200 hover:shadow-md">
-						<blockquote class="text-[15px] leading-relaxed text-[oklch(35%_0.005_12)]">"{testimonial.quote}"</blockquote>
-						<figcaption class="mt-6 flex items-center gap-3">
-							<div class="relative h-10 w-10 shrink-0 overflow-hidden rounded-full">
-								<Picture src={testimonial.image} alt={testimonial.name} width={40} height={40} class="h-10 w-10 object-cover" />
+					<figure class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#FAF5EE]/12 bg-gradient-to-b from-[#231C19]/92 to-[#1B1513]/96 p-8 shadow-[0_24px_60px_-34px_rgba(0,0,0,0.75)] transition-colors duration-300 hover:border-[#E98A97]/35 sm:p-9">
+						{/* Delicate top warm rim highlight */}
+						<div
+							aria-hidden="true"
+							class="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#F6DFC7]/45 to-transparent"
+						></div>
+
+						<div>
+							<span
+								aria-hidden="true"
+								class="block font-serif text-6xl leading-none text-[#C54B5B] select-none"
+							>
+								“
+							</span>
+							<blockquote class="-mt-2 font-serif text-[18px] leading-[1.6] text-[#F2EAE1] sm:text-[19px]">
+								{testimonial.quote}
+							</blockquote>
+						</div>
+
+						<figcaption class="mt-8 flex items-center gap-3.5 border-t border-[#FAF5EE]/12 pt-5">
+							<div class="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[#FAF5EE]/18">
+								<Picture
+									src={testimonial.image}
+									alt={testimonial.name}
+									width={44}
+									height={44}
+									class="h-11 w-11 object-cover"
+								/>
 							</div>
 							<div>
-								<div class="text-sm font-medium text-[oklch(22%_0.005_12)]">{testimonial.name}</div>
-								<div class="text-xs text-[oklch(48%_0.01_12)]">{testimonial.handle}</div>
+								<div class="text-sm font-medium text-[#FAF5EE]">{testimonial.name}</div>
+								<div class="text-xs text-[#E099A3]">{testimonial.handle}</div>
 							</div>
 						</figcaption>
 					</figure>
 				))
 			}
-		</div>
-
-		<div class="mt-12 text-center">
-			<a
-				href="#precios"
-				class="inline-flex h-12 items-center justify-center rounded-full bg-[#C54B5B] px-8 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#C54B5B]"
-			>
-				Ver plan a distancia
-			</a>
 		</div>
 	</div>
 </section>

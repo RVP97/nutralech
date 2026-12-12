@@ -1,15 +1,42 @@
 ---
-import { Check, Copy, X } from "@lucide/astro";
+import { ArrowRight, Check, Copy, X } from "@lucide/astro";
 import { PLANS } from "@/lib/plans";
 import { WA_LINK } from "@/lib/site";
 
+const steps = [
+	{
+		num: "01",
+		title: "Llenas tu documento",
+		image: "/images/sections/step-01-documento.webp",
+		alt: "Cuaderno de lino Nutralech y pluma dorada sobre travertino soleado",
+		description:
+			"Al contratar recibes un cuestionario detallado sobre tus objetivos, rutina, actividad física, horarios y gustos.",
+	},
+	{
+		num: "02",
+		title: "Elaboro tu plan a medida",
+		image: "/images/sections/step-02-plan.webp",
+		alt: "Guía impresa de plan nutricional personalizado con higos frescos sobre piedra travertino",
+		description:
+			"En 5 a 7 días hábiles recibes tu guía con sistema de equivalencias, menú ejemplo y estrategias para comer fuera.",
+	},
+	{
+		num: "03",
+		title: "Acompañamiento real",
+		image: "/images/sections/step-03-acompanamiento.webp",
+		alt: "Taza artesanal de café y teléfono con seguimiento personalizado por WhatsApp",
+		description:
+			"Me escribes por WhatsApp cuando tengas dudas del plan y puedes actualizarlo cuando cambien tus metas.",
+	},
+];
+
 const sharedFeatures = [
-	"Plan de alimentación personalizado.",
-	"Sistema de equivalencias para que puedas variar tus alimentos y no depender de un menú rígido.",
-	"Una opción de menú ejemplo para ayudarte a visualizar cómo organizar tus comidas.",
-	"Recomendaciones personalizadas de acuerdo con tus hábitos y objetivos.",
-	"Opciones y estrategias para cuando comes fuera de casa.",
-	"Recomendaciones prácticas para que puedas adaptar el plan a tu rutina y estilo de vida.",
+	"Plan de alimentación 100% personalizado.",
+	"Sistema de equivalencias para variar tus alimentos sin un menú rígido.",
+	"Menú ejemplo para visualizar cómo organizar tus comidas.",
+	"Recomendaciones personalizadas según tus hábitos y objetivos.",
+	"Estrategias prácticas para cuando comes fuera de casa.",
+	"Guía realista adaptada a tu rutina y estilo de vida.",
 ];
 
 const bank = [
@@ -19,161 +46,208 @@ const bank = [
 	{ label: "CLABE", value: "0121 8001 5938 272395", copyValue: "012180015938272395" },
 ];
 const dialogClass =
-	"fixed m-auto rounded-xl border bg-background p-6 shadow-lg backdrop:bg-black/80 open:flex open:flex-col";
+	"fixed m-auto rounded-2xl border border-[#E5DDD2] bg-[#FCFBF9] p-6 shadow-2xl backdrop:bg-black/75 open:flex open:flex-col";
 ---
 <dialog id="checkout-dialog" aria-labelledby="checkout-title" class={`${dialogClass} w-[95vw] max-w-[95vw] sm:max-w-[90vw] h-[90vh] max-h-[90vh]`}>
 	<div class="flex shrink-0 items-center justify-between">
-		<h2 id="checkout-title" class="text-lg font-semibold leading-none tracking-tight text-[oklch(18%_0.005_12)]">Completar pago</h2>
-		<button type="button" data-dialog-close class="flex h-8 w-8 items-center justify-center rounded-sm opacity-70 transition-opacity hover:opacity-100" aria-label="Cerrar">
+		<h2 id="checkout-title" class="text-lg font-medium tracking-tight text-[#1C1615]">Completar pago</h2>
+		<button type="button" data-dialog-close class="flex h-8 w-8 items-center justify-center rounded-full text-[#574E4A] transition-colors hover:bg-[#F0EAE2]" aria-label="Cerrar">
 			<X class="h-4 w-4" />
 		</button>
 	</div>
 	<div class="mt-4 flex-1 overflow-y-auto" data-checkout-mount>
 		<div data-checkout-loading class="flex h-full w-full items-center justify-center">
-			<div class="h-6 w-6 animate-spin rounded-full border-2 border-[oklch(85%_0.01_12)] border-t-[#DA5F6F]"></div>
+			<div class="h-6 w-6 animate-spin rounded-full border-2 border-[#E5DDD2] border-t-[#C54B5B]"></div>
 		</div>
 	</div>
 </dialog>
 
-<section id="precios" class="py-24 bg-white">
-	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="text-center mb-6">
-			<p class="text-sm font-medium tracking-wide uppercase text-[#B5404F]">Precios</p>
-			<h2 class="mt-3 font-serif text-3xl font-medium tracking-tight text-[oklch(18%_0.005_12)] sm:text-4xl lg:text-5xl">Plan a distancia</h2>
-			<p class="mt-4 text-base text-[oklch(50%_0.01_12)] max-w-2xl mx-auto leading-relaxed">
-				Recibe un plan de alimentación 100% personalizado, diseñado de acuerdo con tus objetivos, hábitos, estilo de vida y rutina, sin necesidad de realizar una consulta presencial.
+<section id="precios" class="bg-[#F6F1EA]">
+	{/* Top half: Board 2 sunlit editorial 3-step vignettes */}
+	<div class="mx-auto max-w-[1440px] px-5 pt-24 pb-20 sm:px-10 sm:pt-28 lg:px-14">
+		<div class="mx-auto max-w-2xl text-center">
+			<h2 class="font-serif text-3xl font-normal tracking-[-0.025em] text-[#1C1615] sm:text-5xl lg:text-[3.4rem]" style="line-height: 1.06;">
+				Plan a distancia, <em class="italic">a tu ritmo.</em>
+			</h2>
+			<p class="mt-4 text-base leading-relaxed text-[#574E4A] sm:text-[17px]">
+				Sin consultas presenciales ni cuadrar horarios. Nutrición clínica y personalizada desde donde estés, sin prisas ni restricciones.
 			</p>
 		</div>
 
-		<div class="mx-auto mb-12 max-w-2xl rounded-2xl border border-[oklch(92%_0.005_12)] bg-[oklch(98.5%_0.005_12)] px-6 py-5 text-left">
-			<p class="text-sm font-medium text-[oklch(18%_0.005_12)]">¿Cómo funciona?</p>
-			<p class="mt-2 text-sm leading-relaxed text-[oklch(45%_0.01_12)]">
-				Al contratar tu plan recibirás un documento que deberás llenar con información sobre ti: tus datos, objetivos, hábitos de alimentación, rutina, actividad física, estilo de vida, horarios, gustos y preferencias. Con base en toda esta información elaboraré un plan de alimentación completamente personalizado y adaptado a tu día a día.
-			</p>
-			<p class="mt-3 text-sm font-medium text-[oklch(30%_0.005_12)]">
-				Entrega aproximada: 5–7 días hábiles después de recibir tu documento completo.
-			</p>
-		</div>
-
-		<div class="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
+		<div class="mx-auto mt-14 grid max-w-6xl gap-8 md:grid-cols-3 lg:gap-10">
 			{
-				PLANS.map((plan) => (
-					<div
-						class:list={[
-							"relative flex flex-col rounded-2xl border p-8 transition-shadow duration-200",
-							plan.popular
-								? "border-[#DA5F6F]/30 bg-[oklch(98.5%_0.01_12)] shadow-sm"
-								: "border-[oklch(92%_0.005_12)] bg-white hover:shadow-sm",
-						]}
-					>
-						{plan.popular && (
-							<span class="absolute -top-3 left-6 rounded-full bg-[#C54B5B] px-3.5 py-1 text-xs font-medium text-white">
-								Más popular
-							</span>
-						)}
-
-						<p class="text-xs font-medium uppercase tracking-wide text-[#B5404F]">{plan.badge}</p>
-						<h3 class="mt-1 text-lg font-medium text-[oklch(18%_0.005_12)]">{plan.name}</h3>
-						<p class="mt-2 text-sm leading-relaxed text-[oklch(50%_0.01_12)]">{plan.description}</p>
-
-						<div class="mt-6 flex items-baseline gap-2">
-							<span class="text-3xl font-semibold tabular-nums text-[oklch(18%_0.005_12)]">${plan.price}</span>
-							<span class="text-sm text-[oklch(48%_0.01_12)]">MXN</span>
+				steps.map((step) => (
+					<article class="group flex flex-col">
+						<div class="mb-3.5 flex items-baseline gap-2">
+							<span class="font-serif text-sm text-[#B5404F] tabular-nums">{step.num}</span>
+							<span aria-hidden="true" class="text-[#C7BBAE]">·</span>
+							<h3 class="font-serif text-xl font-normal text-[#1C1615]">{step.title}</h3>
 						</div>
-
-						<ul class="mt-8 flex-1 space-y-3">
-							{sharedFeatures.map((feature) => (
-								<li class="flex items-start gap-2.5">
-									<Check class="mt-0.5 h-4 w-4 shrink-0 text-[#B5404F]" />
-									<span class="text-sm leading-relaxed text-[oklch(35%_0.005_12)]">{feature}</span>
-								</li>
-							))}
-						</ul>
-
-						<button
-							type="button"
-							data-checkout={plan.priceId}
-							class:list={[
-								"mt-8 flex h-12 w-full items-center justify-center rounded-full text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2",
-								plan.popular
-									? "bg-[#C54B5B] text-white hover:bg-[#C54B5B] focus-visible:outline-[#DA5F6F]"
-									: "bg-[oklch(18%_0.005_12)] text-white hover:bg-[oklch(25%_0.005_12)] focus-visible:outline-[oklch(18%_0.005_12)]",
-							]}
-						>
-							{plan.popular ? "Empezar plan inicial" : "Actualizar mi plan"}
-						</button>
-					</div>
+						<div class="overflow-hidden rounded-2xl border border-[#E3D9CD] bg-[#EAE2D7] shadow-[0_20px_50px_-34px_rgba(28,22,21,0.3)]">
+							<img
+								src={step.image}
+								alt={step.alt}
+								width="1080"
+								height="675"
+								loading="lazy"
+								decoding="async"
+								class="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+							/>
+						</div>
+						<p class="mt-4 text-sm leading-relaxed text-[#5E544F]">{step.description}</p>
+					</article>
 				))
 			}
 		</div>
+	</div>
 
-		<p class="mt-10 mx-auto max-w-2xl text-center text-sm leading-relaxed text-[oklch(50%_0.01_12)]">
-			La idea no es darte una dieta genérica, sino crear una guía que puedas aplicar de manera realista en tu día a día y que se adapte a ti.
-		</p>
+	{/* Bottom half: Sculptural Espresso (Recomendado) vs Ivory Linen conversion cards */}
+	<div class="border-t border-[#E6DDD2] bg-[#FCFBF9] py-20 sm:py-24">
+		<div class="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-14">
+			<div class="mx-auto grid max-w-4xl gap-6 md:grid-cols-2 lg:gap-8">
+				{
+					PLANS.map((plan) => (
+						<div
+							class:list={[
+								"relative flex flex-col rounded-[24px] p-8 transition-all duration-300 sm:p-10",
+								plan.popular
+									? "border border-[#C54B5B]/55 bg-[#171211] text-[#FAF5EE] shadow-[0_32px_70px_-32px_rgba(23,18,17,0.58)] ring-1 ring-[#C54B5B]/25"
+									: "border border-[#E5DDD2] bg-[#FCFBF9] text-[#1C1615] shadow-[0_24px_60px_-36px_rgba(28,22,21,0.16)] hover:border-[#D6CBBF]",
+							]}
+						>
+							<div class="flex items-center justify-between gap-2">
+								<h3 class:list={["font-serif text-2xl font-normal sm:text-[26px]", plan.popular ? "text-[#FAF5EE]" : "text-[#1C1615]"]}>
+									{plan.name}
+								</h3>
+								{plan.popular ? (
+									<span class="rounded-full bg-[#C54B5B] px-3 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase text-[#FAF7F2]">
+										Recomendado
+									</span>
+								) : (
+									<span class="text-[10px] font-medium tracking-[0.14em] uppercase text-[#8A7D76]">
+										{plan.badge}
+									</span>
+								)}
+							</div>
 
-		<div class="mt-16 flex flex-col items-center gap-4">
-			<p class="text-xs font-medium tracking-wide uppercase text-[oklch(48%_0.005_12)]">Métodos de pago</p>
-			<div class="flex items-center gap-6">
-				<img src="/images/logos/visa.svg" alt="Visa" width="48" height="24" loading="lazy" class="h-6 w-auto object-contain opacity-60" />
-				<img src="/images/logos/mastercard.svg" alt="Mastercard" width="48" height="24" loading="lazy" class="h-6 w-auto object-contain opacity-60" />
-				<img src="/images/logos/amex.svg" alt="American Express" width="48" height="24" loading="lazy" class="h-8 w-auto object-contain opacity-60" />
-				<img src="/images/logos/oxxo-logo.svg" alt="OXXO" width="48" height="24" loading="lazy" class="h-6 w-auto object-contain opacity-60" />
+							<div class:list={["mt-5 flex items-baseline gap-2.5 border-b pb-6", plan.popular ? "border-[#FAF5EE]/12" : "border-[#EAE2D9]"]}>
+								<span class:list={["font-serif text-4xl font-normal tabular-nums sm:text-[2.75rem]", plan.popular ? "text-[#FAF5EE]" : "text-[#1C1615]"]}>
+									${plan.price}
+								</span>
+								<span class:list={["text-xs font-medium tracking-[0.12em] uppercase", plan.popular ? "text-[#C5B8AC]" : "text-[#7A6F69]"]}>
+									MXN · pago único
+								</span>
+							</div>
+
+							<p class:list={["mt-5 text-sm leading-relaxed", plan.popular ? "text-[#D4C9BE]" : "text-[#5E544F]"]}>
+								{plan.description}
+							</p>
+
+							<ul class="mt-6 flex-1 space-y-3">
+								{sharedFeatures.map((feature) => (
+									<li class="flex items-start gap-2.5">
+										<Check class:list={["mt-0.5 h-4 w-4 shrink-0", plan.popular ? "text-[#E98A97]" : "text-[#B5404F]"]} />
+										<span class:list={["text-sm leading-relaxed", plan.popular ? "text-[#EDE5DC]" : "text-[#3F3633]"]}>
+											{feature}
+										</span>
+									</li>
+								))}
+							</ul>
+
+							<button
+								type="button"
+								data-checkout={plan.priceId}
+								class:list={[
+									"mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2",
+									plan.popular
+										? "bg-[#C54B5B] text-[#FAF7F2] shadow-[0_14px_30px_-12px_rgba(197,75,91,0.65)] hover:bg-[#AD3E4D] focus-visible:outline-[#C54B5B]"
+										: "bg-[#171211] text-[#FAF7F2] hover:bg-[#2D2422] focus-visible:outline-[#171211]",
+								]}
+							>
+								<span>{plan.popular ? "Empezar mi plan inicial" : "Actualizar mi plan"}</span>
+								<ArrowRight class="h-4 w-4" />
+							</button>
+
+							{plan.popular ? (
+								<button
+									type="button"
+									data-dialog-open="transfer-dialog"
+									class="mt-3.5 text-center text-xs text-[#BFB3A7] transition-colors hover:text-[#FAF5EE]"
+								>
+									o pagar por transferencia SPEI
+								</button>
+							) : (
+								<p class="mt-3.5 text-center text-xs text-[#7D716A]">
+									Disponible para pacientes con plan inicial previo
+								</p>
+							)}
+						</div>
+					))
+				}
 			</div>
 
-			<button
-				type="button"
-				data-dialog-open="transfer-dialog"
-				class="mt-1 inline-flex items-center gap-2 text-sm text-[oklch(50%_0.01_12)] underline underline-offset-4 decoration-[oklch(85%_0.005_12)] transition-colors duration-200 hover:text-[#B5404F] hover:decoration-[#DA5F6F]/30"
-			>
-				<img src="/images/logos/spei.svg" alt="" width="20" height="20" loading="lazy" class="h-4 w-auto object-contain" />
-				Ver datos para transferencia
-			</button>
+			{/* Payment methods & SPEI dialog */}
+			<div class="mt-14 flex flex-col items-center gap-4">
+				<p class="text-[11px] font-medium tracking-[0.14em] uppercase text-[#7C716B]">Métodos de pago seguros</p>
+				<div class="flex items-center gap-6">
+					<img src="/images/logos/visa.svg" alt="Visa" width="48" height="24" loading="lazy" class="h-6 w-auto object-contain opacity-65" />
+					<img src="/images/logos/mastercard.svg" alt="Mastercard" width="48" height="24" loading="lazy" class="h-6 w-auto object-contain opacity-65" />
+					<img src="/images/logos/amex.svg" alt="American Express" width="48" height="24" loading="lazy" class="h-8 w-auto object-contain opacity-65" />
+					<img src="/images/logos/oxxo-logo.svg" alt="OXXO" width="48" height="24" loading="lazy" class="h-6 w-auto object-contain opacity-65" />
+				</div>
 
-			<dialog id="transfer-dialog" aria-labelledby="transfer-title" class={`${dialogClass} w-full max-w-[calc(100%-2rem)] sm:max-w-md`}>
-				<div class="flex items-center justify-between">
-					<h2 id="transfer-title" class="text-lg font-semibold leading-none tracking-tight text-[oklch(18%_0.005_12)]">Transferencia bancaria</h2>
-					<button type="button" data-dialog-close class="flex h-8 w-8 items-center justify-center rounded-sm opacity-70 transition-opacity hover:opacity-100" aria-label="Cerrar">
-						<X class="h-4 w-4" />
-					</button>
-				</div>
-				<div class="space-y-4 pt-6">
-					<div class="space-y-3">
-						{
-							bank.map((item) => (
-								<div class="flex items-center justify-between gap-2 rounded-lg bg-[oklch(97.5%_0.005_12)] px-4 py-3">
-									<div class="text-sm">
-										<span class="text-[oklch(45%_0.01_12)]">{item.label}: </span>
-										<span class="font-medium text-[oklch(22%_0.005_12)]">{item.value}</span>
-									</div>
-									<button
-										type="button"
-										data-copy={item.copyValue}
-										aria-label={`Copiar ${item.label.toLowerCase()}`}
-										class="inline-flex h-8 shrink-0 items-center gap-1 rounded-md px-3 text-[oklch(45%_0.01_12)] transition-colors hover:bg-accent hover:text-[#B5404F]"
-									>
-										<Copy class="h-3.5 w-3.5" />
-										<span class="text-xs" data-copy-label>Copiar</span>
-									</button>
-								</div>
-							))
-						}
+				<button
+					type="button"
+					data-dialog-open="transfer-dialog"
+					class="mt-1 inline-flex items-center gap-2 text-sm text-[#5E544F] transition-colors duration-200 hover:text-[#B5404F]"
+				>
+					<img src="/images/logos/spei.svg" alt="" width="20" height="20" loading="lazy" class="h-4 w-auto object-contain" />
+					<span>Ver datos para transferencia SPEI</span>
+				</button>
+
+				<dialog id="transfer-dialog" aria-labelledby="transfer-title" class={`${dialogClass} w-full max-w-[calc(100%-2rem)] sm:max-w-md`}>
+					<div class="flex items-center justify-between">
+						<h2 id="transfer-title" class="font-serif text-xl font-normal text-[#1C1615]">Transferencia bancaria</h2>
+						<button type="button" data-dialog-close class="flex h-8 w-8 items-center justify-center rounded-full text-[#574E4A] transition-colors hover:bg-[#F0EAE2]" aria-label="Cerrar">
+							<X class="h-4 w-4" />
+						</button>
 					</div>
-					<p class="text-sm leading-relaxed text-[oklch(45%_0.01_12)]">
-						Envía el comprobante a{" "}
-						<a href="mailto:pagos@nutralech.com" class="font-medium text-[oklch(22%_0.005_12)] hover:text-[#B5404F]">pagos@nutralech.com</a>{" "}
-						o por WhatsApp al{" "}
-						<a href={WA_LINK} class="font-medium text-[oklch(22%_0.005_12)] hover:text-[#B5404F]">+52 744 346 8252</a>
-					</p>
-				</div>
-			</dialog>
+					<div class="space-y-4 pt-6">
+						<div class="space-y-2.5">
+							{
+								bank.map((item) => (
+									<div class="flex items-center justify-between gap-2 rounded-xl bg-[#F4EFE8] px-4 py-3">
+										<div class="text-sm">
+											<span class="text-[#6F645E]">{item.label}: </span>
+											<span class="font-medium text-[#1C1615]">{item.value}</span>
+										</div>
+										<button
+											type="button"
+											data-copy={item.copyValue}
+											aria-label={`Copiar ${item.label.toLowerCase()}`}
+											class="inline-flex h-8 shrink-0 items-center gap-1 rounded-md px-3 text-[#5E544F] transition-colors hover:bg-white hover:text-[#B5404F]"
+										>
+											<Copy class="h-3.5 w-3.5" />
+											<span class="text-xs" data-copy-label>Copiar</span>
+										</button>
+									</div>
+								))
+							}
+						</div>
+						<p class="text-sm leading-relaxed text-[#5E544F]">
+							Envía el comprobante a{" "}
+							<a href="mailto:pagos@nutralech.com" class="font-medium text-[#1C1615] hover:text-[#B5404F]">pagos@nutralech.com</a>{" "}
+							o por WhatsApp al{" "}
+							<a href={WA_LINK} class="font-medium text-[#1C1615] hover:text-[#B5404F]">+52 744 346 8252</a>
+						</p>
+					</div>
+				</dialog>
+			</div>
 		</div>
 	</div>
 </section>
 
 <script>
-	// Plan buttons open the payment dialog with Stripe's embedded checkout. Stripe.js is not part
-	// of the page: it starts loading when the plans come near the screen or a plan button is
-	// pointed at or focused, so it is usually ready by the click.
 	const preload = () => void import("@/scripts/checkout").then((m) => m.preloadCheckout());
 	const intent = (event: Event) => {
 		if ((event.target as Element | null)?.closest?.("[data-checkout]")) preload();

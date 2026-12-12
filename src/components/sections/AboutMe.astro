@@ -1,100 +1,122 @@
 ---
-import { Apple, Book, Facebook, GraduationCap, Heart, Instagram, Star, Youtube } from "@lucide/astro";
+import { ArrowRight, Facebook, Instagram, Youtube } from "@lucide/astro";
 import TikTok from "@/components/icons/TikTok.astro";
 import Picture from "@/components/Picture.astro";
-import Badge from "@/components/ui/Badge.astro";
-import { buttonClass } from "@/components/ui/button";
-import Card from "@/components/ui/Card.astro";
-import CardContent from "@/components/ui/CardContent.astro";
 
-const expertise = [
-	{ icon: Apple, text: "Nutrición Sostenible" },
-	{ icon: Heart, text: "Bienestar Integral" },
-	{ icon: Book, text: "Educación Nutricional" },
+const pillars = [
+	{
+		num: "01",
+		title: "Nutrición sostenible",
+		description: "Hábitos para toda la vida, sin prohibiciones ni reglas imposibles.",
+	},
+	{
+		num: "02",
+		title: "Evidencia clínica",
+		description: "Ciencia nutricional aplicada a tu salud, objetivos y contexto real.",
+	},
+	{
+		num: "03",
+		title: "Educación práctica",
+		description: "Equivalencias y herramientas reales para comer con libertad cada día.",
+	},
 ];
+
 const socials = [
 	{ href: "https://www.instagram.com/nutralech/", label: "Instagram", icon: Instagram },
-	{ href: "https://www.facebook.com/nutralech/", label: "Facebook", icon: Facebook },
-	{ href: "https://www.youtube.com/@Nutralech", label: "YouTube", icon: Youtube },
 	{ href: "https://www.tiktok.com/@nutralech", label: "TikTok", icon: null },
+	{ href: "https://www.youtube.com/@Nutralech", label: "YouTube", icon: Youtube },
+	{ href: "https://www.facebook.com/nutralech/", label: "Facebook", icon: Facebook },
 ];
 ---
-<section class="py-24 bg-[oklch(97.5%_0.008_12)]">
-	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="max-w-2xl mb-14">
-			<p class="text-sm font-medium tracking-wide uppercase text-[#B5404F]">Conóceme</p>
-			<h2 class="mt-3 font-serif text-3xl font-medium tracking-tight text-[oklch(18%_0.005_12)] sm:text-4xl">Acerca de mí</h2>
-		</div>
+<section class="relative overflow-hidden border-t border-[#E8E0D6] bg-[#FAF7F2] py-24 sm:py-28">
+	{/* Subtle dappled sunlight plaster wash echoing Board 4 */}
+	<img
+		src="/images/sections/hero-plaster-bg.webp"
+		alt=""
+		aria-hidden="true"
+		loading="lazy"
+		decoding="async"
+		class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45"
+	/>
 
-		<div class="grid gap-12 lg:grid-cols-2 items-start">
-			<div class="relative lg:sticky lg:top-24 lg:self-start">
-				<div class="relative aspect-square overflow-hidden rounded-2xl">
-					<Picture src="/images/marialy.webp" alt="Marialy, Nutricionista" fill sizes="(max-width: 1024px) 100vw, 50vw" class="object-cover" />
-					<div class="absolute top-4 left-4 hidden md:flex bg-white rounded-full py-2 px-4 shadow-lg items-center gap-2">
-						<Apple class="w-4 h-4 text-[#B5404F]" />
-						<span class="text-sm font-medium">Nutrióloga Certificada</span>
-					</div>
-					<div class="absolute top-4 right-4 md:right-4 bg-white rounded-full py-2 px-4 shadow-lg flex items-center gap-2">
-						<Heart class="w-4 h-4 text-[#B5404F]" />
-						<span class="text-sm font-medium">Enfoque Integral</span>
-					</div>
-					<div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white rounded-full py-2 px-4 shadow-lg flex items-center gap-2">
-						<Star class="w-4 h-4 text-[#B5404F]" />
-						<span class="text-sm font-medium">780K+ Seguidores</span>
+	<div class="relative mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-14">
+		<div class="grid items-center gap-12 lg:grid-cols-[0.86fr_1.14fr] lg:gap-20">
+			{/* Left: Museum walnut-framed gallery portrait matching Board 4 */}
+			<div class="mx-auto w-full max-w-[490px] lg:mx-0">
+				<div class="rounded-[4px] bg-[#3E3128] p-3 shadow-[0_34px_70px_-34px_rgba(28,22,21,0.42)] sm:p-3.5">
+					<div class="bg-[#F2ECE3] p-4 sm:p-5">
+						<div class="relative aspect-[4/4.6] w-full overflow-hidden bg-[#EAE3DA]">
+							<Picture
+								src="/images/marialy-2.webp"
+								alt="Marialy Alonso, nutrióloga certificada de Nutralech"
+								fill
+								sizes="(max-width: 1024px) 100vw, 44vw"
+								class="object-cover object-top"
+							/>
+						</div>
+						<p class="mt-3.5 text-center text-[11px] font-medium tracking-[0.04em] text-[#4C423D] sm:text-xs">
+							Marialy Alonso · Nutrióloga Certificada · Mención Honorífica Ibero
+						</p>
 					</div>
 				</div>
 			</div>
 
-			<div class="space-y-8">
+			{/* Right: Kinfolk editorial founder narrative */}
+			<div class="max-w-2xl space-y-8">
 				<div>
-					<h3 class="text-3xl font-medium mb-4">Marialy Alonso</h3>
-					<p class="text-xl text-muted-foreground mb-4">Nutrióloga Certificada</p>
-					<div class="flex items-center space-x-2">
-						<GraduationCap class="w-5 h-5 text-[#B5404F]" />
-						<span class="text-sm text-muted-foreground">Universidad Iberoamericana - Mención Honorífica</span>
-					</div>
+					<p class="inline-flex items-center gap-2.5 text-[11px] font-medium tracking-[0.18em] uppercase text-[#B5404F]">
+						<span>Conoce a tu nutrióloga</span>
+						<span aria-hidden="true" class="h-px w-8 bg-[#C54B5B]/45"></span>
+					</p>
+					<h2
+						class="mt-4 font-serif text-4xl font-normal tracking-[-0.025em] text-[#1C1615] sm:text-5xl lg:text-[3.75rem]"
+						style="line-height: 1.04;"
+					>
+						Hola, soy <span class="block">Marialy Alonso.</span>
+					</h2>
 				</div>
 
-				<p class="text-lg text-muted-foreground">
-					Con cientos de pacientes transformados, me dedico a cambiar vidas a través de la nutrición personalizada. Mi enfoque va más allá de las dietas restrictivas; creo en crear hábitos sostenibles que mejoren tu salud y calidad de vida a largo plazo.
-				</p>
-
-				<div class="space-y-4">
-					<h4 class="text-xl font-medium">Áreas de Especialización</h4>
-					<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-						{
-							expertise.map((item) => (
-								<Card>
-									<CardContent class="flex items-center space-x-4 p-4">
-										<item.icon class="w-6 h-6 text-[#B5404F]" />
-										<span class="text-sm font-medium">{item.text}</span>
-									</CardContent>
-								</Card>
-							))
-						}
-					</div>
-				</div>
-
-				<div class="space-y-4">
-					<h4 class="text-xl font-medium">Mi Filosofía</h4>
-					<p class="text-muted-foreground">
-						Creo que la nutrición adecuada es la base de una vida plena y saludable. Mi objetivo es empoderarte con el conocimiento y las herramientas necesarias para hacer elecciones informadas sobre tu alimentación, adaptadas a tu estilo de vida único.
+				<div class="space-y-4 text-base leading-relaxed text-[#433A37] sm:text-[17px]">
+					<p>
+						Con cientos de pacientes acompañados en México y el extranjero y una comunidad de más de 780K personas, creo firmemente en una nutrición que sume en lugar de restar.
+					</p>
+					<p>
+						Mi enfoque va más allá de las dietas restrictivas: combino evidencia clínica con herramientas prácticas para diseñar planes personalizados que se adaptan a tu vida, tu cultura y tus metas reales.
 					</p>
 				</div>
 
-				<div class="flex flex-wrap gap-2">
-					<Badge>Nutrición Basada en Evidencia</Badge>
-					<Badge>Enfoque Holístico</Badge>
-					<Badge>Atención Personalizada</Badge>
-					<Badge>Educación Continua</Badge>
+				{/* Hairline 01 · 02 · 03 editorial philosophy grid */}
+				<div class="grid gap-6 border-y border-[#E2D9CE] py-7 sm:grid-cols-3 sm:divide-x sm:divide-[#E2D9CE]">
+					{
+						pillars.map((p, idx) => (
+							<div class:list={[idx > 0 && "sm:pl-6"]}>
+								<h3 class="font-serif text-[17px] font-normal text-[#1C1615]">
+									<span class="text-[#B5404F] tabular-nums">{p.num}</span> · {p.title}
+								</h3>
+								<p class="mt-2 text-sm leading-relaxed text-[#625853]">{p.description}</p>
+							</div>
+						))
+					}
 				</div>
 
-				<div class="space-y-4">
-					<h4 class="text-xl font-medium">Sígueme en Redes Sociales</h4>
-					<p class="text-muted-foreground">
-						Como influencer en el mundo de la nutrición y el bienestar, comparto consejos, recetas y motivación diariamente en mis redes sociales. ¡Únete a nuestra comunidad de salud!
-					</p>
-					<div class="flex space-x-4">
+				<div class="flex flex-wrap items-center justify-between gap-6">
+					<div class="flex flex-wrap items-center gap-6">
+						<a
+							href="#precios"
+							class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#C54B5B] px-7 text-sm font-medium text-[#FAF7F2] shadow-[0_14px_30px_-14px_rgba(197,75,91,0.58)] transition-colors hover:bg-[#AD3E4D]"
+						>
+							<span>Ver plan a distancia</span>
+							<ArrowRight class="h-4 w-4" />
+						</a>
+						<a
+							href="/acerca-de-mi"
+							class="font-serif text-2xl italic text-[#3B322F] transition-colors hover:text-[#B5404F]"
+						>
+							Marialy Alonso
+						</a>
+					</div>
+
+					<div class="flex items-center gap-2">
 						{
 							socials.map((social) => (
 								<a
@@ -102,19 +124,13 @@ const socials = [
 									target="_blank"
 									rel="noopener noreferrer"
 									aria-label={social.label}
-									class={buttonClass({ variant: "outline", size: "icon", class: "h-10 w-10" })}
+									class="flex h-10 w-10 items-center justify-center rounded-full border border-[#DFD5C9] bg-[#FCFBF9] text-[#574E4A] transition-colors hover:border-[#C54B5B]/50 hover:text-[#B5404F]"
 								>
-									{social.icon ? <social.icon class="h-4 w-4" /> : <TikTok size={16} />}
+									{social.icon ? <social.icon class="h-4 w-4" /> : <TikTok size={15} />}
 								</a>
 							))
 						}
 					</div>
-				</div>
-
-				<div>
-					<a href="#precios" class={buttonClass({ variant: "plain", class: "bg-[#C54B5B] hover:bg-[#B03F4F] text-white" })}>
-						Ver plan a distancia
-					</a>
 				</div>
 			</div>
 		</div>

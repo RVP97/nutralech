@@ -1,16 +1,47 @@
 ---
-import { ArrowRight } from "@lucide/astro";
+import {
+	Activity,
+	ArrowRight,
+	Droplets,
+	Dumbbell,
+	Flame,
+	HeartPulse,
+	Percent,
+	PieChart,
+	Ruler,
+	Scale,
+	Target,
+	Zap,
+} from "@lucide/astro";
+import JsonLd from "@/components/JsonLd.astro";
 import allTools from "@/data/tools.json";
 import Layout from "@/layouts/Layout.astro";
-import JsonLd from "@/components/JsonLd.astro";
 import { breadcrumbs } from "@/lib/schema";
 import { pageSeo } from "@/lib/seo";
 
 const categories = ["Nutrición", "Mediciones", "Entrenamiento"] as const;
-const toolsByCategory = categories.map((cat) => ({
-	name: cat,
-	tools: allTools.filter((t) => t.category === cat),
-}));
+
+const iconForLink: Record<string, typeof Scale> = {
+	"/herramientas/calculadora-imc": Scale,
+	"/herramientas/calculadora-calorias": Flame,
+	"/herramientas/calculadora-hidratacion": Droplets,
+	"/herramientas/calculadora-macronutrientes": PieChart,
+	"/herramientas/calculadora-tasa-metabolica-basal": Activity,
+	"/herramientas/calculadora-peso-ideal": Target,
+	"/herramientas/calculadora-proteina": Dumbbell,
+	"/herramientas/calculadora-frecuencia-cardiaca": HeartPulse,
+	"/herramientas/calculadora-relacion-cintura-cadera": Ruler,
+	"/herramientas/calculadora-calorias-quemadas-por-actividad": Zap,
+	"/herramientas/calculadora-grasa-corporal": Percent,
+};
+
+const featuredLinks = new Set([
+	"/herramientas/calculadora-imc",
+	"/herramientas/calculadora-calorias",
+]);
+
+const featuredTools = allTools.filter((t) => featuredLinks.has(t.link));
+const catalogTools = allTools;
 
 const seo = pageSeo({
 	title: "Herramientas de Nutrición",
@@ -29,70 +60,228 @@ const seo = pageSeo({
 	url: "https://www.nutralech.com/herramientas",
 });
 ---
-<Layout seo={seo}>
+<Layout seo={seo} bleedTop>
 	<JsonLd slot="head" schema={breadcrumbs(["Herramientas", "/herramientas"])} />
-		<section class="py-28 bg-[oklch(99%_0.005_12)]">
-			<div class="mx-auto max-w-4xl px-4 sm:px-6">
-				{/* Header */}
-				<div class="mb-16">
-					<p class="text-sm font-medium tracking-wide uppercase text-[#B5404F] mb-3">
-						Herramientas gratuitas
-					</p>
-					<h1 class="font-serif text-3xl font-medium tracking-tight text-[oklch(18%_0.005_12)] sm:text-4xl lg:text-5xl">
-						Calculadoras de nutrición
-					</h1>
-									<p class="mt-4 text-base leading-relaxed text-[oklch(50%_0.01_12)] max-w-xl">
-						Estimaciones rápidas para calorías, macros, hidratación y más.
-						Para un plan personalizado, conoce el Plan a distancia.
-					</p>
-				</div>
 
-				{/* Grouped tools */}
-				<div class="space-y-12">
-					{toolsByCategory.map((group) => (
-						<div>
-							<h2 class="text-xs font-medium tracking-wide uppercase text-[oklch(48%_0.005_12)] mb-4">
-								{group.name}
-							</h2>
-							<div class="divide-y divide-[oklch(94%_0.005_12)] rounded-xl border border-[oklch(92%_0.005_12)] bg-white">
-								{group.tools.map((tool) => (
-									<a
-										href={tool.link}
-										class="group flex items-center justify-between gap-4 px-5 py-4 transition-colors duration-150 first:rounded-t-xl last:rounded-b-xl hover:bg-[oklch(98%_0.01_12)]"
-									>
-										<div class="min-w-0">
-											<h3 class="text-sm font-medium text-[oklch(18%_0.005_12)] group-hover:text-[#B5404F] transition-colors duration-150">
-												{tool.title}
-											</h3>
-											<p class="mt-0.5 text-sm text-[oklch(48%_0.01_12)] truncate">
-												{tool.description}
-											</p>
+	<section class="relative overflow-hidden bg-[#F6F1EA] pt-30 pb-24 sm:pt-34">
+		{/* Board S3: Sunlit travertine plaster masthead */}
+		<img
+			src="/images/sections/hero-plaster-bg.webp"
+			alt=""
+			aria-hidden="true"
+			fetchpriority="high"
+			decoding="async"
+			class="pointer-events-none absolute inset-x-0 top-0 h-[520px] w-full object-cover object-right opacity-80"
+		/>
+		<div
+			aria-hidden="true"
+			class="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-gradient-to-b from-transparent via-[#F6F1EA]/45 to-[#F6F1EA]"
+		></div>
+
+		<div class="relative mx-auto max-w-[1320px] px-5 sm:px-10 lg:px-14" data-tools-hub>
+			{/* Masthead */}
+			<header class="max-w-3xl">
+				<p class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#B5404F] sm:text-xs">
+					Herramientas clínicas · Nutralech Lab
+				</p>
+				<h1
+					class="mt-3.5 font-serif font-normal tracking-[-0.028em] text-[#1C1615]"
+					style="font-size: clamp(2.5rem, 5vw, 4.3rem); line-height: 1.05;"
+				>
+					Calculadoras de <em class="italic">nutrición.</em>
+				</h1>
+				<p class="mt-4 max-w-[52ch] text-base leading-relaxed text-[#574E4A] sm:text-[17px]">
+					Estimaciones rápidas basadas en fórmulas clínicas validadas para calorías, macros, hidratación, composición corporal y entrenamiento.
+				</p>
+			</header>
+
+			{/* Board S3: Featured sculptural bento showcase (2 featured cards + sunlit wellness laboratory still life) */}
+			<div class="mt-12 grid gap-6 lg:grid-cols-3">
+				<div class="grid gap-6 sm:grid-cols-2 lg:col-span-2">
+					{
+						featuredTools.map((tool, idx) => {
+							const Icon = iconForLink[tool.link] ?? Scale;
+							return (
+								<a
+									href={tool.link}
+									class="group flex flex-col justify-between rounded-[22px] border border-[#E5DDD2] bg-[#FCFBF9] p-7 shadow-[0_22px_50px_-36px_rgba(28,22,21,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D5C9BC] hover:shadow-[0_28px_60px_-34px_rgba(28,22,21,0.26)] sm:p-8"
+								>
+									<div>
+										<div class="flex items-center justify-between">
+											<span
+												class:list={[
+													"inline-flex h-11 w-11 items-center justify-center rounded-full border",
+													idx === 0
+														? "border-[#C54B5B]/20 bg-[#C54B5B] text-[#FAF7F2]"
+														: "border-[#E3D9CD] bg-[#F4ECE2] text-[#5C4F4A]",
+												]}
+											>
+												<Icon class="h-5 w-5" />
+											</span>
+											<span class="text-[10.5px] font-medium tracking-[0.16em] uppercase text-[#8A7D76]">
+												Más usada
+											</span>
 										</div>
-										<ArrowRight class="h-4 w-4 shrink-0 text-[oklch(78%_0.005_12)] transition-all duration-150 group-hover:text-[#B5404F] group-hover:translate-x-0.5" />
-									</a>
-								))}
-							</div>
-						</div>
-					))}
+										<p class="mt-6 text-[10.5px] font-medium tracking-[0.16em] uppercase text-[#B5404F]">
+											{tool.category}
+										</p>
+										<h2 class="mt-2 font-serif text-2xl font-normal tracking-[-0.015em] text-[#1C1615] transition-colors group-hover:text-[#B5404F]">
+											{tool.title}
+										</h2>
+										<p class="mt-2.5 text-sm leading-relaxed text-[#5E544F]">{tool.description}</p>
+									</div>
+									<div class="mt-7 flex items-center justify-between border-t border-[#F0E9E0] pt-4 text-xs font-medium text-[#1C1615] group-hover:text-[#B5404F]">
+										<span>Abrir calculadora</span>
+										<ArrowRight class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+									</div>
+								</a>
+							);
+						})
+					}
 				</div>
 
-				{/* CTA */}
-				<div class="mt-16 rounded-2xl bg-[oklch(96.5%_0.01_12)] p-8 sm:p-10">
-					<h2 class="font-serif text-xl font-medium text-[oklch(18%_0.005_12)]">
-						Necesitas un plan personalizado?
-					</h2>
-					<p class="mt-2 text-sm leading-relaxed text-[oklch(50%_0.01_12)] max-w-lg">
-						Las calculadoras dan estimaciones generales. Para un plan
-						adaptado a tu cuerpo, objetivos y rutina, el Plan a distancia es el
-						siguiente paso.
-					</p>
+				<div class="relative overflow-hidden rounded-[22px] border border-[#E3D9CD] bg-[#EAE2D6] shadow-[0_24px_56px_-34px_rgba(28,22,21,0.22)]">
+					<img
+						src="/images/sections/tools-studio-still-life.webp"
+						alt="Estudio de nutrición Nutralech: cuencos de cerámica con alimentos integrales, cucharas de latón y báscula en travertino"
+						width="1600"
+						height="900"
+						fetchpriority="high"
+						class="h-full min-h-[240px] w-full object-cover"
+					/>
+					<div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#171210]/88 via-[#171210]/45 to-transparent p-6 pt-14">
+						<p class="text-[10.5px] font-medium tracking-[0.16em] uppercase text-[#F4E9DC]">
+							11 herramientas gratuitas
+						</p>
+						<p class="mt-1 font-serif text-lg font-normal text-[#FAF7F2]">
+							Referencia clínica al instante
+						</p>
+					</div>
+				</div>
+			</div>
+
+			{/* Category filter pills matching Board S3 */}
+			<div class="mt-14 flex flex-wrap items-center justify-between gap-4 border-b border-[#E3D9CD] pb-6">
+				<div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar calculadoras por categoría">
+					<button
+						type="button"
+						data-tool-filter=""
+						aria-pressed="true"
+						class="inline-flex h-9 items-center rounded-full border border-[#171210] bg-[#171210] px-4 text-xs font-medium text-[#FAF7F2] transition-all duration-200 aria-pressed:border-[#171210] aria-pressed:bg-[#171210] aria-pressed:text-[#FAF7F2] aria-[pressed=false]:border-[#DDD3C7] aria-[pressed=false]:bg-[#FCFBF9] aria-[pressed=false]:text-[#463D39] aria-[pressed=false]:hover:border-[#C54B5B]/50 aria-[pressed=false]:hover:text-[#B5404F]"
+					>
+						Todas ({catalogTools.length})
+					</button>
+					{
+						categories.map((cat) => (
+							<button
+								type="button"
+								data-tool-filter={cat}
+								aria-pressed="false"
+								class="inline-flex h-9 items-center rounded-full border border-[#DDD3C7] bg-[#FCFBF9] px-4 text-xs font-medium text-[#463D39] transition-all duration-200 hover:border-[#C54B5B]/50 hover:text-[#B5404F] aria-pressed:border-[#171210] aria-pressed:bg-[#171210] aria-pressed:text-[#FAF7F2]"
+							>
+								{cat}
+							</button>
+						))
+					}
+				</div>
+				<p data-tool-count class="text-xs tracking-[0.06em] text-[#7A6F69] tabular-nums">
+					{catalogTools.length} calculadoras disponibles
+				</p>
+			</div>
+
+			{/* Tactile 3-column bento directory of all 11 calculators */}
+			<div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+				{
+					catalogTools.map((tool) => {
+						const Icon = iconForLink[tool.link] ?? Scale;
+						return (
+							<a
+								href={tool.link}
+								data-tool-card
+								data-category={tool.category}
+								class="group flex flex-col justify-between rounded-[20px] border border-[#E5DDD2] bg-[#FCFBF9] p-6 transition-all duration-250 hover:-translate-y-0.5 hover:border-[#D5C9BC] hover:shadow-[0_22px_48px_-32px_rgba(28,22,21,0.2)]"
+							>
+								<div>
+									<div class="flex items-center justify-between gap-3">
+										<span class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E6DDD2] bg-[#F7F1E9] text-[#B5404F] transition-colors group-hover:border-[#C54B5B]/30 group-hover:bg-[#C54B5B]/10">
+											<Icon class="h-4 w-4" />
+										</span>
+										<span class="text-[10.5px] font-medium tracking-[0.15em] uppercase text-[#8A7D76]">
+											{tool.category}
+										</span>
+									</div>
+									<h3 class="mt-5 font-serif text-xl font-normal leading-snug text-[#1C1615] transition-colors group-hover:text-[#B5404F]">
+										{tool.title}
+									</h3>
+									<p class="mt-2 text-sm leading-relaxed text-[#5E544F]">{tool.description}</p>
+								</div>
+
+								<div class="mt-6 flex items-center justify-between border-t border-[#F0E9E0] pt-4 text-xs font-medium text-[#463D39] transition-colors group-hover:text-[#B5404F]">
+									<span>Calcular ahora</span>
+									<ArrowRight class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+								</div>
+							</a>
+						);
+					})
+				}
+			</div>
+
+			{/* Dark espresso closing CTA */}
+			<div class="mt-20 overflow-hidden rounded-[26px] bg-[#171210] px-8 py-14 text-[#FAF5EE] shadow-[0_32px_70px_-34px_rgba(23,18,17,0.5)] sm:px-14 sm:py-16">
+				<div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+					<div class="max-w-xl">
+						<p class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#E98A97]">
+							Más allá de las fórmulas
+						</p>
+						<h2 class="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] sm:text-4xl" style="line-height: 1.08;">
+							¿Necesitas un plan <em class="italic">hecho a tu medida?</em>
+						</h2>
+						<p class="mt-3.5 text-sm leading-relaxed text-[#D8CEC3] sm:text-[15px]">
+							Las calculadoras ofrecen un punto de partida general. Con el Plan a distancia recibes tu evaluación personalizada con equivalencias reales, menús ejemplo y acompañamiento por WhatsApp.
+						</p>
+					</div>
 					<a
 						href="/#precios"
-						class="mt-6 inline-flex h-11 items-center rounded-full bg-[#C54B5B] px-7 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#C54B5B]"
+						class="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#C54B5B] px-8 text-sm font-medium text-[#FAF7F2] shadow-[0_14px_30px_-14px_rgba(197,75,91,0.55)] transition-colors duration-200 hover:bg-[#AD3E4D]"
 					>
-						Ver plan a distancia
+						<span>Ver plan a distancia · $1,200 MXN</span>
+						<ArrowRight class="h-4 w-4" />
 					</a>
 				</div>
 			</div>
-		</section>
+		</div>
+	</section>
 </Layout>
+
+<script>
+	function setup() {
+		const root = document.querySelector<HTMLElement>("[data-tools-hub]");
+		if (!root) return;
+		const pills = [...root.querySelectorAll<HTMLButtonElement>("[data-tool-filter]")];
+		const cards = [...root.querySelectorAll<HTMLElement>("[data-tool-card]")];
+		const count = root.querySelector<HTMLElement>("[data-tool-count]");
+
+		const apply = (cat: string) => {
+			let visible = 0;
+			for (const p of pills) {
+				p.setAttribute("aria-pressed", String((p.dataset.toolFilter ?? "") === cat));
+			}
+			for (const c of cards) {
+				const show = !cat || c.dataset.category === cat;
+				c.hidden = !show;
+				if (show) visible++;
+			}
+			if (count) {
+				count.textContent = cat
+					? `${visible} calculadora${visible !== 1 ? "s" : ""} en ${cat}`
+					: `${visible} calculadoras disponibles`;
+			}
+		};
+
+		for (const pill of pills) {
+			pill.addEventListener("click", () => apply(pill.dataset.toolFilter ?? ""));
+		}
+	}
+
+	document.addEventListener("astro:page-load", setup);
+</script>

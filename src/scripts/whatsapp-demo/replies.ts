@@ -27,7 +27,7 @@ const PRICING_CARD: LinkPreview = {
 	title: "Plan a distancia · Nutralech",
 	description: "Plan inicial $1,200 · Plan de seguimiento $1,000",
 	domain: "nutralech.com",
-	image: "/images/frutas.webp",
+	image: "/images/whatsapp-meal.webp",
 	internal: true,
 };
 

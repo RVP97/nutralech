@@ -1,14 +1,14 @@
 ---
 import JsonLd from "@/components/JsonLd.astro";
 import AboutMe from "@/components/sections/AboutMe.astro";
+import EditorialManifesto from "@/components/sections/EditorialManifesto.astro";
+import EquivalenciasStudio from "@/components/sections/EquivalenciasStudio.astro";
 import FaqSection from "@/components/sections/FaqSection.astro";
 import GlobalConsultations from "@/components/sections/GlobalConsultations.astro";
 import Hero from "@/components/sections/Hero.astro";
-import PersonalizedAttention from "@/components/sections/PersonalizedAttention.astro";
 import Pricing from "@/components/sections/Pricing.astro";
 import StickyPlanCta from "@/components/sections/StickyPlanCta.astro";
 import Testimonials from "@/components/sections/Testimonials.astro";
-import WhatIOffer from "@/components/sections/WhatIOffer.astro";
 import Whatsapp from "@/components/sections/Whatsapp.astro";
 import Layout from "@/layouts/Layout.astro";
 import { FAQ_JSON_LD } from "@/lib/faq";
@@ -33,18 +33,18 @@ const seo = pageSeo({
 	url: "https://www.nutralech.com",
 });
 ---
-<Layout seo={seo}>
+<Layout seo={seo} bleedTop>
 	<JsonLd slot="head" schema={FAQ_JSON_LD} />
 	<JsonLd slot="head" schema={SERVICE_JSON_LD} />
 	<div>
 		<Hero />
-		<WhatIOffer />
+		<EquivalenciasStudio />
 		<Pricing />
-		<Testimonials />
-		<PersonalizedAttention />
 		<Whatsapp />
 		<AboutMe />
+		<Testimonials />
 		<GlobalConsultations />
+		<EditorialManifesto />
 		<FaqSection />
 		<StickyPlanCta />
 	</div>

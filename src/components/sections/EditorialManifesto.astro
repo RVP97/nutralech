@@ -1,0 +1,78 @@
+---
+import { ArrowRight } from "@lucide/astro";
+---
+<section
+	data-hero-stage
+	data-hero-theme="day"
+	class="hero-stage relative min-h-[78svh] w-full overflow-hidden bg-[#1D1614] py-20 sm:py-24"
+>
+	{/* Static fallback passes (morning + pixel-locked candlelit evening driven automatically on scroll) */}
+	<img
+		src="/images/hero/hero-day.webp"
+		alt="Mesa de travertino con tazón de higos, toronja, vaso de cristal y cuaderno de nutrición Nutralech"
+		loading="lazy"
+		decoding="async"
+		class="pointer-events-none absolute inset-0 h-full w-full object-cover object-[72%_center] md:object-center"
+	/>
+	<img
+		data-hero-fallback-night
+		src="/images/hero/hero-evening.webp"
+		alt=""
+		aria-hidden="true"
+		loading="lazy"
+		decoding="async"
+		class="pointer-events-none absolute inset-0 h-full w-full object-cover object-[72%_center] opacity-0 transition-opacity duration-500 md:object-center"
+	/>
+
+	{/* Live WebGL2 2.5D depth-map parallax + 3D surface-normal cursor specular shimmer + scroll day-to-evening lighting */}
+	<canvas
+		data-hero-canvas
+		aria-hidden="true"
+		class="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500"
+	></canvas>
+
+	<div aria-hidden="true" class="hero-veil pointer-events-none absolute inset-0 transition-all duration-500"></div>
+
+	<div class="relative z-10 mx-auto flex min-h-[calc(78svh-10rem)] max-w-[1440px] flex-col justify-center px-5 sm:px-10 lg:px-14">
+		{/* Closing conversion manifesto in the open left pocket */}
+		<div class="my-auto max-w-xl py-8">
+			<h2
+				class="font-serif font-normal tracking-[-0.025em] transition-colors duration-500 hero-ink"
+				style="font-size: clamp(2.25rem, 4.4vw, 3.85rem); line-height: 1.06;"
+			>
+				Tu salud no necesita extremos, <em class="italic">necesita un plan hecho para ti.</em>
+			</h2>
+			<p class="mt-5 max-w-[42ch] text-base leading-relaxed transition-colors duration-500 hero-muted sm:text-[17px]">
+				Sin citas presenciales ni horarios imposibles. Empieza hoy tu Plan a distancia y recibe tu guía personalizada en 5 a 7 días hábiles.
+			</p>
+			<div class="mt-8 flex flex-wrap items-center gap-4">
+				<a
+					href="#precios"
+					class="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-[#C54B5B] px-7 text-sm font-medium text-[#FAF7F2] shadow-[0_14px_34px_-12px_rgba(197,75,91,0.6)] transition-colors hover:bg-[#AD3E4D]"
+				>
+					<span>Empezar mi plan · $1,200 MXN</span>
+					<ArrowRight class="h-4 w-4" />
+				</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero-stage[data-hero-theme="day"] .hero-ink { color: #1C1514; }
+	.hero-stage[data-hero-theme="day"] .hero-muted { color: #362D29; }
+	.hero-stage[data-hero-theme="day"] .hero-veil {
+		background: radial-gradient(ellipse 68% 85% at 20% 50%, rgba(246, 240, 232, 0.74) 0%, rgba(246, 240, 232, 0.28) 58%, transparent 100%);
+	}
+
+	.hero-stage[data-hero-theme="evening"] .hero-ink { color: #FAF5EE; }
+	.hero-stage[data-hero-theme="evening"] .hero-muted { color: #E8DDD2; }
+	.hero-stage[data-hero-theme="evening"] .hero-veil {
+		background: radial-gradient(ellipse 72% 88% at 20% 50%, rgba(20, 15, 13, 0.74) 0%, rgba(20, 15, 13, 0.32) 58%, transparent 100%);
+	}
+</style>
+
+<script>
+	import { initHeroStage } from "@/scripts/hero-webgl";
+	document.addEventListener("astro:page-load", initHeroStage);
+</script>

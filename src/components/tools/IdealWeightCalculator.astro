@@ -20,7 +20,7 @@ import { calcButtonClass } from "./form";
 		</form>
 
 		<div data-part="result" hidden class="space-y-4" aria-live="polite">
-			<div class="rounded-lg border p-4 space-y-2">
+			<div class="rounded-2xl bg-[#171210] p-6 text-[#FAF5EE] shadow-[0_20px_42px_-24px_rgba(23,18,17,0.5)] space-y-2 [&_svg]:text-[#E98A97] [&_.text-muted-foreground]:text-[#CFC4B9]">
 				<div class="flex items-center gap-2">
 					<Scale class="h-5 w-5 text-muted-foreground" />
 					<span class="font-medium">Estimación de Peso Ideal</span>
@@ -33,14 +33,14 @@ import { calcButtonClass } from "./form";
 					["Robinson", "Considerada más precisa para la población general"],
 					["Miller", "Fórmula que tiende a dar resultados más moderados"],
 				].map(([formula, description]) => (
-					<div class="rounded-lg bg-gray-50 p-4">
+					<div class="rounded-2xl border border-[#E6DDD2] bg-[#F5EFE7] p-4">
 						<div class="font-medium">{formula}</div>
 						<div class="text-2xl font-bold" data-out={formula}></div>
 						<div class="text-sm text-muted-foreground">{description}</div>
 					</div>
 				))}
 			</div>
-			<div class="rounded-lg bg-gray-50 p-4 space-y-3">
+			<div class="rounded-2xl border border-[#E6DDD2] bg-[#F5EFE7] p-5 space-y-3">
 				<div class="flex items-center gap-2">
 					<Info class="h-5 w-5 text-muted-foreground" />
 					<span class="font-medium">Consideraciones Importantes</span>

@@ -7,41 +7,44 @@ import { WA_LINK } from "@/lib/site";
 const navLinks = [
 	{ href: "/", label: "Inicio" },
 	{ href: "/acerca-de-mi", label: "Acerca de mí" },
-	{ href: "/blog", label: "Blog" },
+	{ href: "/#precios", label: "Planes a distancia" },
 	{ href: "/herramientas", label: "Herramientas" },
+	{ href: "/blog", label: "Blog" },
 	{ href: "/colaboraciones", label: "Colaboraciones" },
 	{ href: "/contacto", label: "Contacto" },
-	{ href: "/#precios", label: "Planes" },
 ];
 
 const socialLinks = [
 	{ href: "https://www.instagram.com/nutralech/", label: "Instagram", icon: Instagram },
 	{ href: "https://www.tiktok.com/@nutralech", label: "TikTok", icon: null },
-	{ href: "https://www.facebook.com/nutralech/", label: "Facebook", icon: Facebook },
 	{ href: "https://www.youtube.com/@Nutralech", label: "YouTube", icon: Youtube },
+	{ href: "https://www.facebook.com/nutralech/", label: "Facebook", icon: Facebook },
 ];
 ---
-<footer class="border-t border-[oklch(92%_0.005_12)] bg-[oklch(98.5%_0.005_12)]">
-	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+<footer class="relative overflow-hidden bg-[#161210] text-[#FAF5EE]">
+	<div class="mx-auto max-w-[1440px] px-5 pt-20 pb-24 sm:px-10 lg:px-14 lg:pb-10">
 		<div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
 			<div>
-				<a href="/" class="group inline-flex items-center gap-2">
+				<a href="/" class="inline-flex items-center gap-2.5">
 					<Logo class="h-7 w-7" />
-					<span class="text-lg font-semibold text-[oklch(22%_0.005_12)]">Nutralech</span>
+					<span class="font-serif text-2xl font-normal tracking-tight text-[#FAF5EE]">Nutralech</span>
 				</a>
-				<p class="mt-4 text-sm leading-relaxed text-[oklch(45%_0.01_12)] max-w-xs">
+				<p class="mt-4 max-w-xs text-sm leading-relaxed text-[#BFB4A9]">
 					Nutrición personalizada con Marialy Alonso. Plan a distancia para todo el mundo, sin consulta presencial.
+				</p>
+				<p class="mt-3 text-xs tracking-[0.12em] uppercase text-[#8E8278]">
+					México · 6 continentes · En línea
 				</p>
 			</div>
 
 			<div>
-				<h2 class="text-xs font-medium tracking-wide uppercase text-[oklch(45%_0.005_12)] mb-4">Navegación</h2>
-				<nav class="flex flex-col gap-1" aria-label="Pie de página">
+				<h2 class="mb-4 text-[11px] font-medium tracking-[0.16em] uppercase text-[#9A8E84]">Navegación</h2>
+				<nav class="flex flex-col gap-1.5" aria-label="Pie de página">
 					{
 						navLinks.map((link) => (
 							<a
 								href={link.href}
-								class="py-1 text-sm text-[oklch(40%_0.005_12)] transition-colors duration-150 hover:text-[#C54B5B]"
+								class="py-0.5 text-sm text-[#DED4CA] transition-colors duration-150 hover:text-[#F49AA5]"
 							>
 								{link.label}
 							</a>
@@ -51,39 +54,40 @@ const socialLinks = [
 			</div>
 
 			<div>
-				<h2 class="text-xs font-medium tracking-wide uppercase text-[oklch(45%_0.005_12)] mb-4">Contacto</h2>
-				<div class="flex flex-col gap-3">
+				<h2 class="mb-4 text-[11px] font-medium tracking-[0.16em] uppercase text-[#9A8E84]">Contacto</h2>
+				<div class="flex flex-col gap-2.5">
 					<a
 						href={WA_LINK}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="text-sm text-[oklch(40%_0.005_12)] transition-colors duration-150 hover:text-[#C54B5B]"
+						class="text-sm text-[#DED4CA] transition-colors duration-150 hover:text-[#F49AA5]"
 					>
 						+52 744 346 8252
 					</a>
 					<a
 						href="mailto:contacto@nutralech.com"
-						class="inline-flex items-center gap-1.5 text-sm text-[oklch(40%_0.005_12)] transition-colors duration-150 hover:text-[#C54B5B]"
+						class="inline-flex items-center gap-2 text-sm text-[#DED4CA] transition-colors duration-150 hover:text-[#F49AA5]"
 					>
-						<Mail class="h-3.5 w-3.5" />
-						contacto@nutralech.com
+						<Mail class="h-3.5 w-3.5 text-[#E98A97]" />
+						<span>contacto@nutralech.com</span>
 					</a>
+					<p class="pt-1 text-xs text-[#9A8E84]">Respuesta en menos de 24 horas</p>
 				</div>
 			</div>
 
 			<div>
-				<h2 class="text-xs font-medium tracking-wide uppercase text-[oklch(45%_0.005_12)] mb-4">Redes sociales</h2>
-				<div class="flex gap-2">
+				<h2 class="mb-4 text-[11px] font-medium tracking-[0.16em] uppercase text-[#9A8E84]">Redes sociales</h2>
+				<div class="flex flex-col gap-2">
 					{
 						socialLinks.map((social) => (
 							<a
 								target="_blank"
 								rel="noopener noreferrer"
 								href={social.href}
-								class="flex h-10 w-10 items-center justify-center text-[oklch(45%_0.005_12)] transition-colors duration-150 hover:text-[#C54B5B]"
-								aria-label={social.label}
+								class="inline-flex items-center gap-2.5 py-0.5 text-sm text-[#DED4CA] transition-colors duration-150 hover:text-[#F49AA5]"
 							>
-								{social.icon ? <social.icon class="h-5 w-5" /> : <TikTok class="h-5 w-5" />}
+								{social.icon ? <social.icon class="h-4 w-4 text-[#A99D93]" /> : <TikTok size={15} class="text-[#A99D93]" />}
+								<span>{social.label}</span>
 							</a>
 						))
 					}
@@ -91,8 +95,18 @@ const socialLinks = [
 			</div>
 		</div>
 
-		<div class="mt-14 border-t border-[oklch(92%_0.005_12)] pt-6 text-center text-xs text-[oklch(45%_0.005_12)]">
-			Nutralech © {new Date().getFullYear()}
+		{/* Iconic architectural full-width serif wordmark matching Board 7 */}
+		<div
+			aria-hidden="true"
+			class="pointer-events-none mt-12 select-none overflow-hidden text-center font-serif font-normal leading-[0.82] tracking-[-0.04em] text-[#FAF5EE]/[0.07]"
+			style="font-size: clamp(4.5rem, 16.5vw, 15.5rem);"
+		>
+			Nutralech
+		</div>
+
+		<div class="mt-4 flex flex-col items-center justify-between gap-2 border-t border-[#FAF5EE]/10 pt-6 text-xs text-[#9A8E84] sm:flex-row">
+			<span>© {new Date().getFullYear()} Nutralech · Marialy Alonso. Todos los derechos reservados.</span>
+			<span>Nutrición clínica y bienestar sostenible</span>
 		</div>
 	</div>
 </footer>

@@ -1,71 +1,107 @@
 ---
-import { Clock, MessageCircle, MousePointerClick, ThumbsUp } from "@lucide/astro";
+import { ArrowRight, Clock, MessageCircle, ThumbsUp } from "@lucide/astro";
 import IPhone from "@/components/whatsapp-demo/IPhone.astro";
+import { WA_LINK } from "@/lib/site";
 
 const features = [
 	{
 		icon: MessageCircle,
-		title: "Comunicación Directa",
+		title: "Comunicación directa",
 		description:
-			"Estoy siempre disponible para responder tus preguntas y brindarte apoyo personalizado a través de nuestra plataforma de mensajería segura.",
+			"Acceso directo sin intermediarios para resolver dudas reales de tu plan e integrarlo a tu rutina.",
 	},
 	{
 		icon: Clock,
-		title: "Respuestas Rápidas",
+		title: "Respuestas en menos de 24 h",
 		description:
-			"Me comprometo a responder a tus mensajes en un plazo máximo de 24 horas, asegurando que recibas la atención que necesitas de manera oportuna.",
+			"Resolución oportuna sobre comidas, equivalencias, salidas a restaurantes o dudas del día a día.",
 	},
 	{
 		icon: ThumbsUp,
-		title: "Seguimiento Personalizado",
+		title: "Seguimiento personalizado",
 		description:
-			"Adapto mi enfoque a tus necesidades individuales, ofreciendo consejos y ajustes personalizados a tu plan nutricional según tu progreso.",
+			"Acompañamiento adaptado a tus metas y ajustes cuando tu rutina o entrenamientos evolucionan.",
 	},
 ];
 ---
-<section class="overflow-hidden bg-[oklch(97.5%_0.008_12)] py-24">
-	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="mb-14 max-w-2xl">
-			<p class="text-sm font-medium uppercase tracking-wide text-[#B5404F]">Acceso directo</p>
-			<h2 class="mt-3 font-serif text-3xl font-medium tracking-tight text-[oklch(18%_0.005_12)] sm:text-4xl lg:text-5xl">
-				Comunicación personalizada
-			</h2>
-		</div>
+<section class="overflow-hidden border-t border-[#E6DDD2] bg-[#F5EFE7]">
+	{/* Full-bleed architectural split matching Board 3: sunlit editorial copy left + carved travertine arch niche right */}
+	<div class="mx-auto grid max-w-[1600px] lg:grid-cols-2">
+		{/* Left editorial copy column */}
+		<div class="flex flex-col justify-center px-5 py-20 sm:px-10 sm:py-24 lg:px-14 xl:px-20">
+			<div class="max-w-xl">
+				<div class="flex items-center justify-between gap-4 border-b border-[#DED4C8] pb-4 text-[11px] font-medium tracking-[0.18em] uppercase text-[#7B6E68]">
+					<span>Nutralech</span>
+					<span>— Acompañamiento diario</span>
+				</div>
 
-		<div class="grid items-center gap-12 lg:grid-cols-2">
-			<div class="space-y-8">
-				<p class="text-lg leading-relaxed text-[oklch(45%_0.01_12)]">
-					Estoy disponible para responder tus preguntas y apoyarte con ajustes a tu plan. Respuestas en un plazo máximo de 24 horas, adaptadas a tu progreso.
+				<h2
+					class="mt-10 font-serif text-4xl font-normal tracking-[-0.025em] text-[#1C1615] sm:text-5xl lg:text-[3.6rem]"
+					style="line-height: 1.04;"
+				>
+					Comunicación directa <em class="italic block">por WhatsApp.</em>
+				</h2>
+
+				<p class="mt-5 max-w-[42ch] text-base leading-relaxed text-[#574E4A] sm:text-[17px]">
+					Respuestas en menos de 24 horas, adaptadas a tu progreso real y a las preguntas cotidianas de tu plan.
 				</p>
-				<div class="space-y-5">
+
+				<div class="mt-9 divide-y divide-[#DFD5C9] border-y border-[#DFD5C9]">
 					{
 						features.map((feature) => (
-							<div class="flex items-start gap-4">
-								<div class="mt-0.5 shrink-0">
-									<feature.icon class="h-5 w-5 text-[#B5404F]" />
+							<div class="flex items-start gap-4 py-5">
+								<div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#C54B5B]/25 bg-[#FCFBF9] text-[#B5404F]">
+									<feature.icon class="h-4 w-4" />
 								</div>
 								<div>
-									<h3 class="text-base font-medium text-[oklch(22%_0.005_12)]">{feature.title}</h3>
-									<p class="mt-1 text-sm text-[oklch(50%_0.01_12)]">{feature.description}</p>
+									<h3 class="text-[15px] font-medium text-[#1C1615]">{feature.title}</h3>
+									<p class="mt-1 text-sm leading-relaxed text-[#5E544F]">{feature.description}</p>
 								</div>
 							</div>
 						))
 					}
 				</div>
-			</div>
 
-			<div class="relative mx-auto w-full max-w-[360px]">
-				<div
-					aria-hidden="true"
-					class="pointer-events-none absolute -inset-x-16 top-1/4 bottom-1/4 -z-0 rounded-full bg-[radial-gradient(closest-side,rgba(218,95,111,0.18),transparent)] blur-2xl"
-				></div>
-				<IPhone maxScale={0.82} />
-				<div class="mt-6 flex h-6 justify-center">
-					<p data-wa-hint class="flex items-center gap-2 text-sm text-[oklch(45%_0.01_12)] transition-[opacity,transform] duration-300">
-						<MousePointerClick class="h-4 w-4 text-[#B5404F]" />
-						Es interactivo: abre el chat y escríbele a Marialy
-					</p>
+				<div class="mt-9 flex flex-wrap items-center gap-4">
+					<a
+						href={WA_LINK}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-[#171211] px-7 text-sm font-medium text-[#FAF7F2] transition-colors hover:bg-[#2E2523]"
+					>
+						<span>Escribir por WhatsApp</span>
+						<ArrowRight class="h-4 w-4" />
+					</a>
+					<span class="text-xs text-[#7A6F69]">Incluido con tu Plan a distancia</span>
 				</div>
+			</div>
+		</div>
+
+		{/* Right architectural carved travertine arch niche holding the real interactive iPhone */}
+		<div class="relative flex min-h-[760px] items-center justify-center overflow-hidden bg-[#DDD3C6] px-6 pt-16 pb-12 sm:min-h-[820px] lg:min-h-[850px]">
+			<img
+				src="/images/sections/whatsapp-niche-bg.webp"
+				alt=""
+				aria-hidden="true"
+				loading="lazy"
+				decoding="async"
+				class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+			/>
+			<div class="relative z-10 flex w-full flex-col items-center">
+				<div class="relative w-full max-w-[300px] drop-shadow-[0_28px_28px_rgba(32,24,18,0.34)]">
+					<IPhone maxScale={0.69} />
+					<div
+						aria-hidden="true"
+						class="pointer-events-none mx-auto -mt-2 h-3.5 w-[72%] rounded-full bg-[#241B15]/32 blur-md"
+					></div>
+				</div>
+				<p
+					data-wa-hint
+					class="mt-6 inline-flex items-center gap-2 rounded-full border border-[#E6DDD2]/80 bg-[#FCFBF9]/92 px-4 py-2 text-xs font-medium text-[#1C1615] shadow-[0_14px_30px_-14px_rgba(28,22,21,0.3)] backdrop-blur-md transition-[opacity,transform] duration-300"
+				>
+					<span aria-hidden="true" class="h-2 w-2 rounded-full bg-[#C54B5B]"></span>
+					<span>Es interactivo · Abre el chat y escríbele a Marialy</span>
+				</p>
 			</div>
 		</div>
 	</div>

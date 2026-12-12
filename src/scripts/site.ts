@@ -5,10 +5,20 @@
  * anything tied to page elements is looked up again on `astro:page-load`.
  */
 
-// --- Navbar: solid once scrolled; mobile menu. ---
+// --- Navbar: solid once scrolled; reveal-on-scroll for full-bleed editorial home hero. ---
 function onScroll() {
 	const y = window.scrollY;
-	document.querySelector("[data-navbar]")?.toggleAttribute("data-scrolled", y > 16);
+	document
+		.querySelector("[data-navbar]")
+		?.toggleAttribute("data-scrolled", y > 16);
+	const shell = document.querySelector<HTMLElement>("[data-navbar-shell]");
+	if (shell?.dataset.revealOnScroll === "true") {
+		const threshold = Math.max(260, window.innerHeight * 0.58);
+		const revealed = y > threshold;
+		shell.toggleAttribute("data-revealed", revealed);
+		shell.inert = !revealed;
+		if (!revealed) setMenu(false);
+	}
 	updateStickyCta();
 	updateReadingProgress();
 }
@@ -17,7 +27,8 @@ window.addEventListener("resize", onScroll);
 document.addEventListener("astro:page-load", onScroll);
 
 function setMenu(open: boolean) {
-	const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+	const toggle =
+		document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
 	const menu = document.getElementById("mobile-menu");
 	if (!toggle || !menu) return;
 	menu.hidden = !open;
@@ -51,7 +62,12 @@ document.addEventListener("click", (event) => {
 	if (target instanceof HTMLDialogElement && target.open) {
 		const r = target.getBoundingClientRect();
 		const e = event as MouseEvent;
-		if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+		if (
+			e.clientX < r.left ||
+			e.clientX > r.right ||
+			e.clientY < r.top ||
+			e.clientY > r.bottom
+		)
 			target.close();
 		return;
 	}
@@ -78,7 +94,10 @@ document.addEventListener("click", (event) => {
 		const open = !wrapper?.hasAttribute("data-open");
 		wrapper?.toggleAttribute("data-open", open);
 		shareToggle.setAttribute("aria-expanded", String(open));
-		shareToggle.setAttribute("aria-label", open ? "Cerrar menú para compartir" : "Compartir artículo");
+		shareToggle.setAttribute(
+			"aria-label",
+			open ? "Cerrar menú para compartir" : "Compartir artículo",
+		);
 	}
 });
 
@@ -95,7 +114,9 @@ function updateStickyCta() {
 	if (!pricing) visible = window.scrollY > 480;
 	else {
 		const rect = pricing.getBoundingClientRect();
-		visible = window.scrollY > 420 && !(rect.top < window.innerHeight && rect.bottom > 80);
+		visible =
+			window.scrollY > 420 &&
+			!(rect.top < window.innerHeight && rect.bottom > 80);
 	}
 	cta.hidden = !visible;
 }
@@ -105,7 +126,8 @@ function updateReadingProgress() {
 	const bar = document.querySelector<HTMLElement>("[data-reading-progress]");
 	const post = document.getElementById("blog-post");
 	if (!bar || !post) return;
-	const end = post.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+	const end =
+		post.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
 	const progress = end > 0 ? Math.min(1, Math.max(0, window.scrollY / end)) : 1;
 	bar.style.transform = `scaleX(${progress})`;
 	bar.style.visibility = "visible";

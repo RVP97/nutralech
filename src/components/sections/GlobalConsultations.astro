@@ -1,61 +1,114 @@
 ---
-import { Moon, Sun } from "@lucide/astro";
+import { ArrowRight, Moon, Sun } from "@lucide/astro";
 
 const locations = [
-	{ city: "CDMX", country: "México", flag: "🇲🇽", offset: -6 },
-	{ city: "Nueva York", country: "Estados Unidos", flag: "🇺🇸", offset: -5 },
-	{ city: "Bogotá", country: "Colombia", flag: "🇨🇴", offset: -5 },
-	{ city: "Buenos Aires", country: "Argentina", flag: "🇦🇷", offset: -3 },
-	{ city: "Londres", country: "Reino Unido", flag: "🇬🇧", offset: 0 },
-	{ city: "Tokio", country: "Japón", flag: "🇯🇵", offset: 9 },
+	{ city: "CDMX", country: "México", offset: -6, x: 18.5, y: 50.5 },
+	{ city: "Nueva York", country: "Estados Unidos", offset: -5, x: 26.2, y: 39.0 },
+	{ city: "Bogotá", country: "Colombia", offset: -5, x: 26.2, y: 60.5 },
+	{ city: "Buenos Aires", country: "Argentina", offset: -3, x: 31.2, y: 82.0 },
+	{ city: "Londres", country: "Reino Unido", offset: 0, x: 46.8, y: 32.5 },
+	{ city: "Tokio", country: "Japón", offset: 9, x: 87.2, y: 41.5 },
 ];
-const first = locations[0];
+const initial = locations[4]; // Londres featured initially (matching Board 6)
 ---
-<section class="py-24 bg-white overflow-hidden" data-world-clock>
-	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="grid gap-16 lg:grid-cols-[1fr_1.2fr] lg:items-center">
-			<div>
-				<p class="text-sm font-medium tracking-wide uppercase text-[#B5404F]">6 continentes</p>
-				<h2 class="mt-3 font-serif text-3xl font-medium tracking-tight text-[oklch(18%_0.005_12)] sm:text-4xl lg:text-5xl">
-					Desde cualquier país, a tu ritmo
-				</h2>
-				<p class="mt-6 text-lg leading-relaxed text-[oklch(45%_0.01_12)] max-w-md">
-					Atiendo pacientes en 6 continentes con el Plan a distancia: sin agendar cita ni cuadrar horarios. Tú envías tu información y recibes un plan adaptado a tu vida, con soporte por WhatsApp.
-				</p>
+<section class="overflow-hidden border-t border-[#E8E0D6] bg-[#F7F3EC] py-24 sm:py-28" data-world-clock>
+	<div class="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-14">
+		<div class="grid items-center gap-12 lg:grid-cols-[0.84fr_1.16fr] lg:gap-16">
+			{/* Left editorial narrative matching Board 6 */}
+			<div class="flex flex-col justify-between">
+				<div>
+					<p class="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.18em] uppercase text-[#B5404F]">
+						<span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#C54B5B]"></span>
+						<span>6 continentes · 100% en línea</span>
+					</p>
 
-				<a
-					href="#precios"
-					class="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-[#C54B5B] px-8 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#C54B5B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DA5F6F]"
-				>
-					Ver plan a distancia
-				</a>
+					<h2
+						class="mt-4 font-serif text-4xl font-normal tracking-[-0.025em] text-[#1C1615] sm:text-5xl lg:text-[3.35rem]"
+						style="line-height: 1.05;"
+					>
+						Desde cualquier país, <em class="italic block">sin cuadrar horarios.</em>
+					</h2>
+
+					<p class="mt-5 max-w-[40ch] text-base leading-relaxed text-[#574E4A] sm:text-[17px]">
+						Atiendo pacientes en 6 continentes con el Plan a distancia: tú envías tu información cuando mejor te quede y recibes tu guía adaptada a los alimentos de tu ciudad.
+					</p>
+
+					<a
+						href="#precios"
+						class="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#C54B5B] px-7 text-sm font-medium text-[#FAF7F2] shadow-[0_14px_30px_-14px_rgba(197,75,91,0.58)] transition-colors duration-200 hover:bg-[#AD3E4D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C54B5B]"
+					>
+						<span>Ver plan a distancia</span>
+						<ArrowRight class="h-4 w-4" />
+					</a>
+				</div>
+
+				<div class="mt-12 border-t border-[#E2D9CE] pt-4 text-[11px] font-medium tracking-[0.14em] uppercase text-[#8A7D76]">
+					01 / Cobertura global — Asincrónico
+				</div>
 			</div>
 
-			<div class="space-y-3">
-				<div data-clock-card class="rounded-2xl bg-[oklch(97%_0.01_12)] p-8 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1)]">
-					<div class="flex items-start justify-between">
-						<div>
-							<span class="text-3xl" data-clock-flag>{first.flag}</span>
-							<h3 class="mt-3 text-2xl font-medium text-[oklch(18%_0.005_12)]" data-clock-city>{first.city}</h3>
-							<p class="mt-1 text-sm text-[oklch(50%_0.01_12)]" data-clock-country>{first.country}</p>
-						</div>
-						<div class="text-right">
-							<span class="block min-h-9 text-3xl font-medium tabular-nums text-[oklch(18%_0.005_12)]" data-clock-time></span>
-							<span class="mt-1 inline-flex items-center gap-1.5 text-xs text-[oklch(48%_0.01_12)]">
-								<span data-clock-day class="inline-flex items-center gap-1.5">
-									<Sun class="h-3.5 w-3.5 text-[oklch(75%_0.15_85)]" />
-									Plan a tu ritmo
+			{/* Right: Sculptural carved travertine & terracotta 3D relief world map + live interactive city pins */}
+			<div>
+				<div class="relative overflow-hidden rounded-[22px] border border-[#E2D8CB] bg-[#C89F7E] shadow-[0_30px_70px_-34px_rgba(28,22,21,0.34)]">
+					<div class="relative aspect-[16/9] w-full">
+						<img
+							src="/images/sections/global-relief-map.webp"
+							alt="Mapa mundial escultórico en travertino y terracota mostrando alcance global en 6 continentes"
+							width="1600"
+							height="900"
+							loading="lazy"
+							decoding="async"
+							class="h-full w-full object-cover"
+						/>
+
+						{/* Subtle interactive pins for all 6 global cities */}
+						{
+							locations.map((loc, i) => (
+								<button
+									type="button"
+									data-clock-pin={i}
+									aria-label={`Ver hora local en ${loc.city}`}
+									aria-pressed={i === 4 ? "true" : "false"}
+									class="world-pin group absolute -translate-x-1/2 -translate-y-1/2 p-2"
+									style={`left: ${loc.x}%; top: ${loc.y}%;`}
+								>
+									<span class="world-pin-pulse" aria-hidden="true"></span>
+									<span class="world-pin-dot" aria-hidden="true"></span>
+								</button>
+							))
+						}
+
+						{/* Frosted editorial glass readout card tracking the active city */}
+						<div
+							data-clock-card
+							class="pointer-events-none absolute z-20 w-[205px] rounded-2xl border border-[#FAF7F2]/75 bg-[#FAF7F2]/88 px-4 py-3 text-left shadow-[0_18px_40px_-16px_rgba(28,22,21,0.35)] backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[225px]"
+							style={`left: ${initial.x}%; top: ${initial.y}%; transform: translate(-50%, calc(-100% - 14px));`}
+						>
+							<div class="flex items-center gap-1.5 text-xs">
+								<span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C54B5B]"></span>
+								<span class="font-semibold text-[#1C1615]" data-clock-city>{initial.city}</span>
+								<span aria-hidden="true" class="text-[#B8ACA2]">·</span>
+								<span class="truncate text-[#6B605A]" data-clock-country>{initial.country}</span>
+							</div>
+							<div class="mt-1 flex items-baseline justify-between gap-2">
+								<span class="font-serif text-xl font-normal tabular-nums text-[#1C1615]" data-clock-time>--:--</span>
+								<span class="inline-flex items-center gap-1 text-[11px] font-medium text-[#B5404F]">
+									<span data-clock-day class="inline-flex items-center gap-1">
+										<Sun class="h-3 w-3" />
+										Plan a tu ritmo
+									</span>
+									<span data-clock-night hidden class="inline-flex items-center gap-1">
+										<Moon class="h-3 w-3" />
+										Sin agendar cita
+									</span>
 								</span>
-								<span data-clock-night hidden class="inline-flex items-center gap-1.5">
-									<Moon class="h-3.5 w-3.5 text-[oklch(55%_0.1_260)]" />
-									Sin agendar cita
-								</span>
-							</span>
+							</div>
 						</div>
 					</div>
 				</div>
 
-				<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+				{/* Balanced 3x2 pill grid below the relief map */}
+				<div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
 					{
 						locations.map((loc, i) => (
 							<button
@@ -64,15 +117,13 @@ const first = locations[0];
 								data-offset={loc.offset}
 								data-city={loc.city}
 								data-country={loc.country}
-								data-flag={loc.flag}
-								aria-pressed={i === 0 ? "true" : "false"}
-								class="group flex items-center justify-between rounded-xl px-4 py-3.5 text-left transition-colors duration-200 bg-[oklch(97%_0.005_12)] text-[oklch(35%_0.005_12)] hover:bg-[oklch(94%_0.01_12)] aria-pressed:bg-[#C54B5B] aria-pressed:text-white"
+								data-x={loc.x}
+								data-y={loc.y}
+								aria-pressed={i === 4 ? "true" : "false"}
+								class="group inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#E2D8CB] bg-[#FCFBF9] px-3.5 py-2 text-xs font-medium text-[#3F3633] transition-all duration-200 hover:border-[#C54B5B]/45 hover:text-[#A63A49] aria-pressed:border-[#C54B5B]/45 aria-pressed:bg-[#C54B5B]/12 aria-pressed:text-[#A63A49]"
 							>
-								<span class="flex items-center gap-2 text-sm">
-									<span>{loc.flag}</span>
-									<span class="font-medium">{loc.city}</span>
-								</span>
-								<span class="text-xs tabular-nums text-[oklch(48%_0.005_12)] group-aria-pressed:text-white" data-clock-small></span>
+								<span>{loc.city}</span>
+								<span class="tabular-nums text-[#847871] group-aria-pressed:text-[#A63A49]" data-clock-small>--:--</span>
 							</button>
 						))
 					}
@@ -82,8 +133,47 @@ const first = locations[0];
 	</div>
 </section>
 
+<style>
+	.world-pin-dot {
+		display: block;
+		width: 8px;
+		height: 8px;
+		border-radius: 9999px;
+		background: #4C423D;
+		border: 1.5px solid rgba(250, 247, 242, 0.85);
+		transition: transform 250ms ease, background-color 250ms ease;
+	}
+	.world-pin-pulse {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 24px;
+		height: 24px;
+		border-radius: 9999px;
+		background: rgba(197, 75, 91, 0.32);
+		transform: translate(-50%, -50%) scale(0);
+		opacity: 0;
+		transition: opacity 250ms ease, transform 250ms ease;
+	}
+	.world-pin[aria-pressed="true"] .world-pin-dot {
+		background: #C54B5B;
+		transform: scale(1.35);
+	}
+	.world-pin[aria-pressed="true"] .world-pin-pulse {
+		opacity: 1;
+		transform: translate(-50%, -50%) scale(1);
+		animation: world-ping 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+	}
+	@keyframes world-ping {
+		0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0.75; }
+		100% { transform: translate(-50%, -50%) scale(1.75); opacity: 0; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.world-pin[aria-pressed="true"] .world-pin-pulse { animation: none; }
+	}
+</style>
+
 <script>
-	// The local time in each city, and the featured city rotating every 4 seconds.
 	let timer: ReturnType<typeof setInterval> | undefined;
 
 	const localTime = (offset: number, now: Date) => {
@@ -97,66 +187,66 @@ const first = locations[0];
 		const root = document.querySelector<HTMLElement>("[data-world-clock]");
 		if (!root) return;
 		const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-clock-index]")];
+		const pins = [...root.querySelectorAll<HTMLButtonElement>("[data-clock-pin]")];
 		const card = root.querySelector<HTMLElement>("[data-clock-card]");
 		const field = (name: string) => root.querySelector<HTMLElement>(`[data-clock-${name}]`);
-		let active = 0;
+		let active = 4; // Start on Londres
 
-		const render = (animate: boolean) => {
+		const render = () => {
 			const now = new Date();
 			buttons.forEach((b, i) => {
 				b.setAttribute("aria-pressed", String(i === active));
 				const small = b.querySelector("[data-clock-small]");
 				if (small) small.textContent = format(localTime(Number(b.dataset.offset), now));
 			});
+			pins.forEach((p, i) => p.setAttribute("aria-pressed", String(i === active)));
+
 			const b = buttons[active];
-			const update = () => {
-				const t = localTime(Number(b.dataset.offset), now);
-				const flag = field("flag");
-				const city = field("city");
-				const country = field("country");
-				const time = field("time");
-				if (flag) flag.textContent = b.dataset.flag ?? "";
-				if (city) city.textContent = b.dataset.city ?? "";
-				if (country) country.textContent = b.dataset.country ?? "";
-				if (time) time.textContent = format(t);
-				const day = t.getHours() >= 6 && t.getHours() < 18;
-				const dayEl = field("day");
-				const nightEl = field("night");
-				if (dayEl) dayEl.hidden = !day;
-				if (nightEl) nightEl.hidden = day;
-			};
-			if (!animate || !card || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-				update();
-				return;
+			if (!b) return;
+			const t = localTime(Number(b.dataset.offset), now);
+			const city = field("city");
+			const country = field("country");
+			const time = field("time");
+			if (city) city.textContent = b.dataset.city ?? "";
+			if (country) country.textContent = b.dataset.country ?? "";
+			if (time) time.textContent = format(t);
+
+			const isDay = t.getHours() >= 6 && t.getHours() < 18;
+			const day = field("day");
+			const night = field("night");
+			if (day) day.hidden = !isDay;
+			if (night) night.hidden = isDay;
+
+			if (card) {
+				const x = Number(b.dataset.x ?? 50);
+				const y = Number(b.dataset.y ?? 50);
+				// Keep floating card strictly inside map bounds for edge cities (CDMX, Tokio, Londres)
+				const tx = x < 24 ? "-12%" : x > 76 ? "-88%" : "-50%";
+				const ty = y < 38 ? "16px" : "calc(-100% - 14px)";
+				card.style.left = `${x}%`;
+				card.style.top = `${y}%`;
+				card.style.transform = `translate(${tx}, ${ty})`;
 			}
-			card.style.opacity = "0";
-			card.style.transform = "translateY(-8px)";
-			setTimeout(() => {
-				update();
-				card.style.transition = "none";
-				card.style.transform = "translateY(8px)";
-				void card.offsetWidth;
-				card.style.transition = "";
-				card.style.opacity = "1";
-				card.style.transform = "translateY(0)";
-			}, 300);
 		};
+
+		const select = (index: number) => {
+			active = index;
+			render();
+			restart();
+		};
+
+		buttons.forEach((b, i) => b.addEventListener("click", () => select(i)));
+		pins.forEach((p, i) => p.addEventListener("click", () => select(i)));
 
 		const restart = () => {
 			clearInterval(timer);
 			timer = setInterval(() => {
 				active = (active + 1) % buttons.length;
-				render(true);
-			}, 4000);
+				render();
+			}, 4500);
 		};
-		buttons.forEach((b, i) =>
-			b.addEventListener("click", () => {
-				active = i;
-				render(true);
-				restart();
-			})
-		);
-		render(false);
+
+		render();
 		restart();
 	}
 

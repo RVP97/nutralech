@@ -19,11 +19,15 @@ const RASTER = new Set(['.webp', '.jpg', '.jpeg', '.png', '.avif']);
 // AVIF at 55 looks like WebP at 80 for these photos and is about half the size.
 const AVIF_QUALITY = 55;
 
+const SKIP_DIRS = new Set(['public/images/hero', 'public/images/equivalencias', 'public/images/sections']);
+
 async function* walk(dir) {
 	for (const entry of await readdir(dir, { withFileTypes: true })) {
 		const path = join(dir, entry.name);
-		if (entry.isDirectory()) yield* walk(path);
-		else if (RASTER.has(extname(entry.name).toLowerCase())) yield path;
+		if (entry.isDirectory()) {
+			if (SKIP_DIRS.has(path)) continue;
+			yield* walk(path);
+		} else if (RASTER.has(extname(entry.name).toLowerCase())) yield path;
 	}
 }
 

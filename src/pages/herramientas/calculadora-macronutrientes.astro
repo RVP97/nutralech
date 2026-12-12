@@ -1,11 +1,12 @@
 ---
-import { Activity, Apple, Book, Calendar, Info } from "@lucide/astro";
+import { Activity, Apple, Book, Info } from "@lucide/astro";
 import MacroCalculatorForm from "@/components/tools/MacroCalculatorForm.astro";
-import { buttonClass } from "@/components/ui/button";
 import Card from "@/components/ui/Card.astro";
 import CardContent from "@/components/ui/CardContent.astro";
 import CardHeader from "@/components/ui/CardHeader.astro";
 import CardTitle from "@/components/ui/CardTitle.astro";
+import ToolCtaBanner from "@/components/tools/ToolCtaBanner.astro";
+import ToolPageHeader from "@/components/tools/ToolPageHeader.astro";
 import Layout from "@/layouts/Layout.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import { toolSchema } from "@/lib/schema";
@@ -19,35 +20,10 @@ const seo = pageSeo({
 	url: "https://www.nutralech.com/herramientas/calculadora-macronutrientes",
 });
 ---
-<Layout seo={seo}>
+<Layout seo={seo} bleedTop>
 	{toolSchema("/herramientas/calculadora-macronutrientes").map((schema) => <JsonLd slot="head" schema={schema} />)}
-<div class="max-w-7xl mx-auto px-4 py-20">
-	<nav class="flex items-center gap-2 text-sm text-muted-foreground mb-8">
-		<a href="/">
-			Inicio
-		</a>
-		<span>{">"}</span>
-		<a href="/herramientas">
-			Herramientas
-		</a>
-		<span>{">"}</span>
-		<span class="text-foreground">Calculadora de IMC</span>
-	</nav>
-
-	<div class="text-center mb-12">
-		<div class="text-sm font-medium text-primary mb-2">
-			HERRAMIENTAS
-		</div>
-		<h1 class="text-4xl font-bold tracking-tight mb-4">
-			Calculadora de Macronutrientes
-		</h1>
-		<p class="text-xl text-muted-foreground max-w-[800px] mx-auto">
-			Optimiza tu nutrición calculando la distribución ideal de
-			macronutrientes según tus objetivos específicos. Obtén una guía
-			personalizada de proteínas, carbohidratos y grasas para alcanzar tus
-			metas de forma saludable.
-		</p>
-	</div>
+<ToolPageHeader title="Calculadora de Macronutrientes" description="Optimiza tu nutrición calculando la distribución ideal de macronutrientes según tus objetivos específicos. Obtén una guía personalizada de proteínas, carbohidratos y grasas para alcanzar tus metas de forma saludable." />
+<div class="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
 
 	<div class="grid lg:grid-cols-2 gap-6">
 		<MacroCalculatorForm />
@@ -56,7 +32,7 @@ const seo = pageSeo({
 			<Card>
 				<CardHeader>
 					<CardTitle as="h2" class="flex items-center gap-2">
-						<Info class="h-5 w-5" />
+						<Info class="h-4 w-4 shrink-0 text-[#B5404F]" />
 						Guía Completa de Macronutrientes
 					</CardTitle>
 				</CardHeader>
@@ -136,7 +112,7 @@ const seo = pageSeo({
 			<Card>
 				<CardHeader>
 					<CardTitle as="h2" class="flex items-center gap-2">
-						<Activity class="h-5 w-5" />
+						<Activity class="h-4 w-4 shrink-0 text-[#B5404F]" />
 						Factores que Afectan tus Macros
 					</CardTitle>
 				</CardHeader>
@@ -215,7 +191,7 @@ const seo = pageSeo({
 			<Card>
 				<CardHeader>
 					<CardTitle as="h2" class="flex items-center gap-2">
-						<Book class="h-5 w-5" />
+						<Book class="h-4 w-4 shrink-0 text-[#B5404F]" />
 						Recursos y Consejos
 					</CardTitle>
 				</CardHeader>
@@ -224,7 +200,7 @@ const seo = pageSeo({
 						<li>
 							<a
 								href="/herramientas/calculadora-calorias"
-								class="text-blue-700 underline hover:no-underline"
+								class="font-medium text-[#B5404F] underline underline-offset-4 decoration-[#C54B5B]/35 transition-colors hover:text-[#962E3C] hover:decoration-[#C54B5B]"
 							>
 								Calculadora de Calorías
 							</a>
@@ -232,7 +208,7 @@ const seo = pageSeo({
 						<li>
 							<a
 								href="/herramientas/calculadora-hidratacion"
-								class="text-blue-700 underline hover:no-underline"
+								class="font-medium text-[#B5404F] underline underline-offset-4 decoration-[#C54B5B]/35 transition-colors hover:text-[#962E3C] hover:decoration-[#C54B5B]"
 							>
 								Calculadora de Hidratación
 							</a>
@@ -240,7 +216,7 @@ const seo = pageSeo({
 						<li>
 							<a
 								href="/herramientas/calculadora-imc"
-								class="text-blue-700 underline hover:no-underline"
+								class="font-medium text-[#B5404F] underline underline-offset-4 decoration-[#C54B5B]/35 transition-colors hover:text-[#962E3C] hover:decoration-[#C54B5B]"
 							>
 								Calculadora de IMC
 							</a>
@@ -254,7 +230,7 @@ const seo = pageSeo({
 	<Card class="mt-6">
 		<CardHeader>
 			<CardTitle as="h2" class="flex items-center gap-2">
-				<Apple class="h-5 w-5" />
+				<Apple class="h-4 w-4 shrink-0 text-[#B5404F]" />
 				Fuentes Óptimas de Macronutrientes
 			</CardTitle>
 		</CardHeader>
@@ -301,7 +277,7 @@ const seo = pageSeo({
 			precisa de tu salud y un plan personalizado,{" "}
 			<a
 				href="/#precios"
-				class="text-blue-700 underline hover:no-underline"
+				class="font-medium text-[#B5404F] underline underline-offset-4 decoration-[#C54B5B]/35 transition-colors hover:text-[#962E3C] hover:decoration-[#C54B5B]"
 			>
 				conoce el Plan a distancia
 			</a>{" "}
@@ -309,23 +285,6 @@ const seo = pageSeo({
 		</p>
 	</div>
 
-	<div class="mt-12 bg-linear-to-r from-[#C54B5B] to-[#B03F4F] rounded-lg shadow-lg">
-		<div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8 lg:flex lg:items-center lg:justify-between">
-			<h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-				<span class="block">¿Listo para mejorar tu salud?</span>
-				<span class="block text-gray-100">
-					Empieza tu plan a distancia hoy.
-				</span>
-			</h2>
-			<div class="mt-8 flex lg:mt-0 lg:shrink-0">
-				<div class="inline-flex rounded-md shadow-sm">
-					<a href="/#precios" class={buttonClass({ variant: "plain", class: "inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-[#B5404F] bg-white hover:bg-gray-50" })}>
-							<Calendar class="w-5 h-5 mr-2" />
-							Ver plan a distancia
-						</a>
-				</div>
-			</div>
-		</div>
-	</div>
+	<ToolCtaBanner />
 </div>
 </Layout>

@@ -1,37 +1,81 @@
 ---
-import Accordion from "@/components/ui/Accordion.astro";
+import { ArrowRight, Minus, Plus } from "@lucide/astro";
 import { FAQ } from "@/lib/faq";
+import { WA_LINK } from "@/lib/site";
 ---
-<section id="faq" class="py-24 bg-[oklch(97.5%_0.008_12)]">
-	<div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-		<div class="text-center mb-12">
-			<p class="text-sm font-medium tracking-wide uppercase text-[#B5404F]">Preguntas frecuentes</p>
-			<h2 class="mt-3 font-serif text-3xl font-medium tracking-tight text-[oklch(18%_0.005_12)] sm:text-4xl">¿Tienes alguna pregunta?</h2>
-		</div>
+<section id="faq" class="border-t border-[#E6DDD2] bg-[#F6F1EA] py-24 sm:py-28">
+	<div class="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-14">
+		{/* Split editorial FAQ spread matching Board 7 */}
+		<div class="grid gap-12 lg:grid-cols-[0.76fr_1.24fr] lg:gap-20">
+			{/* Left sticky intro + sunlit olive-branch & notebook still life */}
+			<div class="lg:sticky lg:top-28 lg:self-start">
+				<p class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#8A7D76]">
+					FAQ · Respuestas
+				</p>
+				<h2
+					class="mt-3 font-serif text-4xl font-normal tracking-[-0.025em] text-[#1C1615] sm:text-5xl"
+					style="line-height: 1.05;"
+				>
+					Preguntas frecuentes
+				</h2>
+				<p class="mt-4 max-w-[34ch] text-sm leading-relaxed text-[#574E4A] sm:text-[15px]">
+					Resolvemos tus dudas sobre el proceso a distancia, pagos, tiempos de entrega y cómo adaptamos cada plan a tu estilo de vida.
+				</p>
 
-		<div class="w-full space-y-2">
-			{
-				FAQ.map((item) => (
-					<Accordion
-						name="faq"
-						question={item.question}
-						class="rounded-xl bg-white px-6"
-						summaryClass="text-left text-[15px] font-medium text-[oklch(22%_0.005_12)] py-5"
-						contentClass="text-sm leading-relaxed text-[oklch(45%_0.01_12)] pb-5"
+				<a
+					href={WA_LINK}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="mt-5 inline-flex items-center gap-1.5 border-b border-[#C54B5B]/45 pb-0.5 text-sm font-medium text-[#B5404F] transition-colors hover:border-[#B5404F] hover:text-[#962E3C]"
+				>
+					<span>¿Otra duda? Escríbeme por WhatsApp</span>
+					<ArrowRight class="h-3.5 w-3.5" />
+				</a>
+
+				<div class="mt-9 hidden max-w-[260px] overflow-hidden rounded-2xl border border-[#E2D8CB] bg-[#EAE2D7] shadow-[0_22px_50px_-30px_rgba(28,22,21,0.28)] lg:block">
+					<img
+						src="/images/sections/faq-still-life.webp"
+						alt="Tazón cerámico con rama de olivo, cuaderno de lino y pluma dorada sobre travertino"
+						width="1000"
+						height="1333"
+						loading="lazy"
+						decoding="async"
+						class="aspect-[3/4] w-full object-cover"
+					/>
+				</div>
+			</div>
+
+			{/* Right: Ultra-minimal hairline accordion with rose +/- icons (zero bulky card boxes) */}
+			<div>
+				<div class="divide-y divide-[#DFD5C9] border-y border-[#DFD5C9]">
+					{
+						FAQ.map((item, i) => (
+							<details name="faq" open={i === 0} class="group">
+								<summary class="flex cursor-pointer items-center justify-between gap-6 py-6 text-left font-serif text-xl font-normal text-[#1C1615] transition-colors hover:text-[#A63A49] sm:text-[22px]">
+									<span>{item.question}</span>
+									<span class="shrink-0 text-[#C54B5B]">
+										<Plus class="h-5 w-5 group-open:hidden" />
+										<Minus class="hidden h-5 w-5 group-open:block" />
+									</span>
+								</summary>
+								<div class="max-w-[60ch] pb-6 text-sm leading-relaxed text-[#574E4A] sm:text-[15px]">
+									<Fragment set:html={item.html ?? item.answer} />
+								</div>
+							</details>
+						))
+					}
+				</div>
+
+				<div class="mt-10 flex flex-wrap items-center gap-4">
+					<a
+						href="#precios"
+						class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#C54B5B] px-8 text-sm font-medium text-[#FAF7F2] shadow-[0_14px_30px_-14px_rgba(197,75,91,0.58)] transition-colors duration-200 hover:bg-[#AD3E4D]"
 					>
-						<Fragment set:html={item.html ?? item.answer} />
-					</Accordion>
-				))
-			}
-		</div>
-
-		<div class="mt-10 text-center">
-			<a
-				href="#precios"
-				class="inline-flex h-12 items-center justify-center rounded-full bg-[#C54B5B] px-8 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#C54B5B]"
-			>
-				Ver plan a distancia
-			</a>
+						<span>Empezar mi plan · $1,200 MXN</span>
+						<ArrowRight class="h-4 w-4" />
+					</a>
+				</div>
+			</div>
 		</div>
 	</div>
 </section>

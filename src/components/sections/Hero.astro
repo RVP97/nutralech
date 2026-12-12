@@ -1,61 +1,116 @@
 ---
-import { FileText } from "@lucide/astro";
-import Picture from "@/components/Picture.astro";
+import { ArrowDown, ArrowRight } from "@lucide/astro";
 ---
-<section class="relative min-h-screen overflow-hidden bg-[oklch(98.5%_0.008_12)]">
-	<div class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white to-transparent"></div>
+<section class="relative overflow-hidden bg-[#F6F1EA] pt-28 pb-16 sm:pt-30 sm:pb-20 lg:pt-28 lg:pb-20">
+	{/* Board 1 sunlit travertine plaster wall with dappled olive-leaf shadows */}
+	<img
+		src="/images/sections/hero-plaster-bg.webp"
+		alt=""
+		aria-hidden="true"
+		fetchpriority="high"
+		decoding="async"
+		class="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-90"
+	/>
+	<div
+		aria-hidden="true"
+		class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_85%_at_22%_45%,rgba(246,241,234,0.72)_0%,rgba(246,241,234,0.18)_62%,transparent_100%)]"
+	></div>
+	<div
+		aria-hidden="true"
+		class="pointer-events-none absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#F6F1EA] to-transparent"
+	></div>
 
-	<div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="grid min-h-screen items-center gap-8 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
-			<div class="space-y-8 pt-4 lg:pt-0">
-				<p class="text-sm font-medium tracking-wide uppercase text-[#B5404F]">Plan a distancia</p>
-
-				<h1 class="font-serif text-4xl font-medium tracking-tight text-[oklch(18%_0.005_12)] sm:text-5xl lg:text-6xl xl:text-7xl" style="line-height:1.08">
-					Planes que se adaptan a tu vida, no al revés
-				</h1>
-
-				<p class="max-w-lg text-lg leading-relaxed text-[oklch(45%_0.01_12)]">
-					Un plan de alimentación 100% personalizado, diseñado según tus objetivos, hábitos y rutina, sin consulta presencial. Tú llenas un documento; yo elaboro tu guía realista para el día a día.
+	<div class="relative mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-14">
+		<div class="grid items-center gap-10 lg:min-h-[min(78svh,680px)] lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 xl:gap-18">
+			{/* Left: Conversion-first personal brand message matching Board 1 */}
+			<div class="max-w-2xl">
+				<p class="text-[11px] font-medium tracking-[0.16em] uppercase text-[#A83A49] sm:text-xs">
+					Marialy Alonso · Nutrióloga Certificada · Ibero
 				</p>
 
-				<div class="flex flex-wrap items-center gap-4 pt-2">
+				<h1
+					class="mt-5 font-serif font-normal tracking-[-0.028em] text-[#1C1615]"
+					style="font-size: clamp(2.65rem, min(5.3vw, 7.8dvh), 4.8rem); line-height: 1.03;"
+				>
+					Planes que se adaptan a tu vida, <em class="italic">no al revés.</em>
+				</h1>
+
+				<p class="mt-6 max-w-[46ch] text-base leading-relaxed text-[#463D39] sm:text-[17px]">
+					Nutrición clínica y personalizada a distancia, sin citas ni dietas rígidas. Llenas tu documento, en 5 a 7 días recibes tu guía con equivalencias reales y cuentas con soporte directo por WhatsApp.
+				</p>
+
+				{/* Primary conversion CTAs with transparent price anchor */}
+				<div class="mt-9 flex flex-wrap items-center gap-3.5 sm:gap-4">
 					<a
 						href="#precios"
-						class="inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-[#C54B5B] px-8 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#B03F4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DA5F6F]"
+						class="inline-flex h-13 items-center justify-center gap-2.5 rounded-full bg-[#C54B5B] px-8 text-sm font-medium text-[#FAF7F2] shadow-[0_14px_34px_-12px_rgba(197,75,91,0.58)] transition-all duration-200 hover:bg-[#AD3E4D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C54B5B] sm:text-[15px]"
 					>
-						<FileText class="h-5 w-5" />
-						Ver plan a distancia
+						<span>Empezar mi plan · $1,200 MXN</span>
+						<ArrowRight class="h-4 w-4" />
 					</a>
 
 					<a
-						href="/acerca-de-mi"
-						class="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-[oklch(85%_0.01_12)] px-8 text-[15px] font-medium text-[oklch(30%_0.01_12)] transition-colors duration-200 hover:border-[#DA5F6F]/40 hover:text-[#C54B5B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DA5F6F]"
+						href="#mesa"
+						class="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-[#CFC3B5] bg-[#FCFBF9]/78 px-6 text-sm font-medium text-[#1C1615] backdrop-blur-sm transition-colors duration-200 hover:border-[#C54B5B]/55 hover:text-[#A83A49] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C54B5B]"
 					>
-						Conoce a Marialy
+						<span>Explorar un plan real</span>
+						<ArrowDown class="h-3.5 w-3.5" />
 					</a>
 				</div>
 
-				<div class="flex flex-wrap items-center gap-6 pt-4 text-sm text-[oklch(45%_0.01_12)]">
-					<span>Sin videollamada</span>
-					<span class="h-1 w-1 rounded-full bg-[oklch(75%_0.01_12)]"></span>
-					<span>Pacientes en 6 continentes</span>
-					<span class="h-1 w-1 rounded-full bg-[oklch(75%_0.01_12)]"></span>
-					<span>Soporte por WhatsApp</span>
+				{/* Hairline inline trust pill echoing Board 1 */}
+				<div class="mt-10 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-2xl border border-[#DFD5C9] bg-[#FCFBF9]/78 px-4 py-2.5 text-[11.5px] text-[#4C433F] backdrop-blur-sm sm:gap-x-4 sm:px-5 sm:py-3 sm:text-[13px]">
+					<span class="whitespace-nowrap"><strong class="font-semibold text-[#1C1615]">780K+</strong> Comunidad</span>
+					<span aria-hidden="true" class="text-[#C7BBAE]">·</span>
+					<span class="whitespace-nowrap"><strong class="font-semibold text-[#1C1615]">6</strong> continentes</span>
+					<span aria-hidden="true" class="text-[#C7BBAE]">·</span>
+					<span class="whitespace-nowrap"><strong class="font-semibold text-[#1C1615]">100%</strong> online</span>
 				</div>
 			</div>
 
-			{/* One photo for every width (the Next.js page had separate phone and desktop copies). */}
-			<div class="relative">
-				<div class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl lg:aspect-auto lg:h-[min(85vh,720px)] lg:rounded-3xl">
-					<Picture
-						src="/images/marialy.webp"
-						alt="Marialy Alonso, nutricionista profesional de Nutralech"
-						fill
-						sizes="(max-width: 1024px) 100vw, 600px"
-						class="object-cover"
-						priority
-					/>
+			{/* Right: Sculptural rounded-arch portrait frame featuring Marialy in warm golden-hour editorial tone */}
+			<div class="relative mx-auto w-full max-w-[490px] lg:ml-auto lg:mr-0">
+				{/* Top-right floating availability pill (sits cleanly outside the arch curve like Board 1) */}
+				<div class="absolute top-5 right-3 z-20 sm:top-6 sm:right-0">
+					<span class="inline-flex items-center gap-2 rounded-full border border-[#E5DDD2] bg-[#FCFBF9]/92 px-3.5 py-1.5 text-xs font-medium text-[#1C1615] shadow-[0_12px_28px_-14px_rgba(28,22,21,0.28)] backdrop-blur-md">
+						<span aria-hidden="true" class="h-2 w-2 rounded-full bg-[#4F9A69]"></span>
+						<span>Cupo abierto</span>
+					</span>
 				</div>
+
+				<div class="relative overflow-hidden rounded-t-[260px] rounded-b-[28px] border border-[#E3D9CD] bg-[#EAE3D8] shadow-[0_34px_80px_-36px_rgba(28,22,21,0.32)]">
+					<div class="relative aspect-[4/4.6] w-full overflow-hidden">
+						<img
+							src="/images/sections/marialy-hero-warm.webp"
+							alt="Marialy Alonso, nutrióloga certificada fundadora de Nutralech"
+							width="1080"
+							height="1080"
+							fetchpriority="high"
+							decoding="sync"
+							class="h-full w-full object-cover object-top"
+						/>
+					</div>
+				</div>
+
+				{/* Tactile overlapping preview card bridging Marialy -> Tu Mesa de Equivalencias */}
+				<a
+					href="#mesa"
+					class="group hidden sm:flex items-center gap-3.5 absolute bottom-6 -left-10 z-20 rounded-2xl border border-[#E5DDD2] bg-[#FCFBF9]/94 p-2.5 pr-5 shadow-[0_22px_50px_-20px_rgba(28,22,21,0.28)] backdrop-blur-md transition-transform duration-300 hover:-translate-y-1"
+				>
+					<img
+						src="/images/equivalencias/comida.webp"
+						alt="Vista previa de plato equilibrado Nutralech"
+						width="72"
+						height="54"
+						class="h-14 w-16 shrink-0 rounded-xl object-cover"
+					/>
+					<div>
+						<p class="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#B5404F]">Interactivo</p>
+						<p class="mt-0.5 text-sm font-medium leading-snug text-[#1C1615] group-hover:text-[#A83A49]">
+							Explora tu mesa de<br />equivalencias →
+						</p>
+					</div>
+				</a>
 			</div>
 		</div>
 	</div>

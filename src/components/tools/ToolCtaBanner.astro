@@ -1,0 +1,45 @@
+---
+import { ArrowRight } from "@lucide/astro";
+
+interface Props {
+	headline?: string;
+	emphasis?: string;
+	subcopy?: string;
+}
+
+const {
+	headline = "¿Lista para transformar tus resultados",
+	emphasis = "con un plan real?",
+	subcopy = "Las calculadoras son un excelente primer paso. Con el Plan a distancia recibes tu guía 100% personalizada con equivalencias reales y soporte directo por WhatsApp.",
+} = Astro.props;
+---
+<div class="mt-14 overflow-hidden rounded-[26px] bg-[#171210] px-8 py-12 text-[#FAF5EE] shadow-[0_30px_65px_-34px_rgba(23,18,17,0.52)] sm:px-12 sm:py-14">
+	<div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+		<div class="max-w-xl">
+			<p class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#E98A97]">
+				Plan a distancia · 100% en línea
+			</p>
+			<h2 class="mt-2.5 font-serif text-3xl font-normal tracking-[-0.02em] sm:text-4xl" style="line-height: 1.08;">
+				{headline} <em class="italic">{emphasis}</em>
+			</h2>
+			<p class="mt-3 text-sm leading-relaxed text-[#D8CEC3] sm:text-[15px]">
+				{subcopy}
+			</p>
+		</div>
+		<div class="flex flex-wrap items-center gap-3">
+			<a
+				href="/#precios"
+				class="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#C54B5B] px-7 text-sm font-medium text-[#FAF7F2] shadow-[0_14px_30px_-14px_rgba(197,75,91,0.55)] transition-colors duration-200 hover:bg-[#AD3E4D]"
+			>
+				<span>Empezar mi plan · $1,200 MXN</span>
+				<ArrowRight class="h-4 w-4" />
+			</a>
+			<a
+				href="/#mesa"
+				class="inline-flex h-12 shrink-0 items-center justify-center rounded-full border border-[#FAF5EE]/22 px-6 text-sm font-medium text-[#FAF5EE] transition-colors hover:border-[#FAF5EE]/50"
+			>
+				Ver mesa real
+			</a>
+		</div>
+	</div>
+</div>

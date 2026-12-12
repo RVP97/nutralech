@@ -1,9 +1,9 @@
 ---
-import { Mail } from "@lucide/astro";
+import { ArrowRight, Mail } from "@lucide/astro";
+import JsonLd from "@/components/JsonLd.astro";
 import Picture from "@/components/Picture.astro";
 import Iphone15Pro from "@/components/ui/Iphone15Pro.astro";
 import Layout from "@/layouts/Layout.astro";
-import JsonLd from "@/components/JsonLd.astro";
 import { breadcrumbs } from "@/lib/schema";
 import { pageSeo } from "@/lib/seo";
 
@@ -20,6 +20,33 @@ const brandLogos = [
 	{ src: "/images/brandLogos/susalia.webp", alt: "Susalia" },
 	{ src: "/images/brandLogos/foodnews.webp", alt: "Foodnews" },
 	{ src: "/images/brandLogos/chilito.webp", alt: "Chilito" },
+];
+
+const formats = [
+	{
+		num: "01",
+		title: "Contenido patrocinado",
+		description:
+			"Posts, reels y stories que integran tu producto en mi contenido de nutrición. Cada pieza se siente como parte natural de lo que ya publico, porque lo es.",
+	},
+	{
+		num: "02",
+		title: "Embajadora de marca",
+		description:
+			"Alianzas a largo plazo donde tu marca se vuelve parte de mi rutina real. Múltiples touchpoints, contenido recurrente y resultados que crecen con el tiempo.",
+	},
+	{
+		num: "03",
+		title: "Reseñas de producto",
+		description:
+			"Pruebo tu producto y comparto mi opinión honesta. Mi audiencia valora la transparencia; solo recomiendo lo que realmente usaría.",
+	},
+	{
+		num: "04",
+		title: "Eventos presenciales",
+		description:
+			"Apariciones en lanzamientos, activaciones y eventos de marca con contenido en vivo que amplifica el alcance del evento.",
+	},
 ];
 
 const seo = pageSeo({
@@ -39,208 +66,207 @@ const seo = pageSeo({
 	url: "https://www.nutralech.com/colaboraciones",
 });
 ---
-<Layout seo={seo}>
+<Layout seo={seo} bleedTop>
 	<JsonLd slot="head" schema={breadcrumbs(["Colaboraciones", "/colaboraciones"])} />
-		<div class="bg-[oklch(99%_0.005_12)]">
-			{/* Hero */}
-			<section class="pt-32 pb-20 px-4">
-				<div class="mx-auto max-w-3xl text-center">
-					<p class="text-sm font-medium tracking-wide uppercase text-[#B5404F] mb-4">
-						Colaboraciones
-					</p>
-					<h1 class="font-serif text-4xl font-medium tracking-tight text-[oklch(18%_0.005_12)] sm:text-5xl lg:text-6xl">
-						Tu marca, mi audiencia, resultados reales
-					</h1>
-					<p class="mt-6 text-lg leading-relaxed text-[oklch(45%_0.01_12)] max-w-2xl mx-auto">
-						780K seguidores en Instagram y TikTok confían en mis
-						recomendaciones de nutrición y bienestar. Creo contenido que conecta
-						porque viene de experiencia real, no de un guión.
-					</p>
-					<div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-						<a
-							href="mailto:colaboraciones@nutralech.com"
-							class="inline-flex h-12 items-center justify-center rounded-full bg-[#C54B5B] px-8 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#C54B5B]"
-						>
-							colaboraciones@nutralech.com
-						</a>
-						<a
-							href="https://wa.me/message/BLYZCVYW2MOAJ1"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="inline-flex h-12 items-center justify-center rounded-full border border-[oklch(85%_0.005_12)] px-8 text-sm font-medium text-[oklch(30%_0.005_12)] transition-colors duration-200 hover:border-[#DA5F6F] hover:text-[#B5404F]"
-						>
-							WhatsApp
-						</a>
+
+	{/* Board S4: Sunlit editorial creator media-kit masthead */}
+	<section class="relative overflow-hidden bg-[#F6F1EA] pt-30 pb-20 sm:pt-34 sm:pb-24">
+		<img
+			src="/images/sections/hero-plaster-bg.webp"
+			alt=""
+			aria-hidden="true"
+			fetchpriority="high"
+			decoding="async"
+			class="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-82"
+		/>
+		<div
+			aria-hidden="true"
+			class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F6F1EA] to-transparent"
+		></div>
+
+		<div class="relative mx-auto max-w-3xl px-5 text-center sm:px-8">
+			<p class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#B5404F] sm:text-xs">
+				Colaboraciones de marca · Media kit
+			</p>
+			<h1
+				class="mt-4 font-serif font-normal tracking-[-0.028em] text-[#1C1615]"
+				style="font-size: clamp(2.55rem, 5.2vw, 4.5rem); line-height: 1.04;"
+			>
+				Alianzas con propósito y <em class="italic">rigor clínico.</em>
+			</h1>
+			<p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#4C433F] sm:text-lg">
+				780K+ seguidores en Instagram y TikTok confían en mis recomendaciones de nutrición y bienestar. Creo contenido editorial que convierte porque viene de experiencia clínica real, no de un guión.
+			</p>
+			<div class="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+				<a
+					href="mailto:colaboraciones@nutralech.com"
+					class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#C54B5B] px-8 text-sm font-medium text-[#FAF7F2] shadow-[0_14px_30px_-14px_rgba(197,75,91,0.58)] transition-colors duration-200 hover:bg-[#AD3E4D]"
+				>
+					<Mail class="h-4 w-4" />
+					<span>colaboraciones@nutralech.com</span>
+				</a>
+				<a
+					href="https://wa.me/message/BLYZCVYW2MOAJ1"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex h-12 items-center justify-center rounded-full border border-[#CFC3B5] bg-[#FCFBF9]/85 px-8 text-sm font-medium text-[#1C1615] transition-colors duration-200 hover:border-[#C54B5B]/55 hover:text-[#B5404F]"
+				>
+					WhatsApp directo
+				</a>
+			</div>
+		</div>
+	</section>
+
+	{/* Editorial brand marquee */}
+	<section class="border-y border-[#E6DDD2] bg-[#FCFBF9] py-8">
+		<div class="group flex flex-row items-center gap-(--gap) overflow-hidden p-2 [--duration:36s] [--gap:3.25rem]">
+			{
+				Array.from({ length: 6 }, (_, copy) => (
+					<div
+						aria-hidden={copy > 0 ? "true" : undefined}
+						class="flex w-max shrink-0 flex-row flex-nowrap items-center justify-around gap-(--gap) animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none"
+					>
+						{brandLogos.map((logo) => (
+							<div class="px-5 grayscale opacity-70 transition-all duration-300 hover:grayscale-0 hover:opacity-100">
+								<Picture src={logo.src} alt={copy > 0 ? "" : logo.alt} width={140} height={70} class="h-11 w-auto object-contain" />
+							</div>
+						))}
 					</div>
-				</div>
-			</section>
+				))
+			}
+		</div>
+	</section>
 
-			{/* Brand logos */}
-			<section class="border-y border-[oklch(93%_0.005_12)] py-8">
-				<div class="group flex overflow-hidden p-2 [--duration:35s] [--gap:3rem] gap-(--gap) items-center flex-row">
-					{Array.from({ length: 6 }, (_, copy) => (
-						<div aria-hidden={copy > 0 ? "true" : undefined} class="flex shrink-0 flex-nowrap justify-around items-center gap-(--gap) animate-marquee w-max flex-row group-hover:[animation-play-state:paused] motion-reduce:animate-none">
-							{brandLogos.map((logo) => (
-								<div class="px-6">
-									<Picture src={logo.src} alt={copy > 0 ? "" : logo.alt} width={140} height={70} class="h-12 w-auto object-contain" />
-								</div>
-							))}
-						</div>
-					))}
-				</div>
-			</section>
-
-			{/* Why collaborate */}
-			<section class="py-24 px-4">
-				<div class="mx-auto max-w-6xl">
-					<div class="grid lg:grid-cols-2 gap-16 items-center">
-						<div>
-							<p class="text-sm font-medium tracking-wide uppercase text-[#B5404F] mb-3">
+	{/* Board S4: Sculptural dual dark-titanium iPhone studio showcase inside sunlit travertine backdrop */}
+	<section class="bg-[#F6F1EA] py-20 sm:py-24">
+		<div class="mx-auto max-w-[1320px] px-5 sm:px-10 lg:px-14">
+			<div class="overflow-hidden rounded-[28px] border border-[#E3D9CD] bg-[#FCFBF9] shadow-[0_32px_80px_-42px_rgba(28,22,21,0.28)]">
+				{/* Studio pedestal backdrop holding Instagram & TikTok phones */}
+				<div class="relative overflow-hidden bg-[#DDD3C6] px-6 pt-12 pb-10 sm:px-12 sm:pt-16 sm:pb-12">
+					<img
+						src="/images/sections/collabs-studio-backdrop.webp"
+						alt=""
+						aria-hidden="true"
+						loading="lazy"
+						decoding="async"
+						class="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom"
+					/>
+					<div class="relative z-10 mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12">
+						{/* Editorial studio caption card */}
+						<div class="rounded-[22px] border border-[#E5DDD2]/85 bg-[#FCFBF9]/90 p-7 shadow-[0_24px_50px_-28px_rgba(28,22,21,0.26)] backdrop-blur-md sm:p-9">
+							<p class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#B5404F]">
 								Por qué colaborar conmigo
 							</p>
-							<h2 class="font-serif text-3xl font-medium tracking-tight text-[oklch(18%_0.005_12)] sm:text-4xl">
-								Audiencia comprometida, resultados medibles
+							<h2
+								class="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-[#1C1615] sm:text-4xl"
+								style="line-height: 1.08;"
+							>
+								Audiencia comprometida, <em class="italic">resultados medibles.</em>
 							</h2>
-							<p class="mt-5 text-base leading-relaxed text-[oklch(45%_0.01_12)] max-w-lg">
-								Mi comunidad son mujeres y hombres de 25 a 34 años interesados
-								en nutrición, bienestar y hábitos sostenibles. No son
-								seguidores pasivos: preguntan, compran, recomiendan.
+							<p class="mt-4 text-sm leading-relaxed text-[#574E4A] sm:text-[15px]">
+								Mi comunidad son mujeres y hombres de 25 a 34 años interesados en nutrición real, bienestar y hábitos sostenibles. No son seguidores pasivos: preguntan, guardan, compran y recomiendan.
 							</p>
-
-							{/* Proof points as inline list, not stat cards */}
-							<dl class="mt-10 space-y-6">
-								<div class="flex items-baseline gap-4">
-									<dt class="text-2xl font-semibold tabular-nums text-[oklch(18%_0.005_12)] w-24 shrink-0">780K+</dt>
-									<dd class="text-sm leading-relaxed text-[oklch(45%_0.01_12)]">
-										Seguidores entre Instagram y TikTok, con crecimiento orgánico constante.
-									</dd>
-								</div>
-								<div class="flex items-baseline gap-4">
-									<dt class="text-2xl font-semibold tabular-nums text-[oklch(18%_0.005_12)] w-24 shrink-0">4.2%</dt>
-									<dd class="text-sm leading-relaxed text-[oklch(45%_0.01_12)]">
-										Engagement rate promedio, por encima del estándar de la industria.
-									</dd>
-								</div>
-								<div class="flex items-baseline gap-4">
-									<dt class="text-2xl font-semibold tabular-nums text-[oklch(18%_0.005_12)] w-24 shrink-0">12+</dt>
-									<dd class="text-sm leading-relaxed text-[oklch(45%_0.01_12)]">
-										Marcas han confiado en colaboraciones recurrentes.
-									</dd>
-								</div>
-							</dl>
+							<div class="mt-6 flex flex-wrap gap-2 text-[11px] font-medium text-[#5E544F]">
+								<span class="rounded-full border border-[#DFD5C9] bg-[#F7F1E9] px-3 py-1">@nutralech · Instagram</span>
+								<span class="rounded-full border border-[#DFD5C9] bg-[#F7F1E9] px-3 py-1">@nutralech · TikTok</span>
+							</div>
 						</div>
 
-						<div class="flex justify-center items-center gap-4 sm:gap-6">
-							<Iphone15Pro
-								src="/images/instagram.webp"
-								alt="Perfil de Instagram de Nutralech"
-								class="w-48 sm:w-56 lg:w-64"
-							/>
-							<Iphone15Pro
-								src="/images/tiktok.webp"
-								alt="Perfil de TikTok de Nutralech"
-								class="w-48 sm:w-56 lg:w-64 translate-y-8"
-							/>
+						{/* Dual espresso-titanium iPhones standing on the travertine shelf */}
+						<div class="flex items-end justify-center gap-4 sm:gap-7">
+							<div class="flex flex-col items-center">
+								<Iphone15Pro src="/images/instagram.webp" alt="Perfil de Instagram de Nutralech" class="w-40 sm:w-52 lg:w-56" />
+								<div aria-hidden="true" class="-mt-1.5 h-3 w-[72%] rounded-full bg-[#241B15]/28 blur-md"></div>
+							</div>
+							<div class="flex flex-col items-center">
+								<Iphone15Pro src="/images/tiktok.webp" alt="Perfil de TikTok de Nutralech" class="w-40 sm:w-52 lg:w-56" />
+								<div aria-hidden="true" class="-mt-1.5 h-3 w-[72%] rounded-full bg-[#241B15]/28 blur-md"></div>
+							</div>
 						</div>
 					</div>
 				</div>
-			</section>
 
-			{/* Collaboration formats */}
-			<section class="py-24 px-4 bg-[oklch(96.5%_0.01_12)]">
-				<div class="mx-auto max-w-6xl">
-					<div class="max-w-2xl mb-14">
-						<p class="text-sm font-medium tracking-wide uppercase text-[#B5404F] mb-3">
-							Formatos
-						</p>
-						<h2 class="font-serif text-3xl font-medium tracking-tight text-[oklch(18%_0.005_12)] sm:text-4xl">
-							Cómo trabajamos juntos
-						</h2>
+				{/* Board S4: Horizontal 3-column architectural hairline metrics bar */}
+				<dl class="grid divide-y divide-[#EAE2D8] bg-[#FCFBF9] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+					<div class="px-8 py-8 text-center">
+						<dt class="font-serif text-4xl font-normal tracking-[-0.02em] tabular-nums text-[#1C1615] sm:text-5xl">780K+</dt>
+						<dd class="mt-2 text-xs font-medium tracking-[0.14em] uppercase text-[#7A6F69]">Alcance orgánico</dd>
+						<p class="mt-2 text-xs leading-relaxed text-[#6E635D]">Comunidad activa entre Instagram y TikTok.</p>
 					</div>
-
-					{/* Asymmetric layout instead of identical cards */}
-					<div class="grid md:grid-cols-2 gap-6">
-						<div class="rounded-2xl bg-white p-8 md:p-10">
-							<span class="text-xs font-medium tracking-wide uppercase text-[oklch(48%_0.005_12)]">01</span>
-							<h3 class="mt-3 text-xl font-medium text-[oklch(18%_0.005_12)]">
-								Contenido patrocinado
-							</h3>
-							<p class="mt-3 text-sm leading-relaxed text-[oklch(45%_0.01_12)] max-w-md">
-								Posts, reels y stories que integran tu producto en mi contenido
-								de nutrición. Cada pieza se siente como parte natural de lo que
-								ya publico, porque lo es.
-							</p>
-						</div>
-						<div class="rounded-2xl bg-white p-8 md:p-10">
-							<span class="text-xs font-medium tracking-wide uppercase text-[oklch(48%_0.005_12)]">02</span>
-							<h3 class="mt-3 text-xl font-medium text-[oklch(18%_0.005_12)]">
-								Embajadora de marca
-							</h3>
-							<p class="mt-3 text-sm leading-relaxed text-[oklch(45%_0.01_12)] max-w-md">
-								Alianzas a largo plazo donde tu marca se vuelve parte de mi
-								rutina real. Múltiples touchpoints, contenido recurrente,
-								resultados que crecen con el tiempo.
-							</p>
-						</div>
-						<div class="rounded-2xl bg-white p-8 md:p-10">
-							<span class="text-xs font-medium tracking-wide uppercase text-[oklch(48%_0.005_12)]">03</span>
-							<h3 class="mt-3 text-xl font-medium text-[oklch(18%_0.005_12)]">
-								Reseñas de producto
-							</h3>
-							<p class="mt-3 text-sm leading-relaxed text-[oklch(45%_0.01_12)] max-w-md">
-								Pruebo tu producto, doy mi opinión honesta. Mi audiencia valora
-								la transparencia; solo recomiendo lo que realmente usaría.
-							</p>
-						</div>
-						<div class="rounded-2xl bg-white p-8 md:p-10">
-							<span class="text-xs font-medium tracking-wide uppercase text-[oklch(48%_0.005_12)]">04</span>
-							<h3 class="mt-3 text-xl font-medium text-[oklch(18%_0.005_12)]">
-								Eventos presenciales
-							</h3>
-							<p class="mt-3 text-sm leading-relaxed text-[oklch(45%_0.01_12)] max-w-md">
-								Apariciones en lanzamientos, activaciones y eventos de marca.
-								Contenido en vivo que amplifica el alcance del evento.
-							</p>
-						</div>
+					<div class="px-8 py-8 text-center">
+						<dt class="font-serif text-4xl font-normal tracking-[-0.02em] tabular-nums text-[#1C1615] sm:text-5xl">4.2%</dt>
+						<dd class="mt-2 text-xs font-medium tracking-[0.14em] uppercase text-[#7A6F69]">Engagement medio</dd>
+						<p class="mt-2 text-xs leading-relaxed text-[#6E635D]">Por encima del promedio de la industria wellness.</p>
 					</div>
-				</div>
-			</section>
-
-			{/* CTA */}
-			<section class="py-24 px-4">
-				<div class="mx-auto max-w-2xl text-center">
-					<h2 class="font-serif text-3xl font-medium tracking-tight text-[oklch(18%_0.005_12)] sm:text-4xl">
-						Platiquemos de tu proyecto
-					</h2>
-					<p class="mt-5 text-base leading-relaxed text-[oklch(45%_0.01_12)]">
-						Cuéntame sobre tu marca y lo que buscas lograr. Respondo en menos de
-						48 horas con una propuesta personalizada.
-					</p>
-					<div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-						<a
-							href="mailto:colaboraciones@nutralech.com"
-							class="inline-flex h-12 items-center gap-2.5 rounded-full bg-[#C54B5B] px-8 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#C54B5B]"
-						>
-							<Mail class="h-4 w-4" />
-							Escríbeme
-						</a>
-						<a
-							href="https://wa.me/message/BLYZCVYW2MOAJ1"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="inline-flex h-12 items-center gap-2.5 rounded-full border border-[oklch(85%_0.005_12)] px-8 text-sm font-medium text-[oklch(30%_0.005_12)] transition-colors duration-200 hover:border-[#DA5F6F] hover:text-[#B5404F]"
-						>
-							WhatsApp directo
-						</a>
+					<div class="px-8 py-8 text-center">
+						<dt class="font-serif text-4xl font-normal tracking-[-0.02em] tabular-nums text-[#1C1615] sm:text-5xl">12+</dt>
+						<dd class="mt-2 text-xs font-medium tracking-[0.14em] uppercase text-[#7A6F69]">Alianzas recurrentes</dd>
+						<p class="mt-2 text-xs leading-relaxed text-[#6E635D]">Marcas de alimentación y bienestar de largo plazo.</p>
 					</div>
-					<p class="mt-6 text-xs text-[oklch(48%_0.005_12)]">
-						También puedes usar el{" "}
-						<a href="/contacto" class="underline underline-offset-2 hover:text-[#B5404F]">
-							formulario de contacto
-						</a>{" "}
-						seleccionando "Colaboración profesional".
-					</p>
-				</div>
-			</section>
+				</dl>
+			</div>
 		</div>
+	</section>
+
+	{/* Collaboration formats + dark espresso pitch CTA */}
+	<section class="border-t border-[#E6DDD2] bg-[#FCFBF9] py-24">
+		<div class="mx-auto max-w-[1320px] px-5 sm:px-10 lg:px-14">
+			<div class="mb-14 max-w-2xl">
+				<p class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#B5404F]">Formatos</p>
+				<h2 class="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-[#1C1615] sm:text-5xl" style="line-height: 1.06;">
+					Cómo trabajamos <em class="italic">juntos</em>
+				</h2>
+			</div>
+
+			<div class="grid gap-6 md:grid-cols-2">
+				{
+					formats.map((f) => (
+						<article class="rounded-[22px] border border-[#E5DDD2] bg-[#FAF7F2] p-8 transition-shadow duration-250 hover:shadow-[0_22px_50px_-34px_rgba(28,22,21,0.2)] sm:p-10">
+							<span class="font-serif text-sm tabular-nums text-[#B5404F]">{f.num}</span>
+							<h3 class="mt-3 font-serif text-2xl font-normal text-[#1C1615]">{f.title}</h3>
+							<p class="mt-3 max-w-md text-sm leading-relaxed text-[#574E4A]">{f.description}</p>
+						</article>
+					))
+				}
+			</div>
+
+			{/* Dark espresso closing CTA */}
+			<div class="mt-16 rounded-[28px] bg-[#171210] px-8 py-16 text-center text-[#FAF5EE] shadow-[0_32px_70px_-34px_rgba(23,18,17,0.52)] sm:px-14 sm:py-20">
+				<p class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#E98A97]">
+					Propuestas a la medida
+				</p>
+				<h2 class="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] sm:text-5xl">
+					Platiquemos de tu <em class="italic">proyecto.</em>
+				</h2>
+				<p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#D8CEC3]">
+					Cuéntame sobre tu marca y lo que buscas lograr. Respondo en menos de 48 horas con disponibilidad y propuesta personalizada.
+				</p>
+				<div class="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+					<a
+						href="mailto:colaboraciones@nutralech.com"
+						class="inline-flex h-12 items-center gap-2 rounded-full bg-[#C54B5B] px-8 text-sm font-medium text-[#FAF7F2] shadow-[0_14px_30px_-14px_rgba(197,75,91,0.55)] transition-colors hover:bg-[#AD3E4D]"
+					>
+						<Mail class="h-4 w-4" />
+						<span>Escríbeme</span>
+						<ArrowRight class="h-4 w-4" />
+					</a>
+					<a
+						href="https://wa.me/message/BLYZCVYW2MOAJ1"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex h-12 items-center rounded-full border border-[#FAF5EE]/22 px-8 text-sm font-medium text-[#FAF5EE] transition-colors hover:border-[#FAF5EE]/50"
+					>
+						WhatsApp directo
+					</a>
+				</div>
+				<p class="mt-6 text-xs text-[#A89C92]">
+					También puedes usar el{" "}
+					<a href="/contacto" class="text-[#F49AA5] underline underline-offset-4 hover:text-white">
+						formulario de contacto
+					</a>{" "}
+					seleccionando "Colaboración profesional".
+				</p>
+			</div>
+		</div>
+	</section>
 </Layout>

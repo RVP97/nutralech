@@ -1,0 +1,53 @@
+---
+import { ArrowLeft } from "@lucide/astro";
+
+interface Props {
+	title: string;
+	description: string;
+	eyebrow?: string;
+}
+
+const { title, description, eyebrow = "Nutralech Lab · Herramientas" } = Astro.props;
+---
+<div class="relative overflow-hidden bg-[#F6F1EA] pt-28 pb-10 sm:pt-32 sm:pb-12">
+	<img
+		src="/images/sections/hero-plaster-bg.webp"
+		alt=""
+		aria-hidden="true"
+		fetchpriority="high"
+		decoding="async"
+		class="pointer-events-none absolute inset-x-0 top-0 h-[400px] w-full object-cover object-right opacity-72"
+	/>
+	<div
+		aria-hidden="true"
+		class="pointer-events-none absolute inset-x-0 top-0 h-[400px] bg-gradient-to-b from-transparent via-[#F6F1EA]/45 to-[#F6F1EA]"
+	></div>
+
+	<div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+		<nav aria-label="Breadcrumb" class="mb-7 flex flex-wrap items-center gap-2 text-xs text-[#786D67]">
+			<a href="/" class="transition-colors hover:text-[#B5404F]">Inicio</a>
+			<span aria-hidden="true" class="text-[#C7BBAE]">/</span>
+			<a href="/herramientas" class="inline-flex items-center gap-1 transition-colors hover:text-[#B5404F]">
+				<ArrowLeft class="h-3 w-3" />
+				<span>Herramientas</span>
+			</a>
+			<span aria-hidden="true" class="text-[#C7BBAE]">/</span>
+			<span class="font-medium text-[#1C1615]">{title}</span>
+		</nav>
+
+		<div class="max-w-3xl">
+			<p class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#B5404F]">
+				{eyebrow}
+			</p>
+			<h1
+				class="mt-3 font-serif font-normal tracking-[-0.025em] text-[#1C1615]"
+				style="font-size: clamp(2.15rem, 4.2vw, 3.35rem); line-height: 1.08;"
+			>
+				{title}
+			</h1>
+			<p class="mt-4 max-w-[60ch] text-base leading-relaxed text-[#574E4A]">
+				{description}
+			</p>
+		</div>
+	</div>
+</div>

@@ -69,7 +69,7 @@ const placeholder = (metric: string, imperial: string) => JSON.stringify({ field
 		</form>
 
 		<div data-part="result" hidden class="space-y-4" aria-live="polite">
-			<div class="rounded-lg border p-4 space-y-2">
+			<div class="rounded-2xl bg-[#171210] p-6 text-[#FAF5EE] shadow-[0_20px_42px_-24px_rgba(23,18,17,0.5)] space-y-2 [&_svg]:text-[#E98A97] [&_.text-muted-foreground]:text-[#CFC4B9]">
 				<div class="flex items-center gap-2">
 					<Scale class="h-5 w-5 text-muted-foreground" />
 					<span class="font-medium">Análisis de Grasa Corporal</span>
@@ -83,7 +83,7 @@ const placeholder = (metric: string, imperial: string) => JSON.stringify({ field
 					["Deurenberg", "Estimación basada en IMC, edad y género"],
 					["Jackson-Pollock", "Fórmula basada en densidad corporal y medidas antropométricas"],
 				].map(([method, description]) => (
-					<div class="rounded-lg bg-gray-50 p-3">
+					<div class="rounded-xl border border-[#E6DDD2] bg-[#F5EFE7] p-3.5">
 						<div class="flex justify-between items-center">
 							<div class="font-medium">{method}</div>
 							<div class="text-lg font-bold" data-out={method}></div>
@@ -92,7 +92,7 @@ const placeholder = (metric: string, imperial: string) => JSON.stringify({ field
 					</div>
 				))}
 			</div>
-			<div class="rounded-lg bg-gray-50 p-4 space-y-3">
+			<div class="rounded-2xl border border-[#E6DDD2] bg-[#F5EFE7] p-5 space-y-3">
 				<div class="flex items-center gap-2">
 					<Info class="h-5 w-5 text-muted-foreground" />
 					<span class="font-medium">Recomendaciones Personalizadas</span>
@@ -114,7 +114,7 @@ const placeholder = (metric: string, imperial: string) => JSON.stringify({ field
 		female: [14, 21, 25, 32],
 	};
 	const LABELS = [
-		["Muy Bajo", "Puede ser poco saludable", "text-blue-600"],
+		["Muy Bajo", "Puede ser poco saludable", "text-[#7C6854]"],
 		["Atlético", "Excelente", "text-green-700"],
 		["Bueno", "Saludable", "text-green-700"],
 		["Aceptable", "Normal", "text-yellow-700"],

@@ -5,6 +5,7 @@
  */
 import { ClientRouter } from "astro:transitions";
 import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import newsreaderLatin from "@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url";
 import JsonLd from "@/components/JsonLd.astro";
 import Seo from "@/components/Seo.astro";
 import Footer from "@/components/sections/Footer.astro";
@@ -12,20 +13,27 @@ import Navbar from "@/components/sections/Navbar.astro";
 import { GTM_ID, GTM_SNIPPET } from "@/lib/gtm";
 import { type PageSeo, SITE_JSON_LD } from "@/lib/seo";
 import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/newsreader/opsz-italic.css";
 import "@/styles/global.css";
 import "@/styles/view-transitions.css";
 
 interface Props {
 	seo: PageSeo;
+	/** Start content at y = 0 behind the floating navbar (home page hero wash). */
+	bleedTop?: boolean;
+	/** Hide navbar at y = 0 and reveal on scroll (for dark full-viewport cover pages). */
+	revealNavOnScroll?: boolean;
 }
 
-const { seo } = Astro.props;
+const { seo, bleedTop = false, revealNavOnScroll = false } = Astro.props;
 ---
 <html lang="es">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={newsreaderLatin} as="font" type="font/woff2" crossorigin />
 		<Seo seo={seo} />
 		<JsonLd schema={SITE_JSON_LD} />
 		<slot name="head" />
@@ -41,9 +49,9 @@ const { seo } = Astro.props;
 			import "../scripts/view-transitions";
 		</script>
 	</head>
-	<body class="pt-24 flex flex-col min-h-screen">
+	<body class:list={["flex flex-col min-h-screen bg-[#FAF7F2] text-[#1C1615] antialiased", !bleedTop && "pt-24"]}>
 		<noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-		<Navbar />
+		<Navbar revealOnScroll={revealNavOnScroll} />
 		<main><slot /></main>
 		<Footer />
 	</body>

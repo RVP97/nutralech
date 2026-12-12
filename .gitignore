@@ -1,4 +1,9 @@
 /node_modules
+/.agents
+/.claude/skills
+/.claude/worktrees
+/work
+/qa-captures
 /dist
 /.astro
 /.wrangler

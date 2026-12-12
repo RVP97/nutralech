@@ -62,35 +62,37 @@ import Select from "./Select.astro";
 		</form>
 
 		<div data-part="result" hidden class="space-y-4" aria-live="polite">
-			<div class="rounded-lg border p-4 space-y-2">
-				<div class="flex items-center gap-2">
-					<Scale class="h-5 w-5 text-muted-foreground" />
-					<span class="font-medium">Tu IMC Calculado</span>
+			<div class="rounded-2xl bg-[#171210] p-6 text-[#FAF5EE] shadow-[0_20px_42px_-24px_rgba(23,18,17,0.5)] space-y-2.5">
+				<div class="flex items-center gap-2 text-[11px] font-medium tracking-[0.16em] uppercase text-[#E98A97]">
+					<Scale class="h-4 w-4" />
+					<span>Tu IMC calculado</span>
 				</div>
-				<div class="text-2xl font-bold" data-out="bmi"></div>
-				<div class="font-medium" data-part="category"></div>
+				<div class="flex items-baseline gap-3">
+					<span class="font-serif text-4xl font-normal tabular-nums text-[#FAF5EE]" data-out="bmi"></span>
+					<span class="text-sm font-medium" data-part="category"></span>
+				</div>
 			</div>
-			<div class="rounded-lg bg-gray-50 p-4 space-y-2">
-				<div class="font-medium">Recomendación de Salud</div>
-				<p class="text-sm text-muted-foreground" data-out="suggestion"></p>
+			<div class="rounded-2xl border border-[#E6DDD2] bg-[#F5EFE7] p-5 space-y-2">
+				<div class="font-serif text-base font-normal text-[#1C1615]">Recomendación de Salud</div>
+				<p class="text-sm leading-relaxed text-[#574E4A]" data-out="suggestion"></p>
 			</div>
 		</div>
 
 		<div class="mt-6">
-			<h3 class="text-lg font-semibold mb-2">Tabla de IMC</h3>
-			<div class="overflow-x-auto">
+			<h3 class="mb-3 font-serif text-lg font-normal text-[#1C1615]">Tabla de IMC</h3>
+			<div class="overflow-x-auto rounded-xl border border-[#E6DDD2]">
 				<table class="w-full text-sm">
 					<thead>
-						<tr class="bg-gray-100">
-							<th class="p-2 text-left">IMC</th>
-							<th class="p-2 text-left">Categoría</th>
+						<tr class="bg-[#F2EAE0] text-[11px] font-medium tracking-[0.12em] uppercase text-[#6D625C]">
+							<th class="px-4 py-2.5 text-left">IMC</th>
+							<th class="px-4 py-2.5 text-left">Categoría</th>
 						</tr>
 					</thead>
-					<tbody>
-						<tr><td class="p-2 border-b">Menos de 18.5</td><td class="p-2 border-b text-blue-600">Bajo peso</td></tr>
-						<tr><td class="p-2 border-b">18.5 - 24.9</td><td class="p-2 border-b text-green-700">Peso normal</td></tr>
-						<tr><td class="p-2 border-b">25.0 - 29.9</td><td class="p-2 border-b text-yellow-700">Sobrepeso</td></tr>
-						<tr><td class="p-2">30.0 o más</td><td class="p-2 text-red-600">Obesidad</td></tr>
+					<tbody class="divide-y divide-[#ECE4DA] bg-[#FCFBF9] text-[#463D39]">
+						<tr><td class="px-4 py-2.5">Menos de 18.5</td><td class="px-4 py-2.5 font-medium text-[#7C6854]">Bajo peso</td></tr>
+						<tr><td class="px-4 py-2.5">18.5 - 24.9</td><td class="px-4 py-2.5 font-medium text-[#3B7454]">Peso normal</td></tr>
+						<tr><td class="px-4 py-2.5">25.0 - 29.9</td><td class="px-4 py-2.5 font-medium text-[#A46B2E]">Sobrepeso</td></tr>
+						<tr><td class="px-4 py-2.5">30.0 o más</td><td class="px-4 py-2.5 font-medium text-[#B5404F]">Obesidad</td></tr>
 					</tbody>
 				</table>
 			</div>
@@ -102,10 +104,10 @@ import Select from "./Select.astro";
 	import { error, num, out, part, register, str } from "@/scripts/tools/calc";
 
 	const category = (bmi: number) => {
-		if (bmi < 18.5) return { category: "Bajo peso", color: "text-blue-600" };
-		if (bmi < 25) return { category: "Peso normal", color: "text-green-700" };
-		if (bmi < 30) return { category: "Sobrepeso", color: "text-yellow-700" };
-		return { category: "Obesidad", color: "text-red-600" };
+		if (bmi < 18.5) return { category: "Bajo peso", color: "text-[#D9B895]" };
+		if (bmi < 25) return { category: "Peso saludable", color: "text-[#8AD0A6]" };
+		if (bmi < 30) return { category: "Sobrepeso", color: "text-[#E6BA78]" };
+		return { category: "Obesidad", color: "text-[#F49AA5]" };
 	};
 	const suggestion = (bmi: number) => {
 		if (bmi < 18.5)

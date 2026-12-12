@@ -1,31 +1,45 @@
 ---
-import { ArrowRight, Check, FileText, Leaf, Star } from "@lucide/astro";
-import Picture from "@/components/Picture.astro";
-import { buttonClass } from "@/components/ui/button";
-import Card from "@/components/ui/Card.astro";
-import CardContent from "@/components/ui/CardContent.astro";
-import Layout from "@/layouts/Layout.astro";
+import { ArrowRight, Check } from "@lucide/astro";
 import JsonLd from "@/components/JsonLd.astro";
+import Layout from "@/layouts/Layout.astro";
 import { PROFILE_JSON_LD } from "@/lib/schema";
 import { pageSeo } from "@/lib/seo";
 
 const services = [
 	{
-		title: "Plan a distancia",
-		description: "Plan alimenticio 100% personalizado sin consulta presencial ni videollamada",
+		num: "01",
+		title: "Enfoque clínico a distancia",
+		description: "Plan alimenticio 100% personalizado sin consulta presencial ni videollamada, basado en tu historia clínica real.",
 	},
 	{
-		title: "Asesoramiento Global",
-		description: "Nutrición sin fronteras, desde cualquier parte del mundo",
+		num: "02",
+		title: "Asesoramiento global",
+		description: "Nutrición sin fronteras: pacientes acompañados en 6 continentes, adaptado a los ingredientes de tu ciudad.",
 	},
 	{
-		title: "Soporte por WhatsApp",
-		description: "Dudas del plan y seguimiento cercano después de la entrega",
+		num: "03",
+		title: "Soporte cercano por WhatsApp",
+		description: "Resolución directa de dudas sobre tu plan, salidas a comer y ajustes prácticos en menos de 24 horas.",
 	},
 	{
-		title: "Planes personalizados",
-		description: "Planes por equivalencias con ejemplos de menú adaptados a tus metas",
+		num: "04",
+		title: "Sistema de equivalencias",
+		description: "Intercambios reales con menús ejemplo para aprender a comer con libertad y sostener resultados a largo plazo.",
 	},
+];
+
+const milestones = [
+	{ label: "Formación", value: "Universidad Iberoamericana · IBERO" },
+	{ label: "Distinción", value: "Mención Honorífica" },
+	{ label: "Comunidad", value: "780K+ seguidores" },
+	{ label: "Alcance", value: "500+ pacientes en 6 continentes" },
+];
+
+const pillars = [
+	"Nutrición personalizada basada en tu estilo de vida y rutina real",
+	"Integración de hábitos saludables sostenibles sin restricciones extremas",
+	"Apoyo cercano y práctico por WhatsApp durante todo tu proceso",
+	"Educación nutricional basada en evidencia para decisiones informadas",
 ];
 
 const seo = pageSeo({
@@ -45,189 +59,201 @@ const seo = pageSeo({
 	url: "https://www.nutralech.com/acerca-de-mi",
 });
 ---
-<Layout seo={seo}>
+<Layout seo={seo} bleedTop>
 	<JsonLd slot="head" schema={PROFILE_JSON_LD} />
-		<div class="min-h-screen py-12 md:py-0 bg-linear-to-b from-white via-pink-50/50 to-white">
-			<div class="pointer-events-none absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjE4LCA5NSwgMTExLCAwLjA3KSIvPjwvc3ZnPg==')] opacity-40" />
-			<div class="absolute top-20 right-0 w-96 h-96 rounded-full bg-[#DA5F6F]/20 blur-[128px]" />
-			<div class="absolute bottom-0 right-20 w-96 h-96 rounded-full bg-yellow-200/30 blur-[128px]" />
 
-			<div class="container relative px-4 mx-auto">
-				<section class="py-8 md:py-24">
-					<div class="grid lg:grid-cols-2 gap-12 items-center lg:gap-8 xl:gap-16">
-						<div class="space-y-8">
-							<div class="inline-flex items-center gap-2 text-[#B5404F] font-semibold bg-[#DA5F6F]/10 px-4 py-2 rounded-full">
-								<Leaf class="h-5 w-5" />
-								Nutrición & Bienestar
+	{/* Board S4 center: Distinct editorial biography hero with walnut-framed portrait + sunlit botanical ceramic still-life */}
+	<section class="relative overflow-hidden bg-[#F6F1EA] pt-30 pb-20 sm:pt-34 sm:pb-24">
+		<img
+			src="/images/sections/hero-plaster-bg.webp"
+			alt=""
+			aria-hidden="true"
+			fetchpriority="high"
+			decoding="async"
+			class="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-82"
+		/>
+		<div
+			aria-hidden="true"
+			class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F6F1EA] to-transparent"
+		></div>
+
+		<div class="relative mx-auto max-w-[1320px] px-5 sm:px-10 lg:px-14">
+			{/* Centered editorial masthead */}
+			<header class="mx-auto max-w-3xl text-center">
+				<p class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#B5404F] sm:text-xs">
+					Biografía · Nutrición clínica & bienestar
+				</p>
+				<h1
+					class="mt-3.5 font-serif font-normal tracking-[-0.028em] text-[#1C1615]"
+					style="font-size: clamp(2.7rem, 5.4vw, 4.7rem); line-height: 1.04;"
+				>
+					Acerca de <em class="italic text-[#B5404F]">mí</em>
+				</h1>
+				<p class="mx-auto mt-5 max-w-[56ch] text-base leading-relaxed text-[#4C433F] sm:text-lg">
+					Soy Marialy Alonso, nutrióloga egresada con Mención Honorífica de la Universidad Iberoamericana. Ayudo a personas en todo el mundo a transformar su relación con la comida mediante ciencia clínica y hábitos sostenibles.
+				</p>
+			</header>
+
+			{/* Board S4: Diptych Editorial Gallery Spread (Walnut-framed Marialy portrait + Botanical ceramic amphora still-life) */}
+			<div class="mx-auto mt-14 grid max-w-5xl items-stretch gap-6 sm:grid-cols-2 lg:gap-8">
+				{/* Left: Sculptural walnut wood gallery frame around authentic studio portrait */}
+				<div class="rounded-[18px] bg-[#4A3429] p-3.5 shadow-[0_32px_70px_-34px_rgba(28,22,21,0.45)] sm:p-4">
+					<div class="h-full overflow-hidden rounded-[10px] bg-[#EFE9E1] p-2.5 sm:p-3">
+						<img
+							src="/images/marialy-2.webp"
+							alt="Marialy Alonso, nutrióloga fundadora de Nutralech"
+							width="900"
+							height="1125"
+							fetchpriority="high"
+							class="aspect-[4/4.8] h-full w-full rounded-[6px] object-cover object-top"
+						/>
+					</div>
+				</div>
+
+				{/* Right: Sunlit Mediterranean botanical ceramic amphora still life */}
+				<div class="overflow-hidden rounded-[18px] border border-[#E3D9CD] bg-[#EAE2D6] shadow-[0_30px_68px_-36px_rgba(28,22,21,0.28)]">
+					<img
+						src="/images/sections/about-botanical-atelier.webp"
+						alt="Ánfora de cerámica con ramas de olivo y cuadernos de lino sobre piedra travertino bajo luz natural"
+						width="1000"
+						height="1333"
+						fetchpriority="high"
+						class="aspect-[4/4.8] h-full w-full object-cover"
+					/>
+				</div>
+			</div>
+
+			{/* Board S4: Editorial Credentials Ribbon */}
+			<div class="mx-auto mt-8 max-w-5xl rounded-[22px] border border-[#E5DDD2] bg-[#FCFBF9] p-6 shadow-[0_22px_50px_-36px_rgba(28,22,21,0.18)] sm:px-8 sm:py-7">
+				<dl class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+					{
+						milestones.map((m) => (
+							<div class="border-l-2 border-[#C54B5B]/35 pl-4">
+								<dt class="text-[10.5px] font-medium tracking-[0.16em] uppercase text-[#8A7D76]">
+									{m.label}
+								</dt>
+								<dd class="mt-1.5 font-serif text-lg font-normal leading-snug text-[#1C1615]">
+									{m.value}
+								</dd>
 							</div>
-
-							<h1 class="font-serif text-5xl font-medium tracking-tight sm:text-6xl md:text-7xl text-gray-900">
-								Marialy <span class="text-[#B5404F]">Alonso</span>
-							</h1>
-
-							<p class="text-xl text-gray-600 md:text-2xl max-w-xl leading-relaxed">
-								Transformando vidas a través de la{" "}
-								<span class="font-semibold text-[#B5404F]">
-									nutrición consciente
-								</span>{" "}
-								y el{" "}
-								<span class="font-semibold text-[#B5404F]">
-									bienestar integral
-								</span>
-								.
-							</p>
-
-							<div class="flex flex-wrap gap-4 items-center">
-								<a
-									href="/#precios"
-									class="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-[#C54B5B] px-8 font-medium text-white transition-colors hover:bg-[#B03F4F] text-lg"
-								>
-									<FileText class="h-5 w-5" />
-									Ver plan a distancia
-								</a>
-
-								<a
-									href="/#precios"
-									class="inline-flex h-14 items-center justify-center gap-2 rounded-full border-2 border-[#DA5F6F] bg-transparent px-8 font-medium text-[#B5404F] transition-colors hover:bg-[#DA5F6F]/5 text-lg"
-								>
-									Ver precios
-									<ArrowRight class="h-5 w-5" />
-								</a>
-							</div>
-
-							<div class="flex items-center gap-4 text-gray-600">
-								<div class="flex">
-									{[1, 2, 3, 4, 5].map((star) => (
-										<Star
-											class="h-5 w-5 fill-[#DA5F6F] text-[#B5404F]"
-										/>
-									))}
-								</div>
-								<p class="text-sm">Más de 500 clientes satisfechos</p>
-							</div>
-						</div>
-
-						<div class="relative w-full max-w-lg mx-auto lg:max-w-none">
-							<div class="absolute inset-0 bg-linear-to-br from-[#DA5F6F]/20 to-yellow-200/30 rounded-3xl transform rotate-3"></div>
-							<Picture
-								src="/images/marialy.webp"
-								alt="Marialy Alonso, nutricionista profesional"
-								width={600}
-								height={600}
-								sizes="(max-width: 1024px) min(100vw, 512px), 600px"
-								priority
-								class="rounded-3xl shadow-lg relative z-10 transform -rotate-3 transition-transform hover:rotate-0 duration-300 w-full h-auto"
-							/>
-						</div>
-					</div>
-				</section>
-
-				<section class="py-16" id="servicios">
-					<div class="text-center mb-8">
-						<h2 class="mt-4 text-4xl font-serif font-medium tracking-tight sm:text-5xl">
-							Mis Servicios
-						</h2>
-						<p class="mt-4 text-base text-muted-foreground max-w-2xl mx-auto">
-							Conoce los servicios que ofrezco para ayudarte a alcanzar tus
-							objetivos
-						</p>
-					</div>
-					<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-						{services.map((service) => (
-							<Card
-								class="bg-white hover:shadow-lg transition-shadow duration-300"
-							>
-								<CardContent class="p-6 flex flex-col items-center text-center h-full">
-									<h3 class="text-xl font-semibold mb-2 text-gray-900">
-										{service.title}
-									</h3>
-									<p class="text-gray-600 mb-4 grow">
-										{service.description}
-									</p>
-									<a
-										href="/#precios"
-										class="text-[#B5404F] hover:text-[#9A3443] p-0 h-auto font-semibold mt-auto inline-flex items-center"
-									>
-										Saber más <ArrowRight class="ml-1 h-4 w-4" />
-									</a>
-								</CardContent>
-							</Card>
-						))}
-					</div>
-				</section>
-
-				<section class="py-8">
-					<div class="text-center mb-8">
-						<h2 class="mt-4 text-4xl font-serif font-medium tracking-tight sm:text-5xl">
-							Mi Enfoque
-						</h2>
-						<p class="mt-4 text-base text-muted-foreground max-w-2xl mx-auto">
-							Conoce mi enfoque para ayudarte a alcanzar tus objetivos
-						</p>
-					</div>
-					<div class="grid md:grid-cols-2 gap-8">
-						<Card class="bg-white">
-							<CardContent class="p-8">
-								<h3 class="text-2xl font-semibold mb-4">Mi Filosofía</h3>
-								<p class="text-gray-700 leading-relaxed mb-6">
-									Creo firmemente en que la nutrición va más allá de contar
-									calorías. Se trata de nutrir tu cuerpo, mente y espíritu de
-									manera integral. Mi enfoque se basa en la ciencia más
-									reciente, pero también en la comprensión profunda de que cada
-									persona es única.
-								</p>
-							</CardContent>
-						</Card>
-						<Card class="bg-white">
-							<CardContent class="p-8">
-								<h3 class="text-2xl font-semibold mb-6">
-									Pilares de mi Trabajo
-								</h3>
-								<ul class="space-y-4">
-									{[
-										"Nutrición personalizada basada en tu estilo de vida",
-										"Integración de hábitos saludables sostenibles",
-										"Apoyo emocional y motivacional continuo",
-										"Educación nutricional para decisiones informadas",
-									].map((item) => (
-										<li class="flex items-start">
-											<Check class="h-6 w-6 text-[#B5404F] mr-2 shrink-0" />
-											<span class="text-gray-700">{item}</span>
-										</li>
-									))}
-								</ul>
-							</CardContent>
-						</Card>
-					</div>
-				</section>
-
-
-				<section class="py-16">
-					<div class="bg-linear-to-br from-[#DA5F6F] to-[#FF8C94] text-white rounded-3xl p-12 relative overflow-hidden">
-						<div class="absolute inset-0 bg-pattern opacity-10"></div>
-						<div class="relative z-10 max-w-4xl mx-auto text-center">
-							<h2 class="text-4xl font-serif font-medium mb-6">
-								¿Listo para transformar tu vida?
-							</h2>
-							<p class="text-xl mb-8 leading-relaxed">
-								Descubre cómo una nutrición personalizada puede elevar cada
-								aspecto de tu vida. Juntos, crearemos un plan que se adapte
-								perfectamente a tus necesidades y metas, guiándote hacia un
-								futuro más saludable y equilibrado.
-							</p>
-							<div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-								<a href="/#precios" class={buttonClass({ variant: "plain", class: "bg-white text-[#B5404F] hover:bg-gray-100 text-lg px-8 py-6 h-auto rounded-full transition-colors duration-300 shadow-lg hover:shadow-xl" })}>
-									Comienza Tu Viaje Nutricional
-								</a>
-								<a href="/#servicios" class={buttonClass({ variant: "plain", class: "bg-transparent hover:text-white border-2 border-white text-white hover:bg-white/10 text-lg px-8 py-6 rounded-full transition-colors duration-300 h-auto" })}>
-									Conoce Más
-								</a>
-							</div>
-						</div>
-						<div class="absolute bottom-0 left-0 w-24 h-24 bg-white/20 rounded-full -mb-12 -ml-12"></div>
-						<div class="absolute top-0 right-0 w-32 h-32 bg-white/20 rounded-full -mt-16 -mr-16"></div>
-					</div>
-				</section>
+						))
+					}
+				</dl>
 			</div>
 		</div>
+	</section>
+
+	{/* Board S4: Hairline 01–04 Methodology & Services Grid */}
+	<section id="servicios" class="border-t border-[#E6DDD2] bg-[#FCFBF9] py-24">
+		<div class="mx-auto max-w-[1320px] px-5 sm:px-10 lg:px-14">
+			<div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+				<div class="max-w-2xl">
+					<p class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#B5404F]">Metodología</p>
+					<h2 class="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-[#1C1615] sm:text-5xl" style="line-height: 1.06;">
+						Cómo te <em class="italic">acompaño</em>
+					</h2>
+				</div>
+				<a
+					href="/#precios"
+					class="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[#C54B5B] px-7 text-sm font-medium text-[#FAF7F2] shadow-[0_12px_26px_-12px_rgba(197,75,91,0.55)] transition-colors hover:bg-[#AD3E4D]"
+				>
+					<span>Ver planes · $1,200 MXN</span>
+					<ArrowRight class="h-4 w-4" />
+				</a>
+			</div>
+
+			<div class="mt-14 grid border-y border-[#E6DDD2] md:grid-cols-2">
+				{
+					services.map((service, i) => (
+						<article
+							class:list={[
+								"flex flex-col justify-between p-8 sm:p-10",
+								i % 2 === 1 && "md:border-l md:border-[#E6DDD2]",
+								i >= 2 && "border-t border-[#E6DDD2]",
+								i === 1 && "border-t border-[#E6DDD2] md:border-t-0",
+							]}
+						>
+							<div>
+								<span class="font-serif text-lg tabular-nums text-[#B5404F]">{service.num}</span>
+								<h3 class="mt-3 font-serif text-2xl font-normal text-[#1C1615]">{service.title}</h3>
+								<p class="mt-3 max-w-md text-sm leading-relaxed text-[#574E4A]">{service.description}</p>
+							</div>
+							<a
+								href="/#precios"
+								class="mt-6 inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.04em] text-[#B5404F] transition-colors hover:text-[#962E3C]"
+							>
+								<span>Conocer el Plan a distancia</span>
+								<ArrowRight class="h-3.5 w-3.5" />
+							</a>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	{/* Philosophy, Pillars & Dark Espresso Closing CTA */}
+	<section class="border-t border-[#E6DDD2] bg-[#F6F1EA] py-24">
+		<div class="mx-auto max-w-[1320px] px-5 sm:px-10 lg:px-14">
+			<div class="grid gap-8 lg:grid-cols-2 lg:gap-12">
+				<div class="rounded-[24px] border border-[#E5DDD2] bg-[#FCFBF9] p-9 sm:p-12">
+					<p class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#B5404F]">Mi enfoque</p>
+					<h2 class="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-[#1C1615] sm:text-4xl">
+						Mi filosofía
+					</h2>
+					<p class="mt-5 text-base leading-relaxed text-[#463D39]">
+						Creo firmemente en que la nutrición va más allá de contar calorías o restringir grupos de alimentos. Se trata de nutrir tu cuerpo, mente y energía de manera integral. Mi enfoque combina la ciencia clínica más reciente con la comprensión profunda de que cada persona, rutina y cultura alimentaria es única.
+					</p>
+					<p class="mt-6 font-serif text-2xl italic text-[#7B6E68]">— Marialy Alonso</p>
+				</div>
+
+				<div class="rounded-[24px] border border-[#E5DDD2] bg-[#FCFBF9] p-9 sm:p-12">
+					<p class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#B5404F]">Principios</p>
+					<h2 class="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-[#1C1615] sm:text-4xl">
+						Pilares de mi trabajo
+					</h2>
+					<ul class="mt-6 divide-y divide-[#EDE5DA]">
+						{
+							pillars.map((item) => (
+								<li class="flex items-start gap-3.5 py-3.5 first:pt-0 last:pb-0">
+									<span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#C54B5B]/12 text-[#B5404F]">
+										<Check class="h-3 w-3" />
+									</span>
+									<span class="text-sm leading-relaxed text-[#463D39] sm:text-[15px]">{item}</span>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			</div>
+
+			{/* Deep espresso luxury closing CTA banner */}
+			<div class="mt-16 overflow-hidden rounded-[28px] bg-[#171210] px-8 py-16 text-center text-[#FAF5EE] shadow-[0_32px_70px_-34px_rgba(23,18,17,0.55)] sm:px-14 sm:py-20">
+				<p class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#E98A97]">
+					Comienza hoy · 100% en línea
+				</p>
+				<h2 class="mx-auto mt-3 max-w-2xl font-serif text-3xl font-normal tracking-[-0.02em] sm:text-5xl" style="line-height: 1.08;">
+					¿Lista para transformar tu relación <em class="italic">con la comida?</em>
+				</h2>
+				<p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#D8CEC3]">
+					Crearemos un plan 100% adaptado a tus metas, horarios y gustos, guiándote hacia hábitos sostenibles y reales.
+				</p>
+				<div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+					<a
+						href="/#precios"
+						class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#C54B5B] px-8 text-sm font-medium text-[#FAF7F2] transition-colors hover:bg-[#AD3E4D]"
+					>
+						<span>Empezar mi plan · $1,200 MXN</span>
+						<ArrowRight class="h-4 w-4" />
+					</a>
+					<a
+						href="/#mesa"
+						class="inline-flex h-12 items-center justify-center rounded-full border border-[#FAF5EE]/22 px-7 text-sm font-medium text-[#FAF5EE] transition-colors hover:border-[#FAF5EE]/50"
+					>
+						Explorar mesa de equivalencias
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
 </Layout>

@@ -1,7 +1,8 @@
 ---
+import { ArrowRight, Clock, Globe, Mail, MessageCircle } from "@lucide/astro";
+import JsonLd from "@/components/JsonLd.astro";
 import ContactForm from "@/components/sections/ContactForm.astro";
 import Layout from "@/layouts/Layout.astro";
-import JsonLd from "@/components/JsonLd.astro";
 import { breadcrumbs } from "@/lib/schema";
 import { pageSeo } from "@/lib/seo";
 import { WA_LINK } from "@/lib/site";
@@ -14,80 +15,160 @@ const seo = pageSeo({
 	url: "https://www.nutralech.com/contacto",
 });
 ---
-<Layout seo={seo}>
+<Layout seo={seo} bleedTop>
 	<JsonLd slot="head" schema={breadcrumbs(["Contacto", "/contacto"])} />
-		<section class="relative">
-			{/* Hero */}
-			<div class="bg-[oklch(96%_0.015_12)] py-12">
-				<div class="container px-4 mx-auto">
-					<div class="grid lg:grid-cols-2 gap-12 items-center py-16 md:py-24">
-						<div class="space-y-6 max-w-xl">
-							<h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-medium tracking-tight text-[oklch(18%_0.005_12)]">
-								Hablemos de tu salud
-							</h1>
-							<p class="text-base md:text-lg leading-relaxed text-[oklch(40%_0.01_12)]">
-								Si tienes dudas sobre el Plan a distancia, precios o cómo
-								funciona el proceso, escríbeme directamente. También puedes
-								revisar las{" "}
-								<a
-									href="/#faq"
-									class="text-[#B5404F] underline underline-offset-4 decoration-[#DA5F6F]/30 hover:decoration-[#DA5F6F]"
-								>
-									preguntas frecuentes
-								</a>
-								.
-							</p>
-							<div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-[oklch(45%_0.01_12)]">
-								<span>Respuesta en menos de 24 horas</span>
-								<span class="hidden sm:inline text-[oklch(85%_0.005_12)]">|</span>
-								<a
-									href={WA_LINK} target="_blank" rel="noopener noreferrer"
-									class="inline-flex items-center gap-2 text-[#B5404F] hover:underline underline-offset-4"
-								>
-									WhatsApp directo
-								</a>
-							</div>
-						</div>
-						<div class="relative h-[280px] lg:h-[380px] rounded-2xl overflow-hidden">
-							<img src="/images/contact-drawing.svg" alt="Contacto" width="826" height="506" fetchpriority="high" class="absolute inset-0 h-full w-full rounded-2xl object-contain" />
-						</div>
-					</div>
-				</div>
-			</div>
 
-			{/* Form */}
-			<div id="contact-form" class="py-20 px-4">
-				<div class="max-w-xl mx-auto">
-					<h2 class="font-serif text-2xl font-medium tracking-tight text-[oklch(18%_0.005_12)] mb-2">
+	<section class="relative overflow-hidden bg-[#F6F1EA] pt-30 pb-24 sm:pt-34">
+		{/* Board S4 right: Sunlit travertine plaster correspondence atelier */}
+		<img
+			src="/images/sections/hero-plaster-bg.webp"
+			alt=""
+			aria-hidden="true"
+			fetchpriority="high"
+			decoding="async"
+			class="pointer-events-none absolute inset-x-0 top-0 h-[520px] w-full object-cover object-right opacity-82"
+		/>
+		<div
+			aria-hidden="true"
+			class="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-gradient-to-b from-transparent via-[#F6F1EA]/45 to-[#F6F1EA]"
+		></div>
+
+		<div class="relative mx-auto max-w-[1280px] px-5 sm:px-10 lg:px-14">
+			{/* Editorial masthead */}
+			<header class="mx-auto max-w-2xl text-center">
+				<p class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#B5404F] sm:text-xs">
+					Contacto directo · Correspondencia
+				</p>
+				<h1
+					class="mt-3.5 font-serif font-normal tracking-[-0.028em] text-[#1C1615]"
+					style="font-size: clamp(2.55rem, 5vw, 4.4rem); line-height: 1.05;"
+				>
+					Hablemos de <em class="italic">tu salud.</em>
+				</h1>
+				<p class="mt-4 text-base leading-relaxed text-[#574E4A] sm:text-lg">
+					Si tienes dudas sobre el Plan a distancia, pagos o colaboraciones de marca, escríbeme directamente. También puedes revisar las{" "}
+					<a
+						href="/#faq"
+						class="font-medium text-[#B5404F] underline underline-offset-4 decoration-[#C54B5B]/40 transition-colors hover:decoration-[#C54B5B]"
+					>preguntas frecuentes</a>.
+				</p>
+			</header>
+
+			{/* Board S4 right: Ivory correspondence form card paired with deep espresso Direct Concierge card */}
+			<div id="contact-form" class="mt-14 grid items-stretch gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+				{/* Left: Ivory editorial form studio */}
+				<div class="rounded-[26px] border border-[#E5DDD2] bg-[#FCFBF9] p-7 shadow-[0_28px_65px_-40px_rgba(28,22,21,0.22)] sm:p-10 lg:p-12">
+					<p class="text-[11px] font-medium tracking-[0.16em] uppercase text-[#B5404F]">
+						Formulario
+					</p>
+					<h2 class="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-[#1C1615]">
 						Envíame un mensaje
 					</h2>
-					<p class="text-sm leading-relaxed text-[oklch(45%_0.01_12)] mb-10">
-						Llena el formulario y te respondo lo antes posible.
+					<p class="mt-2 mb-8 text-sm leading-relaxed text-[#5E544F]">
+						Llena el formulario y te respondo personalmente en menos de 24 horas hábiles.
 					</p>
 					<ContactForm />
 				</div>
+
+				{/* Right: Deep espresso Direct Concierge card */}
+				<aside class="flex flex-col justify-between overflow-hidden rounded-[26px] bg-[#171210] p-7 text-[#FAF5EE] shadow-[0_32px_72px_-36px_rgba(23,18,17,0.55)] sm:p-10">
+					<div>
+						<p class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#E98A97]">
+							Atención directa
+						</p>
+						<h2 class="mt-2.5 font-serif text-3xl font-normal tracking-[-0.02em]">
+							Canales de <em class="italic">contacto</em>
+						</h2>
+						<p class="mt-3 text-sm leading-relaxed text-[#CFC4B9]">
+							Atención personalizada 100% en línea para pacientes y marcas en cualquier zona horaria.
+						</p>
+
+						<dl class="mt-8 divide-y divide-[#FAF5EE]/10 border-y border-[#FAF5EE]/10 text-sm">
+							<div class="flex items-start gap-3.5 py-4">
+								<MessageCircle class="mt-0.5 h-4 w-4 shrink-0 text-[#E98A97]" />
+								<div>
+									<dt class="text-[11px] font-medium tracking-[0.14em] uppercase text-[#9E9288]">WhatsApp directo</dt>
+									<dd class="mt-1">
+										<a
+											href={WA_LINK}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="font-medium text-[#FAF5EE] transition-colors hover:text-[#F49AA5]"
+										>
+											+52 744 346 8252
+										</a>
+									</dd>
+								</div>
+							</div>
+
+							<div class="flex items-start gap-3.5 py-4">
+								<Mail class="mt-0.5 h-4 w-4 shrink-0 text-[#E98A97]" />
+								<div>
+									<dt class="text-[11px] font-medium tracking-[0.14em] uppercase text-[#9E9288]">Correo general y colaboraciones</dt>
+									<dd class="mt-1 flex flex-col gap-1">
+										<a href="mailto:contacto@nutralech.com" class="font-medium text-[#FAF5EE] transition-colors hover:text-[#F49AA5]">
+											contacto@nutralech.com
+										</a>
+										<a href="mailto:colaboraciones@nutralech.com" class="text-xs text-[#CFC4B9] transition-colors hover:text-[#F49AA5]">
+											colaboraciones@nutralech.com
+										</a>
+									</dd>
+								</div>
+							</div>
+
+							<div class="flex items-start gap-3.5 py-4">
+								<Clock class="mt-0.5 h-4 w-4 shrink-0 text-[#E98A97]" />
+								<div>
+									<dt class="text-[11px] font-medium tracking-[0.14em] uppercase text-[#9E9288]">Tiempo de respuesta</dt>
+									<dd class="mt-1 text-[#EFE8DE]">Menos de 24 horas hábiles</dd>
+								</div>
+							</div>
+
+							<div class="flex items-start gap-3.5 py-4">
+								<Globe class="mt-0.5 h-4 w-4 shrink-0 text-[#E98A97]" />
+								<div>
+									<dt class="text-[11px] font-medium tracking-[0.14em] uppercase text-[#9E9288]">Modalidad</dt>
+									<dd class="mt-1 text-[#EFE8DE]">100% en línea · 6 continentes</dd>
+								</div>
+							</div>
+						</dl>
+					</div>
+
+					{/* Tactile inset studio photo matching Board S4 right */}
+					<div class="mt-8 overflow-hidden rounded-[18px] border border-[#FAF5EE]/12">
+						<img
+							src="/images/contact-editorial.webp"
+							alt="Cuaderno editorial de nutrición, té herbal e higos frescos sobre travertino"
+							width="960"
+							height="600"
+							loading="lazy"
+							decoding="async"
+							class="aspect-[16/9] w-full object-cover opacity-90"
+						/>
+					</div>
+				</aside>
 			</div>
 
-			{/* FAQ nudge */}
-			<div class="border-t border-[oklch(92%_0.005_12)]">
-				<div class="container px-4 mx-auto py-12 flex flex-col sm:flex-row items-center gap-6">
-					<div class="flex-1 text-center sm:text-left">
-						<h2 class="text-lg font-medium text-[oklch(18%_0.005_12)]">
-							Preguntas frecuentes
-						</h2>
-						<p class="mt-1 text-sm text-[oklch(45%_0.01_12)]">
-							Respuestas rápidas sobre el plan a distancia, pagos y seguimiento.
-						</p>
-					</div>
-					<a
-						href="/#faq"
-						class="rounded-full border border-[oklch(85%_0.005_12)] px-6 py-2.5 text-sm font-medium text-[oklch(30%_0.005_12)] transition-colors duration-200 hover:border-[#DA5F6F] hover:text-[#B5404F]"
-					>
-						Ver preguntas frecuentes
-					</a>
+			{/* FAQ bridge strip */}
+			<div class="mt-14 flex flex-col items-center justify-between gap-6 rounded-[22px] border border-[#E5DDD2] bg-[#FCFBF9] px-7 py-8 sm:flex-row sm:px-10">
+				<div class="text-center sm:text-left">
+					<h2 class="font-serif text-2xl font-normal text-[#1C1615]">
+						¿Dudas rápidas sobre el Plan a distancia?
+					</h2>
+					<p class="mt-1 text-sm text-[#5E544F]">
+						Consulta tiempos de entrega, métodos de pago (tarjeta, OXXO y SPEI) y cómo funciona el acompañamiento.
+					</p>
 				</div>
+				<a
+					href="/#faq"
+					class="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-[#CFC3B5] bg-[#FAF7F2] px-6 text-sm font-medium text-[#1C1615] transition-colors duration-200 hover:border-[#C54B5B] hover:text-[#B5404F]"
+				>
+					<span>Ver preguntas frecuentes</span>
+					<ArrowRight class="h-4 w-4" />
+				</a>
 			</div>
-		</section>
+		</div>
+	</section>
 </Layout>
 <script>
 	import { initContactForms } from "@/scripts/contact-form";

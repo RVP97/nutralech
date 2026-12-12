@@ -1,26 +1,58 @@
 ---
-import { Calendar, Facebook, Linkedin, Share2, Twitter, X } from "@lucide/astro";
+import { ArrowLeft, ArrowRight, Calendar, Clock, Facebook, Linkedin, Share2, Twitter, X } from "@lucide/astro";
 import { render } from "astro:content";
 import JsonLd from "@/components/JsonLd.astro";
 import { mdxComponents } from "@/components/mdx";
-import Picture from "@/components/Picture.astro";
-import { buttonClass } from "@/components/ui/button";
 import Layout from "@/layouts/Layout.astro";
-import { capitalize, formatPostDate, getPosts, parsePostDate } from "@/lib/posts";
+import {
+	capitalize,
+	formatPostDate,
+	getPosts,
+	normalizeHeading,
+	parsePostDate,
+	postCoverVisual,
+	readingMinutes,
+} from "@/lib/posts";
 import { blogPosting, breadcrumbs } from "@/lib/schema";
 import { pageSeo, SITE } from "@/lib/seo";
 
 export async function getStaticPaths() {
 	const posts = await getPosts();
-	return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+	return posts.map((post) => ({ params: { slug: post.id }, props: { post, allPosts: posts } }));
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
+const { post, allPosts } = Astro.props;
+const { Content, headings } = await render(post);
 const slug = post.id;
 const url = `${SITE}/blog/${slug}`;
 const { title, categories, excerpt, seoDescription, publishDate } = post.data;
 const isoDate = parsePostDate(publishDate).toISOString();
+const mins = readingMinutes(post.body);
+const cover = postCoverVisual(slug, categories);
+
+// Detect if the opening H2 inside the MDX duplicates the article H1 title
+const firstH2 = headings.find((h) => h.depth === 2);
+const hasDuplicateOpeningH2 = firstH2
+	? normalizeHeading(firstH2.text) === normalizeHeading(title) ||
+		normalizeHeading(firstH2.text).startsWith(normalizeHeading(title).slice(0, 32))
+	: false;
+
+// Curated Table of Contents from real H2 headings (excluding duplicate opening H2)
+const tocHeadings = headings
+	.filter((h) => h.depth === 2)
+	.filter((h, idx) => !(idx === 0 && hasDuplicateOpeningH2))
+	.slice(0, 7);
+
+// Related articles scored by shared categories, falling back to recent posts
+const relatedPosts = allPosts
+	.filter((p) => p.id !== slug)
+	.map((p) => ({
+		post: p,
+		score: p.data.categories.filter((c) => categories.includes(c)).length,
+	}))
+	.sort((a, b) => b.score - a.score)
+	.slice(0, 3)
+	.map((entry) => entry.post);
 
 const seo = pageSeo({
 	title,
@@ -40,56 +72,210 @@ const articleJsonLd = blogPosting({
 const encodedUrl = encodeURIComponent(url);
 const encodedTitle = encodeURIComponent(title);
 const shares = [
-	{ label: "Compartir en Twitter", href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`, icon: Twitter },
+	{ label: "Compartir en X", href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`, icon: Twitter },
 	{ label: "Compartir en Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`, icon: Facebook },
 	{ label: "Compartir en LinkedIn", href: `https://www.linkedin.com/shareArticle?mini=true&url=${encodedUrl}&title=${encodedTitle}`, icon: Linkedin },
 ];
 ---
-<Layout seo={seo}>
+<Layout seo={seo} bleedTop>
 	<JsonLd slot="head" schema={articleJsonLd} />
 	<JsonLd slot="head" schema={breadcrumbs(["Blog", "/blog"], [title, `/blog/${slug}`])} />
-	<div>
+
+	<div class="relative overflow-x-clip bg-[#F6F1EA]">
+		{/* Reading progress bar */}
 		<div
 			data-reading-progress
 			aria-hidden="true"
-			class="fixed top-0 left-0 z-50 h-2 w-full origin-left bg-[#C54B5B]"
+			class="fixed top-0 left-0 z-50 h-[3px] w-full origin-left bg-[#C54B5B]"
 			style="transform:scaleX(0);visibility:hidden"
 		></div>
 
-		<article id="blog-post" class="mx-auto max-w-3xl px-4 pt-28 pb-16">
-			<header class="mb-12">
+		{/* Board S2: Sunlit travertine plaster top wash fading softly into warm stone */}
+		<img
+			src="/images/sections/hero-plaster-bg.webp"
+			alt=""
+			aria-hidden="true"
+			fetchpriority="high"
+			decoding="async"
+			class="pointer-events-none absolute inset-x-0 top-0 h-[520px] w-full object-cover object-right opacity-72"
+		/>
+		<div
+			aria-hidden="true"
+			class="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-gradient-to-b from-transparent via-[#F6F1EA]/45 to-[#F6F1EA]"
+		></div>
+
+		<article
+			id="blog-post"
+			data-dup-first-h2={hasDuplicateOpeningH2 ? "true" : undefined}
+			class="relative mx-auto max-w-[1260px] px-5 pt-28 pb-20 sm:px-10 sm:pt-32 lg:px-14"
+		>
+			{/* Clean breadcrumb back to Blog */}
+			<a
+				href="/blog"
+				class="inline-flex items-center gap-2 text-xs font-medium tracking-[0.04em] text-[#6B5F59] transition-colors hover:text-[#B5404F]"
+			>
+				<ArrowLeft class="h-3.5 w-3.5" />
+				<span>Volver al blog</span>
+			</a>
+
+			{/* Editorial Article Masthead */}
+			<header class="mt-6 max-w-4xl">
 				{
 					categories.length > 0 && (
-						<div class="mb-4 flex flex-wrap gap-3" data-md-list="Temas">
-							{categories.map((category) => (
-								<span class="text-xs font-medium tracking-wide uppercase text-[#B5404F]">{capitalize(category)}</span>
+						<div class="mb-4 flex flex-wrap items-center gap-x-2.5 gap-y-1" data-md-list="Temas">
+							{categories.map((category, idx) => (
+								<>
+									{idx > 0 && <span aria-hidden="true" class="text-[#C7BBAE]">·</span>}
+									<span class="text-[11px] font-medium tracking-[0.16em] uppercase text-[#B5404F]">
+										{capitalize(category)}
+									</span>
+								</>
 							))}
 						</div>
 					)
 				}
 
-				<h1 class="font-serif text-3xl font-medium tracking-tight text-[oklch(18%_0.005_12)] sm:text-4xl lg:text-5xl">{title}</h1>
+				<h1
+					class="font-serif font-normal tracking-[-0.026em] text-[#1C1615]"
+					style="font-size: clamp(2.15rem, 4.4vw, 3.65rem); line-height: 1.08;"
+				>
+					{title}
+				</h1>
 
-				{excerpt && <p class="mt-4 text-lg leading-relaxed text-[oklch(45%_0.01_12)]">{excerpt}</p>}
+				{excerpt && (
+					<p class="mt-5 max-w-[60ch] text-base leading-relaxed text-[#574E4A] sm:text-lg">
+						{excerpt}
+					</p>
+				)}
 
-				<div class="mt-6 flex items-center gap-3">
-					<Picture src="/images/marialy.webp" alt="Marialy Alonso" width={36} height={36} class="rounded-full" />
-					<div class="text-sm">
-						<p class="font-medium text-[oklch(22%_0.005_12)]">Marialy Alonso</p>
-						<div class="flex items-center gap-1.5 text-[oklch(48%_0.01_12)]">
-							<Calendar class="h-3 w-3" aria-hidden="true" />
-							<time datetime={isoDate}>{formatPostDate(publishDate)}</time>
+				{/* Author byline + reading time */}
+				<div class="mt-7 flex flex-wrap items-center gap-4 border-y border-[#E3D9CD] py-4">
+					<div class="flex items-center gap-3">
+						<img
+							src="/images/sections/marialy-hero-warm.webp"
+							alt="Marialy Alonso"
+							width="42"
+							height="42"
+							class="h-10 w-10 rounded-full border border-[#DFD5C9] object-cover object-top"
+						/>
+						<div>
+							<p class="text-sm font-medium text-[#1C1615]">Marialy Alonso</p>
+							<p class="text-xs text-[#786D67]">Nutrióloga Clínica · IBERO</p>
 						</div>
+					</div>
+					<span aria-hidden="true" class="hidden h-5 w-px bg-[#DFD5C9] sm:block"></span>
+					<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6B5F59]">
+						<span class="inline-flex items-center gap-1.5">
+							<Calendar class="h-3.5 w-3.5 text-[#B5404F]" aria-hidden="true" />
+							<time datetime={isoDate}>{formatPostDate(publishDate)}</time>
+						</span>
+						<span class="inline-flex items-center gap-1.5">
+							<Clock class="h-3.5 w-3.5 text-[#B5404F]" aria-hidden="true" />
+							<span>{mins} min de lectura</span>
+						</span>
 					</div>
 				</div>
 			</header>
 
-			<div class="prose prose-lg max-w-none">
-				<Content components={mdxComponents} />
+			{/* Board S2: 2-column reading room (main article + right sticky TOC & espresso Plan card) */}
+			<div class="mt-10 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_310px] lg:gap-14">
+				<div>
+					{/* Wide sunlit editorial cover image */}
+					<figure class="mb-10 overflow-hidden rounded-[22px] border border-[#E3D9CD] bg-[#EAE2D6] shadow-[0_26px_60px_-34px_rgba(28,22,21,0.22)]">
+						<img
+							src={cover.src}
+							alt={cover.alt}
+							width="1600"
+							height="900"
+							fetchpriority="high"
+							class="aspect-[16/9] w-full object-cover"
+						/>
+					</figure>
+
+					{/* Editorial prose surface */}
+					<div class="article-body rounded-[24px] border border-[#E6DDD2] bg-[#FCFBF9] px-6 py-8 shadow-[0_22px_54px_-38px_rgba(28,22,21,0.16)] sm:px-10 sm:py-12">
+						<Content components={mdxComponents} />
+					</div>
+				</div>
+
+				{/* Right sticky editorial rail matching Board S2 */}
+				<aside class="space-y-6 lg:sticky lg:top-28">
+					{
+						tocHeadings.length > 0 && (
+							<nav
+								aria-label="En este artículo"
+								class="rounded-[20px] border border-[#E5DDD2] bg-[#FCFBF9] p-6 shadow-[0_18px_40px_-30px_rgba(28,22,21,0.14)]"
+							>
+								<p class="text-[11px] font-medium tracking-[0.16em] uppercase text-[#7E726C]">
+									En este artículo
+								</p>
+								<ol class="mt-4 space-y-2.5 text-[13px] leading-snug">
+									{tocHeadings.map((h, i) => (
+										<li>
+											<a
+												href={`#${h.slug}`}
+												class="group flex items-baseline gap-2.5 text-[#574E4A] transition-colors hover:text-[#B5404F]"
+											>
+												<span class="shrink-0 font-serif text-xs tabular-nums text-[#B5404F]/80">
+													{String(i + 1).padStart(2, "0")}.
+												</span>
+												<span class="line-clamp-2">{h.text}</span>
+											</a>
+										</li>
+									))}
+								</ol>
+							</nav>
+						)
+					}
+
+					{/* Compact dark espresso conversion card */}
+					<div class="rounded-[22px] bg-[#171210] p-6 text-[#FAF5EE] shadow-[0_26px_54px_-28px_rgba(23,18,17,0.5)]">
+						<p class="text-[10.5px] font-medium tracking-[0.18em] uppercase text-[#E98A97]">
+							Programa clínico
+						</p>
+						<h2 class="mt-2.5 font-serif text-2xl font-normal tracking-[-0.015em]">
+							Plan a distancia
+						</h2>
+						<p class="mt-1 font-serif text-lg text-[#FAF5EE]">
+							$1,200 MXN <span class="font-sans text-xs text-[#A89C92]">/ consulta inicial</span>
+						</p>
+						<p class="mt-3 text-xs leading-relaxed text-[#CFC4B9]">
+							Asesoría clínica 100% personalizada con equivalencias reales y soporte directo por WhatsApp.
+						</p>
+						<a
+							href="/#precios"
+							class="mt-5 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#C54B5B] px-5 text-xs font-medium text-[#FAF7F2] transition-colors hover:bg-[#AD3E4D]"
+						>
+							<span>Ver plan</span>
+							<ArrowRight class="h-3.5 w-3.5" />
+						</a>
+					</div>
+
+					{/* Subtle inline share rail */}
+					<div class="flex items-center justify-between rounded-[18px] border border-[#E5DDD2] bg-[#FCFBF9] px-5 py-3.5">
+						<span class="text-xs font-medium text-[#6B5F59]">Compartir</span>
+						<div class="flex items-center gap-1.5">
+							{
+								shares.map((share) => (
+									<a
+										href={share.href}
+										target="_blank"
+										rel="noopener noreferrer"
+										aria-label={share.label}
+										class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E5DDD2] text-[#574E4A] transition-colors hover:border-[#C54B5B]/50 hover:text-[#B5404F]"
+									>
+										<share.icon class="h-3.5 w-3.5" />
+									</a>
+								))
+							}
+						</div>
+					</div>
+				</aside>
 			</div>
 
-			<div class="group/share fixed bottom-4 right-4 z-50" data-share>
-				<div class="flex flex-col-reverse items-end space-y-4 space-y-reverse mb-4 transition-all duration-300 ease-in-out invisible opacity-0 translate-y-10 pointer-events-none group-data-open/share:visible group-data-open/share:opacity-100 group-data-open/share:translate-y-0 group-data-open/share:pointer-events-auto">
+			{/* Mobile compact floating share button */}
+			<div class="group/share fixed right-4 bottom-20 z-40 lg:hidden" data-share>
+				<div class="pointer-events-none invisible mb-3 flex translate-y-6 flex-col-reverse items-end gap-2.5 opacity-0 transition-all duration-300 ease-in-out group-data-open/share:pointer-events-auto group-data-open/share:visible group-data-open/share:translate-y-0 group-data-open/share:opacity-100">
 					{
 						shares.map((share) => (
 							<a
@@ -97,9 +283,9 @@ const shares = [
 								target="_blank"
 								rel="noopener noreferrer"
 								aria-label={share.label}
-								class={buttonClass({ variant: "outline", size: "icon", class: "bg-white shadow-lg h-12 w-12 [&_svg]:size-5" })}
+								class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E5DDD2] bg-[#FCFBF9] text-[#1C1615] shadow-md"
 							>
-								<share.icon class="h-5 w-5" />
+								<share.icon class="h-4 w-4" />
 							</a>
 						))
 					}
@@ -109,27 +295,87 @@ const shares = [
 					data-share-toggle
 					aria-expanded="false"
 					aria-label="Compartir artículo"
-					class={buttonClass({ size: "icon", class: "group shadow-lg h-12 w-12 [&_svg]:size-5" })}
+					class="group inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#171210] text-[#FAF5EE] shadow-lg"
 				>
-					<Share2 class="h-5 w-5 group-aria-expanded:hidden" />
-					<X class="h-5 w-5 hidden group-aria-expanded:block" />
+					<Share2 class="h-4 w-4 group-aria-expanded:hidden" />
+					<X class="hidden h-4 w-4 group-aria-expanded:block" />
 				</button>
 			</div>
 		</article>
 
-		<div class="border-t border-[oklch(92%_0.005_12)]">
-			<div class="mx-auto max-w-3xl px-4 py-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-				<div>
-					<h2 class="font-serif text-xl font-medium text-[oklch(18%_0.005_12)]">Quieres un plan personalizado?</h2>
-					<p class="mt-1 text-sm text-[oklch(50%_0.01_12)]">Conoce el Plan a distancia para recomendaciones adaptadas a ti.</p>
-				</div>
-				<a
-					href="/#precios"
-					class="shrink-0 inline-flex h-11 items-center rounded-full bg-[#C54B5B] px-7 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#C54B5B]"
-				>
-					Ver plan a distancia
-				</a>
-			</div>
-		</div>
+		{/* Board S2: "Sigue leyendo" 3-card related articles gallery */}
+		{
+			relatedPosts.length > 0 && (
+				<section class="border-t border-[#E4DBD0] bg-[#FCFBF9] py-20">
+					<div class="mx-auto max-w-[1260px] px-5 sm:px-10 lg:px-14">
+						<div class="flex flex-wrap items-end justify-between gap-4">
+							<div>
+								<p class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#B5404F]">
+									Archivo editorial
+								</p>
+								<h2 class="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-[#1C1615] sm:text-4xl">
+									Sigue <em class="italic">leyendo</em>
+								</h2>
+							</div>
+							<a
+								href="/blog"
+								class="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C1615] transition-colors hover:text-[#B5404F]"
+							>
+								<span>Ver todos los artículos</span>
+								<ArrowRight class="h-4 w-4" />
+							</a>
+						</div>
+
+						<div class="mt-10 grid gap-6 md:grid-cols-3">
+							{relatedPosts.map((rel) => {
+								const relVis = postCoverVisual(rel.id, rel.data.categories);
+								const relMins = readingMinutes(rel.body);
+								return (
+									<article class="group overflow-hidden rounded-[20px] border border-[#E5DDD2] bg-[#FAF7F2] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_48px_-30px_rgba(28,22,21,0.2)]">
+										<a href={`/blog/${rel.id}`} class="flex h-full flex-col">
+											<div class="aspect-[16/10] overflow-hidden bg-[#EAE2D6]">
+												<img
+													src={relVis.src}
+													alt={relVis.alt}
+													width="600"
+													height="375"
+													loading="lazy"
+													decoding="async"
+													class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+												/>
+											</div>
+											<div class="flex flex-1 flex-col justify-between p-6">
+												<div>
+													<p class="text-[10.5px] font-medium tracking-[0.15em] uppercase text-[#B5404F]">
+														{capitalize(rel.data.categories[0] ?? "Nutrición")}
+													</p>
+													<h3 class="mt-2 font-serif text-xl font-normal leading-snug text-[#1C1615] transition-colors group-hover:text-[#B5404F]">
+														{rel.data.title}
+													</h3>
+												</div>
+												<p class="mt-4 text-xs text-[#7E726C]">{relMins} min de lectura</p>
+											</div>
+										</a>
+									</article>
+								);
+							})}
+						</div>
+					</div>
+				</section>
+			)
+		}
 	</div>
 </Layout>
+
+<style>
+	/* Automatically hide the opening H2 when legacy MDX bodies repeat the page's exact H1 title */
+	[data-dup-first-h2="true"] :global(.article-body > h2:first-child) {
+		display: none;
+	}
+	:global(.article-body > :first-child) {
+		margin-top: 0;
+	}
+	:global(.article-body > :last-child) {
+		margin-bottom: 0;
+	}
+</style>

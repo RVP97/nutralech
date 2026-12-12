@@ -54,7 +54,7 @@ const activityOptions = Object.entries(ACTIVITIES)
 				<div class="text-2xl font-bold"><span data-out="calories"></span> calorías</div>
 				<div class="text-sm">Intensidad: <span data-out="intensity"></span></div>
 			</div>
-			<div class="rounded-lg bg-gray-50 p-4 space-y-3 border">
+			<div class="rounded-2xl border border-[#E6DDD2] bg-[#F5EFE7] p-5 space-y-3">
 				<div class="flex items-center gap-2">
 					<Info class="h-5 w-5 text-muted-foreground" />
 					<span class="font-medium">Información Importante</span>
@@ -76,9 +76,9 @@ const activityOptions = Object.entries(ACTIVITIES)
 	import { ACTIVITIES } from "./activities";
 
 	const INTENSITY = [
-		{ name: "Suave", color: "bg-green-50 text-green-700 border-green-200" },
-		{ name: "Moderada", color: "bg-yellow-50 text-yellow-700 border-yellow-200" },
-		{ name: "Vigorosa", color: "bg-red-50 text-red-700 border-red-200" },
+		{ name: "Suave", color: "bg-[#EFF5EF] text-[#35694B] border-[#CFE0D2]" },
+		{ name: "Moderada", color: "bg-[#FAF4E8] text-[#946229] border-[#E7D8BE]" },
+		{ name: "Vigorosa", color: "bg-[#FBF0F2] text-[#B5404F] border-[#E8CDD2]" },
 	];
 
 	register("calorias-quemadas", (form) => {

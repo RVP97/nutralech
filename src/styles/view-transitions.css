@@ -85,7 +85,7 @@ html[data-astro-transition] [data-share] {
 /* The floating menu is see-through with a blur; a snapshot has nothing behind it to blur, so it is
    drawn solid while the page changes. */
 html[data-astro-transition] [data-navbar] {
-	background-color: oklch(99.5% 0.003 12);
+	background-color: #FAF7F2;
 	-webkit-backdrop-filter: none;
 	backdrop-filter: none;
 }

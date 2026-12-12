@@ -1,0 +1,545 @@
+---
+import { ArrowLeft, ArrowRight, Sparkles } from "@lucide/astro";
+import { FOCUSES, FOCUS_ORDER, MEALS, type MealId } from "@/scripts/equivalencias";
+
+const mealOrder: MealId[] = ["comida", "desayuno", "cena", "musculo", "hormonal"];
+
+const specialties = [
+	"Relación con la comida",
+	"Síndrome de ovario poliquístico",
+	"Pérdida de grasa",
+	"Aumento de masa muscular",
+	"Mejora de rendimiento",
+	"Salud hormonal",
+	"Resistencia a la insulina",
+	"Aprende a comer bien",
+];
+---
+<section id="mesa" class="bg-[#161210]">
+	{/* Full-bleed Karmelita-style interactive tabletop showcase */}
+	<div data-eq-studio data-eq-theme="day" class="eq-studio relative w-full overflow-hidden">
+		{/* Mobile editorial top header (clears fixed floating navbar with zero overlap on narrow screens) */}
+		<div class="bg-[#161210] px-5 pt-24 pb-4 text-[#FAF5EE] md:hidden">
+			<p class="text-[10px] font-medium tracking-[0.18em] uppercase text-[#F49AA5]">
+				Así se ve tu plan · <span data-eq-goal>{MEALS.comida.goal}</span>
+			</p>
+			<h2
+				data-eq-headline
+				class="mt-1 font-serif text-2xl font-normal tracking-[-0.02em] text-[#FAF5EE]"
+				style="line-height: 1.08;"
+			>
+				{MEALS.comida.headline}
+			</h2>
+		</div>
+
+		<div
+			data-eq-stage
+			class="eq-stage relative aspect-[4/3] w-full overflow-hidden bg-[#E6DDD1] select-none sm:aspect-[16/10] lg:aspect-auto lg:h-[min(92svh,880px)] lg:min-h-[680px]"
+		>
+			{/* Locked-camera 16:9 dual-buffer wipe canvas */}
+			<div data-eq-box class="eq-box absolute origin-top-left">
+				<div data-eq-set="a" class="eq-set" style="z-index: 2;">
+					<img
+						src="/images/equivalencias/comida.webp"
+						alt="Plato personalizado Nutralech con salmón, camote rostizado, aguacate y ensalada con toronja"
+						decoding="sync"
+						loading="eager"
+					/>
+					<img
+						src="/images/equivalencias/comida-golden.webp"
+						alt=""
+						aria-hidden="true"
+						decoding="async"
+						loading="lazy"
+						style="opacity: 0;"
+					/>
+					<img
+						src="/images/equivalencias/comida-evening.webp"
+						alt=""
+						aria-hidden="true"
+						decoding="async"
+						loading="lazy"
+						style="opacity: 0;"
+					/>
+				</div>
+				<div data-eq-set="b" class="eq-set" style="z-index: 1;">
+					<img alt="" aria-hidden="true" decoding="async" />
+					<img alt="" aria-hidden="true" decoding="async" style="opacity: 0;" />
+					<img alt="" aria-hidden="true" decoding="async" style="opacity: 0;" />
+				</div>
+
+				{/* 1:1 pixel-registered 2.7K optical macro tiles mounted directly inside the zoomed plate container */}
+				{
+					FOCUS_ORDER.map((id) => {
+						const f = FOCUSES[id];
+						return (
+							<img
+								data-eq-macro-tile={id}
+								src={f.macro}
+								alt=""
+								aria-hidden="true"
+								decoding="async"
+								loading="lazy"
+								class="eq-macro-tile"
+								style={`left: ${(f.rect.x * 100).toFixed(4)}%; top: ${(f.rect.y * 100).toFixed(4)}%; width: ${(f.rect.w * 100).toFixed(4)}%; height: ${(f.rect.h * 100).toFixed(4)}%;`}
+							/>
+						);
+					})
+				}
+
+				{/* Pulsing plate hotspots — click to physically zoom into 2.7K macro equivalencias */}
+				{
+					FOCUS_ORDER.map((id) => {
+						const f = FOCUSES[id];
+						return (
+							<button
+								type="button"
+								data-eq-spot={id}
+								aria-label={`Ver equivalencias de ${f.title}`}
+								class="eq-spot"
+								style={`left: ${(f.p[0] * 100).toFixed(2)}%; top: ${(f.p[1] * 100).toFixed(2)}%;`}
+							>
+								<span class="eq-spot-ring" aria-hidden="true"></span>
+								<span class="eq-spot-label hidden sm:inline-block">{f.shortLabel}</span>
+							</button>
+						);
+					})
+				}
+			</div>
+
+			{/* Subtle edge vignettes (wide mode vs Karmelita macro mode) */}
+			<div aria-hidden="true" class="eq-wide-scrim pointer-events-none absolute inset-0 z-[7] transition-opacity duration-500"></div>
+			<div aria-hidden="true" class="eq-macro-scrim hidden md:block pointer-events-none absolute inset-0 z-[8] opacity-0 transition-opacity duration-500"></div>
+
+			{/* WIDE MODE TOP OVERLAY (Desktop/Tablet): Whisper-minimal editorial title clearing fixed floating navbar */}
+			<div class="eq-wide-ui hidden md:flex absolute inset-x-0 top-0 z-[9] mx-auto max-w-[1440px] items-start justify-between gap-4 px-10 pt-24 transition-opacity duration-400 lg:px-14">
+				<div class="max-w-md">
+					<p class="text-[11px] font-medium tracking-[0.2em] uppercase transition-colors duration-500 eq-wide-kicker">
+						Así se ve tu plan · <span data-eq-goal>{MEALS.comida.goal}</span>
+					</p>
+					<h2
+						data-eq-headline
+						class="mt-1.5 font-serif text-2xl font-normal tracking-[-0.02em] transition-colors duration-500 eq-wide-title sm:text-4xl lg:text-[2.65rem]"
+						style="line-height: 1.06;"
+					>
+						{MEALS.comida.headline}
+					</h2>
+					<p data-eq-benefit class="mt-2 hidden max-w-[38ch] text-sm leading-relaxed transition-colors duration-500 eq-wide-copy sm:block">
+						{MEALS.comida.benefit}
+					</p>
+				</div>
+			</div>
+
+			{/* WIDE MODE BOTTOM TRAY (Desktop/Tablet): Floating Karmelita-style photographic tray */}
+			<div class="eq-wide-ui hidden md:block absolute inset-x-0 bottom-0 z-[9] mx-auto max-w-[1440px] px-10 pb-7 transition-opacity duration-400 lg:px-14 lg:pb-8">
+				<div class="flex items-end justify-between gap-6">
+					{/* 5 locked-camera plate thumbnails floating directly over the travertine */}
+					<div class="flex items-center gap-3">
+						{
+							mealOrder.map((id) => {
+								const m = MEALS[id];
+								return (
+									<button
+										type="button"
+										data-eq-meal={id}
+										aria-pressed={id === "comida" ? "true" : "false"}
+										class="eq-tray-item group flex flex-col items-center gap-1.5"
+									>
+										<span
+											class="eq-tray-thumb block h-14 w-16 rounded-xl bg-cover bg-center shadow-[0_10px_24px_-8px_rgba(20,15,13,0.45)] transition-all duration-250 lg:h-16 lg:w-20"
+											style={`background-image: url('${m.wide}'); background-size: 210%; background-position: 50% 52%;`}
+										></span>
+										<span class="eq-tray-label text-[11px] font-medium tracking-wide transition-colors">
+											{m.label}
+										</span>
+									</button>
+								);
+							})
+						}
+					</div>
+
+					{/* Direct action pills right in the tray */}
+					<div class="flex items-center gap-3 pb-5">
+						<button
+							type="button"
+							data-eq-open-macro
+							class="inline-flex h-10 items-center gap-2 rounded-full border border-[#FAF5EE]/30 bg-[#1C1615]/68 px-4 text-xs font-medium tracking-wide text-[#FAF5EE] backdrop-blur-md transition-colors hover:bg-[#1C1615]"
+						>
+							<Sparkles class="h-3.5 w-3.5 text-[#F49AA5]" />
+							<span>Ver equivalencias</span>
+						</button>
+						<a
+							href="#precios"
+							class="inline-flex h-10 items-center gap-2 rounded-full bg-[#C54B5B] px-5 text-xs font-medium tracking-wide text-[#FAF7F2] shadow-[0_12px_28px_-10px_rgba(197,75,91,0.7)] transition-colors hover:bg-[#AD3E4D]"
+						>
+							<span>Quiero un plan así</span>
+							<ArrowRight class="h-3.5 w-3.5" />
+						</a>
+					</div>
+				</div>
+			</div>
+
+			{/* KARMELITA MACRO MODE OVERLAY (Desktop/Tablet): Floating right-edge luxury spec sheet + direct booking CTA */}
+			<div class="eq-macro-ui pointer-events-none hidden md:flex absolute inset-0 z-[10] items-center justify-end px-10 opacity-0 transition-opacity duration-400 lg:px-16">
+				<div class="eq-macro-panel pointer-events-auto w-full max-w-[360px] text-[#FAF5EE]">
+					<p data-eq-macro-subtitle class="text-[11px] font-medium tracking-[0.18em] uppercase text-[#E4B8BE]">
+						{FOCUSES.proteina.subtitle}
+					</p>
+					<h3 data-eq-macro-title class="mt-2 font-serif text-4xl font-normal tracking-[-0.02em] text-[#FAF5EE]" style="line-height: 1.06;">
+						{FOCUSES.proteina.title}
+					</h3>
+					<p data-eq-macro-body class="mt-3 text-sm leading-relaxed text-[#DDD3C8]">
+						{FOCUSES.proteina.body}
+					</p>
+
+					<dl data-eq-macro-rows class="mt-6 border-b border-[#FAF5EE]/16"></dl>
+
+					<div class="mt-6 flex flex-col gap-3">
+						<a
+							href="#precios"
+							class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#FAF5EE] px-6 text-xs font-semibold tracking-[0.12em] uppercase text-[#1C1615] transition-colors hover:bg-white"
+						>
+							<span>Empezar mi plan · $1,200 MXN</span>
+							<ArrowRight class="h-3.5 w-3.5" />
+						</a>
+
+						<div class="flex items-center justify-between pt-1 text-[11px] tracking-[0.14em] uppercase text-[#CFC3B7]">
+							<button
+								type="button"
+								data-eq-back
+								class="inline-flex items-center gap-1.5 transition-colors hover:text-[#FAF5EE]"
+							>
+								<ArrowLeft class="h-3.5 w-3.5" />
+								<span>Volver a la mesa</span>
+							</button>
+
+							<div class="flex items-center gap-3">
+								<button type="button" data-eq-prev aria-label="Porción anterior" class="p-1 transition-colors hover:text-[#FAF5EE]">
+									<ArrowLeft class="h-3.5 w-3.5" />
+								</button>
+								<span data-eq-macro-count class="tabular-nums">1 / 3</span>
+								<button type="button" data-eq-next aria-label="Siguiente porción" class="p-1 transition-colors hover:text-[#FAF5EE]">
+									<ArrowRight class="h-3.5 w-3.5" />
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			{/* Mobile-only back button now lives cleanly inside eq-mobile-macro below the zoomed macro photo */}
+		</div>
+
+		{/* MOBILE CLEAN CONTROLS (below photo — zero text collision on narrow screens) */}
+		<div class="bg-[#1C1615] px-5 py-6 text-[#FAF5EE] md:hidden">
+			{/* Mobile wide controls */}
+			<div class="eq-mobile-wide">
+				<p data-eq-benefit class="mb-4 text-xs leading-relaxed text-[#CFC4B8]">
+					{MEALS.comida.benefit}
+				</p>
+
+				<div class="grid grid-cols-5 gap-2">
+					{
+						mealOrder.map((id) => {
+							const m = MEALS[id];
+							return (
+								<button
+									type="button"
+									data-eq-meal={id}
+									aria-pressed={id === "comida" ? "true" : "false"}
+									class="eq-tray-item flex flex-col items-center gap-1.5"
+								>
+									<span
+										class="eq-tray-thumb block aspect-square w-full rounded-lg bg-cover bg-center"
+										style={`background-image: url('${m.wide}'); background-size: 215%; background-position: 50% 52%;`}
+									></span>
+									<span class="eq-tray-label text-[10px] font-medium">{m.label}</span>
+								</button>
+							);
+						})
+					}
+				</div>
+
+				<div class="mt-5 flex flex-wrap gap-2">
+					{
+						FOCUS_ORDER.map((id) => (
+							<button
+								type="button"
+								data-eq-spot={id}
+								class="rounded-full border border-[#FAF5EE]/22 px-3.5 py-1.5 text-xs text-[#EAE1D8] transition-colors hover:border-[#F49AA5] hover:text-white"
+							>
+								{FOCUSES[id].shortLabel} →
+							</button>
+						))
+					}
+				</div>
+
+				<a
+					href="#precios"
+					class="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#C54B5B] text-sm font-medium text-[#FAF7F2]"
+				>
+					<span>Empezar mi plan · $1,200 MXN</span>
+					<ArrowRight class="h-4 w-4" />
+				</a>
+			</div>
+
+			{/* Mobile Karmelita macro spec sheet (shown below zoomed macro photo) */}
+			<div class="eq-mobile-macro hidden">
+				<div class="flex items-center justify-between text-[11px] tracking-[0.14em] uppercase text-[#CFC3B7]">
+					<p data-eq-macro-subtitle class="font-medium text-[#E4B8BE]">
+						{FOCUSES.proteina.subtitle}
+					</p>
+					<div class="flex items-center gap-2.5 shrink-0">
+						<button type="button" data-eq-prev aria-label="Porción anterior" class="p-1 text-[#FAF5EE]">
+							<ArrowLeft class="h-3.5 w-3.5" />
+						</button>
+						<span data-eq-macro-count class="tabular-nums">1 / 3</span>
+						<button type="button" data-eq-next aria-label="Siguiente porción" class="p-1 text-[#FAF5EE]">
+							<ArrowRight class="h-3.5 w-3.5" />
+						</button>
+					</div>
+				</div>
+
+				<h3 data-eq-macro-title class="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-[#FAF5EE]" style="line-height: 1.08;">
+					{FOCUSES.proteina.title}
+				</h3>
+				<p data-eq-macro-body class="mt-2.5 text-sm leading-relaxed text-[#DDD3C8]">
+					{FOCUSES.proteina.body}
+				</p>
+
+				<dl data-eq-macro-rows class="mt-5 border-b border-[#FAF5EE]/16"></dl>
+
+				<div class="mt-6 flex flex-col gap-3">
+					<a
+						href="#precios"
+						class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#FAF5EE] text-xs font-semibold tracking-[0.12em] uppercase text-[#1C1615]"
+					>
+						<span>Empezar mi plan · $1,200 MXN</span>
+						<ArrowRight class="h-3.5 w-3.5" />
+					</a>
+
+					<button
+						type="button"
+						data-eq-back
+						class="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full border border-[#FAF5EE]/18 text-xs font-medium tracking-[0.1em] uppercase text-[#D9CEC2]"
+					>
+						<ArrowLeft class="h-3.5 w-3.5" />
+						<span>Volver a la mesa</span>
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	{/* Sleek hairline specialties ribbon right below the full-bleed stage */}
+	<div class="border-t border-[#FAF5EE]/10 bg-[#1B1514] py-6">
+		<div class="mx-auto flex max-w-[1440px] flex-col gap-3 px-5 sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:px-14">
+			<span class="shrink-0 text-[11px] font-medium tracking-[0.16em] uppercase text-[#C7BBAE]">
+				Áreas de acompañamiento
+			</span>
+			<ul class="flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#EDE5DC] sm:text-[13px]">
+				{
+					specialties.map((item) => (
+						<li class="flex items-center gap-2">
+							<span aria-hidden="true" class="h-1 w-1 rounded-full bg-[#DA5F6F]"></span>
+							<span>{item}</span>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>
+
+<style>
+	.eq-box {
+		transition: transform 880ms cubic-bezier(0.22, 1, 0.36, 1);
+		will-change: transform;
+	}
+	.eq-set,
+	.eq-set img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+	.eq-macro-tile {
+		position: absolute;
+		display: block;
+		object-fit: fill;
+		opacity: 0;
+		pointer-events: none;
+		z-index: 4;
+		transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+		/* Feather outer 1.5% edge so cross-plate pans show zero tile boundary */
+		-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 1.5%, #000 98.5%, transparent 100%),
+			linear-gradient(to bottom, transparent 0%, #000 1.5%, #000 98.5%, transparent 100%);
+		-webkit-mask-composite: source-in;
+		mask-image: linear-gradient(to right, transparent 0%, #000 1.5%, #000 98.5%, transparent 100%),
+			linear-gradient(to bottom, transparent 0%, #000 1.5%, #000 98.5%, transparent 100%);
+		mask-composite: intersect;
+	}
+	.eq-macro-tile.is-on {
+		opacity: 1;
+	}
+
+	/* Soft protective scrims so typography reads effortlessly without boxing the photography */
+	.eq-studio[data-eq-theme="day"] .eq-wide-scrim {
+		background:
+			radial-gradient(ellipse 46% 36% at 14% 22%, rgba(247, 242, 234, 0.88) 0%, rgba(247, 242, 234, 0.44) 55%, transparent 100%),
+			linear-gradient(0deg, rgba(22, 16, 14, 0.54) 0%, rgba(22, 16, 14, 0.16) 18%, transparent 34%);
+	}
+	.eq-studio[data-eq-theme="evening"] .eq-wide-scrim {
+		background:
+			radial-gradient(ellipse 48% 38% at 14% 22%, rgba(20, 14, 12, 0.82) 0%, rgba(20, 14, 12, 0.36) 55%, transparent 100%),
+			linear-gradient(0deg, rgba(16, 11, 10, 0.68) 0%, rgba(16, 11, 10, 0.2) 20%, transparent 36%);
+	}
+	/* Day vs Evening text tokens on top-left wide overlay */
+	.eq-macro-scrim {
+		background: linear-gradient(
+			270deg,
+			rgba(18, 13, 11, 0.9) 0%,
+			rgba(18, 13, 11, 0.72) 34%,
+			rgba(18, 13, 11, 0.22) 58%,
+			rgba(18, 13, 11, 0) 78%
+		);
+	}
+	.eq-studio[data-eq-theme="day"] .eq-wide-kicker { color: #9E3442; }
+	.eq-studio[data-eq-theme="day"] .eq-wide-title { color: #1C1615; }
+	.eq-studio[data-eq-theme="day"] .eq-wide-copy { color: #3D3430; }
+
+	.eq-studio[data-eq-theme="evening"] .eq-wide-kicker { color: #F49AA5; }
+	.eq-studio[data-eq-theme="evening"] .eq-wide-title { color: #FAF5EE; }
+	.eq-studio[data-eq-theme="evening"] .eq-wide-copy { color: #E2D7CB; }
+
+	/* Bottom floating tray items */
+	.eq-tray-label {
+		color: rgba(250, 245, 238, 0.84);
+		text-shadow: 0 1px 6px rgba(18, 13, 11, 0.65);
+	}
+	.eq-tray-thumb {
+		border: 1.5px solid rgba(250, 245, 238, 0.35);
+	}
+	.eq-tray-item:hover .eq-tray-thumb {
+		transform: translateY(-2px);
+		border-color: rgba(250, 245, 238, 0.85);
+	}
+	.eq-tray-item[aria-pressed="true"] .eq-tray-thumb {
+		border-color: #FAF5EE;
+		box-shadow: 0 0 0 2px #C54B5B, 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+	}
+	.eq-tray-item[aria-pressed="true"] .eq-tray-label {
+		color: #FFFFFF;
+		font-weight: 600;
+	}
+
+	/* Focused (Macro Close-Up) State Transitions */
+	.eq-studio.is-focused .eq-wide-ui,
+	.eq-studio.is-focused .eq-wide-scrim {
+		opacity: 0;
+		pointer-events: none;
+	}
+	.eq-studio.is-focused .eq-macro-scrim,
+	.eq-studio.is-focused .eq-macro-ui {
+		opacity: 1;
+	}
+	.eq-studio.is-focused .eq-mobile-back {
+		opacity: 1;
+		pointer-events: auto;
+	}
+	.eq-studio.is-focused .eq-mobile-wide {
+		display: none;
+	}
+	.eq-studio.is-focused .eq-mobile-macro {
+		display: block;
+	}
+
+	/* Plate hotspots */
+	@keyframes eq-pulse {
+		0% {
+			transform: scale(1);
+			opacity: 0.65;
+		}
+		70% {
+			transform: scale(1.9);
+			opacity: 0;
+		}
+		100% {
+			transform: scale(1.9);
+			opacity: 0;
+		}
+	}
+	.eq-spot {
+		position: absolute;
+		z-index: 8;
+		transform: translate(-50%, -50%);
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 4px;
+		border-radius: 9999px;
+		transition: transform 220ms ease, opacity 220ms ease;
+	}
+	.eq-spot[hidden] {
+		display: none;
+	}
+	.eq-spot-ring {
+		position: relative;
+		width: 24px;
+		height: 24px;
+		border-radius: 9999px;
+		background: rgba(250, 247, 242, 0.92);
+		border: 1.5px solid rgba(28, 22, 21, 0.28);
+		box-shadow: 0 4px 16px rgba(20, 15, 13, 0.28);
+		transition: transform 200ms ease, border-color 200ms ease;
+	}
+	.eq-spot-ring::before {
+		content: "";
+		position: absolute;
+		inset: -3px;
+		border-radius: 9999px;
+		border: 1.5px solid rgba(250, 247, 242, 0.85);
+		animation: eq-pulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+	}
+	.eq-spot-ring::after {
+		content: "";
+		position: absolute;
+		inset: 7px;
+		border-radius: 9999px;
+		background: #C54B5B;
+	}
+	.eq-spot-label {
+		padding: 4px 11px;
+		border-radius: 9999px;
+		border: 1px solid rgba(250, 245, 238, 0.16);
+		background: rgba(24, 18, 16, 0.78);
+		color: #FAF5EE;
+		font-size: 11px;
+		font-weight: 500;
+		letter-spacing: 0.02em;
+		white-space: nowrap;
+		backdrop-filter: blur(8px);
+	}
+	.eq-spot:hover .eq-spot-ring,
+	.eq-spot:focus-visible .eq-spot-ring {
+		transform: scale(1.18);
+		border-color: #C54B5B;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.eq-box,
+		.eq-macro-tile {
+			transition: none !important;
+		}
+		.eq-spot-ring::before {
+			animation: none !important;
+		}
+	}
+</style>
+
+<script>
+	import { initEquivalenciasStudio } from "@/scripts/equivalencias";
+	document.addEventListener("astro:page-load", initEquivalenciasStudio);
+</script>
