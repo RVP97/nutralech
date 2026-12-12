@@ -334,9 +334,11 @@ document.addEventListener("astro:before-preparation", (e) => {
 		const doc = e.newDocument;
 		if (!doc || e.signal.aborted) return;
 
-		// Glide the navbar active rose pill smoothly ONLY when both pages highlight a desktop nav tab
+		// Glide the navbar active rose pill smoothly ONLY when the active top-level tab actually changes
 		const newPill = visibleNavPill(doc);
-		if (oldPill && newPill) {
+		const oldHref = oldPill?.closest("a")?.getAttribute("href");
+		const newHref = newPill?.closest("a")?.getAttribute("href");
+		if (oldPill && newPill && oldHref && newHref && oldHref !== newHref) {
 			pillFlight = true;
 			nameAs(oldPill, NAV_PILL);
 		}
