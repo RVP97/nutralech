@@ -1,15 +1,30 @@
 /*
- * Page changes (src/scripts/view-transitions.ts). The new page fades in over the old one, which
- * stays still underneath, so nothing moves, dips or flashes; a card's photo grows into the new
- * page's hero (or, going back, shrinks into its card). Kept short on purpose: the page cannot be
- * clicked while a transition plays.
+ * World-class editorial View Transitions (paired with src/scripts/view-transitions.ts).
+ *
+ * Four choreographed modes set on <html> via `data-vt-mode`:
+ * - editorial-swap: calm top-level route transition + gliding rose navbar active pill
+ * - drill-in:       hub -> article/calculator (hub recedes subtly, detail rises cleanly,
+ *                   cover photo detaches with continuous rounded corners & glides into hero)
+ * - drill-out:      detail -> hub or Back (reverse spatial choreography + photo return flight)
+ * - instant:        fallback / reduced motion
  */
 
-/* The header, the mobile booking bar and the share button stay put instead of fading with the
-   page, and a flying photo passes under them. Named only during a page change
-   (`data-astro-transition` is on <html> while the ClientRouter navigates). */
+/* Warm sunlit travertine canvas behind every snapshot so a white flash is impossible. */
+::view-transition {
+	background-color: #F6F1EA;
+}
+
+/* Disable smooth scrolling while the router swaps so scroll resets happen in frame 0. */
+html[data-astro-transition] {
+	scroll-behavior: auto !important;
+}
+
+/* Keep the floating glass navbar, mobile sticky bar, and mobile share button rock-solid. */
 html[data-astro-transition] [data-navbar] {
 	view-transition-name: site-header;
+	background-color: #FAF7F2;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
 }
 html[data-astro-transition] [data-booking-bar] {
 	view-transition-name: booking-bar;
@@ -17,13 +32,16 @@ html[data-astro-transition] [data-booking-bar] {
 html[data-astro-transition] [data-share] {
 	view-transition-name: share-button;
 }
+html[data-astro-transition] [data-reading-progress] {
+	opacity: 0 !important;
+}
+
 ::view-transition-group(site-header),
 ::view-transition-group(booking-bar),
 ::view-transition-group(share-button) {
-	z-index: 10;
+	z-index: 20;
 	animation: none;
 }
-/* Swapped in one frame, with no crossfade, so the bar never looks doubled. */
 ::view-transition-old(site-header),
 ::view-transition-old(booking-bar),
 ::view-transition-old(share-button) {
@@ -36,33 +54,77 @@ html[data-astro-transition] [data-share] {
 	animation: none;
 }
 
-/* The old page stays fully opaque under the new one while it fades in: no see-through dip in the
-   middle, no movement. */
-::view-transition-old(root) {
+/* Gliding active rose pill inside the floating navbar (named dynamically when both pages have one). */
+::view-transition-group(nav-active-pill) {
+	z-index: 21;
+	animation-duration: 380ms;
+	animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-image-pair(nav-active-pill) {
+	isolation: auto;
+	mix-blend-mode: multiply;
+}
+::view-transition-old(nav-active-pill) {
+	animation: none;
+	opacity: 0;
+}
+::view-transition-new(nav-active-pill) {
 	animation: none;
 }
-::view-transition-new(root) {
-	animation: vt-fade-in 0.32s ease both;
+
+/* --- Mode 1: Editorial Swap (top-level tabs — old text clears cleanly before new text rises) --- */
+html[data-vt-mode="editorial-swap"]::view-transition-old(root) {
+	animation: vt-editorial-out 150ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+html[data-vt-mode="editorial-swap"]::view-transition-new(root) {
+	animation: vt-editorial-in 300ms cubic-bezier(0.22, 1, 0.36, 1) 115ms both;
 }
 
-/* The flying photo: one frame that moves and resizes, with the photo cropped inside it like the
-   photos themselves (never stretched). Which snapshot shows when is set per flight by the script. */
+/* --- Mode 2: Drill-In (hub -> blog article, hub -> calculator) --- */
+html[data-vt-mode="drill-in"]::view-transition-old(root) {
+	animation: vt-recede-out 160ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+html[data-vt-mode="drill-in"]::view-transition-new(root) {
+	animation: vt-rise-in 340ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+/* --- Mode 3: Drill-Out (detail -> hub, browser Back) --- */
+html[data-vt-mode="drill-out"]::view-transition-old(root) {
+	animation: vt-drop-out 150ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+html[data-vt-mode="drill-out"]::view-transition-new(root) {
+	animation: vt-emerge-in 320ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
+}
+
+/* --- Default fallback if no mode attribute is set --- */
+::view-transition-old(root) {
+	animation: vt-editorial-out 150ms ease both;
+}
+::view-transition-new(root) {
+	animation: vt-editorial-in 300ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
+}
+
+/* --- Shared-Element Cover Photo Flight (blog card <-> article cover) --- */
 ::view-transition-group(vt-photo) {
-	z-index: 1;
-	animation-duration: 0.5s;
-	animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+	z-index: 12;
+	animation-duration: 460ms;
+	animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 ::view-transition-image-pair(vt-photo) {
 	overflow: hidden;
+	border-radius: var(--vt-photo-radius, 22px);
+	box-shadow: 0 28px 60px -24px rgba(28, 22, 21, 0.28);
 }
 ::view-transition-old(vt-photo),
 ::view-transition-new(vt-photo) {
 	height: 100%;
+	width: 100%;
 	object-fit: cover;
 	animation: none;
 	mix-blend-mode: normal;
 }
 
+/* --- Keyframes (100% compositor-only transform + opacity) --- */
 @keyframes vt-fade-in {
 	from {
 		opacity: 0;
@@ -73,6 +135,66 @@ html[data-astro-transition] [data-share] {
 		opacity: 0;
 	}
 }
+@keyframes vt-editorial-out {
+	from {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+	to {
+		opacity: 0;
+		transform: translateY(-6px) scale(0.996);
+	}
+}
+@keyframes vt-editorial-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes vt-recede-out {
+	from {
+		opacity: 1;
+		transform: scale(1);
+	}
+	to {
+		opacity: 0;
+		transform: scale(0.986);
+	}
+}
+@keyframes vt-rise-in {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes vt-drop-out {
+	from {
+		opacity: 1;
+		transform: translateY(0);
+	}
+	to {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
+@keyframes vt-emerge-in {
+	from {
+		opacity: 0;
+		transform: scale(0.99);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
 
 @media (prefers-reduced-motion: reduce) {
 	::view-transition-group(*),
@@ -80,12 +202,4 @@ html[data-astro-transition] [data-share] {
 	::view-transition-new(*) {
 		animation: none !important;
 	}
-}
-
-/* The floating menu is see-through with a blur; a snapshot has nothing behind it to blur, so it is
-   drawn solid while the page changes. */
-html[data-astro-transition] [data-navbar] {
-	background-color: #FAF7F2;
-	-webkit-backdrop-filter: none;
-	backdrop-filter: none;
 }

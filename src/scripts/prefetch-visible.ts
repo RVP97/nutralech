@@ -80,7 +80,7 @@ function mainImages(html: string, limit = 2): HTMLImageElement[] {
 					? html.slice(pictureStart, pictureEnd + "</picture>".length)
 					: html.slice(tagStart, tagEnd + 1);
 			const img = template.content.querySelector("img");
-			if (img) found.push(img);
+			if (img && img.getAttribute("aria-hidden") !== "true") found.push(img);
 		}
 		at = html.indexOf('fetchpriority="high"', at + 1);
 	}

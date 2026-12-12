@@ -1,46 +1,35 @@
 /**
- * Page changes as view transitions, on top of the ClientRouter (src/layouts/Layout.astro).
+ * World-class editorial View Transitions on top of Astro's ClientRouter (src/layouts/Layout.astro).
  *
- * Every page change is a plain cross-fade: the new page fades in over the old one, while the
- * header, the mobile booking bar and the share button stay perfectly still
- * (src/styles/view-transitions.css). Nothing slides or rises.
- *
- * When the link that was clicked belongs to a photo (a room card, a teaser), that photo grows into
- * the new page's main photo (its `fetchpriority="high"` hero); going back, the hero shrinks into
- * the card it came from. The rules that keep that flight clean:
- * - Only one picture is ever shown in the moving frame: the larger one (the hero), so two photos
- *   never show through each other. The small end swaps with a short dissolve while the frame is
- *   still (almost) where that photo is.
- * - Whatever sits on top of either photo (the hero's gradient and titles, a card's counter) gets its
- *   own layer above the flying photo: the old one fades out at once, the new one fades in as the
- *   photo lands, so nothing is hidden under the photo and pops in at the end.
- * - A photo flies only when most of it is in view (not under the fixed header or booking bar),
- *   and the landing photo is decoded before the transition starts.
- * - The new page is captured as it will look when it settles: centered carousels are centered
- *   and entrance animations of the hero text are skipped.
- *
- * Nothing here runs on the first page load, so it does not affect Lighthouse. Skipped for reduced
- * motion and in browsers without view transitions (the ClientRouter then swaps without animation).
+ * Key capabilities:
+ * 1. Directional spatial choreography (`data-vt-mode` on <html>):
+ *    - `drill-in`:       hub -> detail (/blog -> /blog/[slug], /herramientas -> /herramientas/calculadora-*)
+ *    - `drill-out`:      detail -> hub (browser Back OR explicit `data-vt-back` breadcrumbs)
+ *    - `editorial-swap`: top-level route transitions with serene editorial rise/settle
+ * 2. True shared-element cover photo flight (`vt-photo`):
+ *    - Explicitly targets `[data-vt-hero]` / `[data-vt-photo]` and NEVER decorative `aria-hidden`
+ *      background plaster walls (`hero-plaster-bg.webp`).
+ *    - Preserves continuous rounded corners (`border-radius: 22px`) & soft shadow across the entire flight.
+ *    - Works seamlessly in ALL three flows: /blog card -> article, article -> /blog card (Back or
+ *      "← Volver al blog"), and "Sigue leyendo" related card -> next article.
+ * 3. Gliding rose active navbar pill (`nav-active-pill`):
+ *    - Smoothly slides horizontally across the floating navbar whenever both routes highlight a tab.
+ * 4. Instantaneous scroll reset:
+ *    - Temporarily disables smooth scrolling during swap so Chrome never captures mid-scroll frames.
  */
 
 const PHOTO = "vt-photo";
-/** Photos smaller than this (icons, logos, thumbnails in a list) never fly. */
+const NAV_PILL = "nav-active-pill";
 const MIN_SIZE = 120;
-/** How much of a photo must be in view, not covered by the header or the booking bar, to fly. */
-const MIN_VISIBLE = 0.5;
-/** How long the page change may wait for the landing photo to decode before it starts anyway. */
-const LAND_WAIT_MS = 300;
-/** Timings (ms) shared with src/styles/view-transitions.css. */
-const FLIGHT_MS = 500;
-const DISSOLVE_MS = 150;
-const OVERLAY_IN_DELAY_MS = 300;
-const OVERLAY_IN_MS = 200;
-const OVERLAY_OUT_MS = 120;
-/** At most this many layers above a photo get their own fade. */
-const MAX_OVERLAYS = 6;
+const MIN_VISIBLE = 0.35;
+const LAND_WAIT_MS = 320;
+const FLIGHT_MS = 460;
+const DISSOLVE_MS = 140;
+const OVERLAY_IN_DELAY_MS = 240;
+const OVERLAY_IN_MS = 180;
+const OVERLAY_OUT_MS = 110;
+const MAX_OVERLAYS = 4;
 
-// Per-transition rules live in a constructed sheet: the ClientRouter replaces <html>'s attributes
-// and the <head> on each page change, but leaves adopted sheets alone.
 const sheet = new CSSStyleSheet();
 document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 
@@ -48,7 +37,55 @@ const reducedMotion = () =>
 	matchMedia("(prefers-reduced-motion: reduce)").matches;
 const animated = () => !!document.startViewTransition && !reducedMotion();
 
-/** The band of the viewport not covered by the fixed header and the fixed booking bar. */
+const cleanPath = (p: string) =>
+	p.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+
+/** Classify route depth so hub <-> detail navigation uses spatial drill-in / drill-out choreography. */
+function routeDepth(pathname: string): number {
+	const p = cleanPath(pathname);
+	if (p === "/") return 0;
+	const parts = p.split("/").filter(Boolean);
+	return parts.length; // /blog = 1, /blog/slug = 2, /herramientas/calculadora-x = 2
+}
+
+type TransitionMode = "drill-in" | "drill-out" | "editorial-swap";
+
+function classifyMode(
+	fromPath: string,
+	toPath: string,
+	direction: string,
+	source?: Element | null,
+): TransitionMode {
+	const from = cleanPath(fromPath);
+	const to = cleanPath(toPath);
+	const dFrom = routeDepth(from);
+	const dTo = routeDepth(to);
+
+	if (source instanceof HTMLElement && source.closest("[data-vt-back]")) {
+		return "drill-out";
+	}
+	if (direction === "back") {
+		if (dTo < dFrom) return "drill-out";
+		return "editorial-swap";
+	}
+	if (dTo > dFrom && (to.startsWith(`${from}/`) || dFrom === 1)) {
+		return "drill-in";
+	}
+	if (dTo < dFrom && from.startsWith(`${to}/`)) {
+		return "drill-out";
+	}
+	// Lateral article-to-article jump via "Sigue leyendo" card feels like drilling into the next story
+	if (
+		dFrom === 2 &&
+		dTo === 2 &&
+		from.startsWith("/blog/") &&
+		to.startsWith("/blog/")
+	) {
+		return "drill-in";
+	}
+	return "editorial-swap";
+}
+
 function clearBand(): { top: number; bottom: number } {
 	let top = 0;
 	let bottom = innerHeight;
@@ -57,7 +94,7 @@ function clearBand(): { top: number; bottom: number } {
 	)) {
 		const r = el.getBoundingClientRect();
 		if (!r.height || getComputedStyle(el).visibility === "hidden") continue;
-		if (r.top <= 24 && r.bottom < innerHeight / 2)
+		if (r.top <= 28 && r.bottom < innerHeight / 2)
 			top = Math.max(top, r.bottom);
 		else if (r.bottom >= innerHeight - 1 && r.top > innerHeight / 2)
 			bottom = Math.min(bottom, r.top);
@@ -65,8 +102,6 @@ function clearBand(): { top: number; bottom: number } {
 	return { top, bottom };
 }
 
-/** The part of the element actually seen: clipped by the viewport, the fixed header and booking
- * bar, and any ancestor that hides overflow (a carousel shows one slide of many). */
 function visibleArea(el: Element): number {
 	const r = el.getBoundingClientRect();
 	const band = clearBand();
@@ -96,95 +131,86 @@ const area = (el: Element) => {
 	return r.width * r.height;
 };
 
-/**
- * True when most of the photo is in view and it is big enough to be the point of the card. The
- * photo it leaves from must also be loaded; the one it lands on may still be decoding.
- */
+/** Rejects decorative backgrounds (`aria-hidden="true"` / `data-vt-ignore`), tiny icons, and off-screen photos. */
 function usable(img: HTMLImageElement, landing = false): boolean {
+	if (
+		img.getAttribute("aria-hidden") === "true" ||
+		img.hasAttribute("data-vt-ignore") ||
+		img.closest('[aria-hidden="true"], [data-vt-ignore]')
+	) {
+		return false;
+	}
 	if (!landing && (!img.complete || !img.naturalWidth)) return false;
 	const r = img.getBoundingClientRect();
 	if (r.width < MIN_SIZE || r.height < MIN_SIZE) return false;
 	if (
 		img.checkVisibility &&
 		!img.checkVisibility({ opacityProperty: true, visibilityProperty: true })
-	)
+	) {
 		return false;
-	return visibleArea(img) >= r.width * r.height * MIN_VISIBLE;
+	}
+	const minVis = landing && img.hasAttribute("data-vt-hero") ? 0.15 : MIN_VISIBLE;
+	return visibleArea(img) >= r.width * r.height * minVis;
 }
 
 const largest = (imgs: HTMLImageElement[]) =>
 	imgs.sort((a, b) => visibleArea(b) - visibleArea(a))[0];
 
-/** Internal page links in `el`, leaving out the "Check rates" buttons every card carries. */
-function pagePaths(el: Element): Set<string> {
-	const paths = new Set<string>();
-	for (const a of el.querySelectorAll<HTMLAnchorElement>("a[href]")) {
-		if (a.origin === location.origin && !a.hasAttribute("data-open-booking"))
-			paths.add(a.pathname);
-	}
-	return paths;
-}
-
-/**
- * The photo a link stands for: a photo inside the link, or the photo of the card around it. The card
- * is the largest ancestor (a few levels up at most) whose links all lead to the same page, or one
- * marked `data-vt-card`; `data-vt-card="none"` keeps a link's surroundings from flying.
- */
+/** Find the editorial photo owned by a clicked card link. */
 function photoFor(
 	link: HTMLAnchorElement,
 	landing = false,
 ): HTMLImageElement | undefined {
 	const ok = (img: HTMLImageElement) => usable(img, landing);
-	const own = [...link.querySelectorAll("img")].filter(ok);
-	if (own.length) return largest(own);
+	const explicit = [
+		...link.querySelectorAll<HTMLImageElement>("img[data-vt-photo]"),
+	].filter(ok);
+	if (explicit.length) return largest(explicit);
+
 	const marked = link.closest("[data-vt-card]");
 	if (marked) {
 		if (marked.getAttribute("data-vt-card") === "none") return;
-		return largest([...marked.querySelectorAll("img")].filter(ok));
+		const markedImgs = [
+			...marked.querySelectorAll<HTMLImageElement>(
+				"img[data-vt-photo], img",
+			),
+		].filter(ok);
+		if (markedImgs.length) return largest(markedImgs);
 	}
-	let found: HTMLImageElement | undefined;
-	let el: Element | null = link.parentElement;
-	for (let depth = 0; el && depth < 6; depth++, el = el.parentElement) {
-		if (el.matches("body, main, header, nav, footer, [data-navbar]")) break;
-		if (pagePaths(el).size > 1) break;
-		const imgs = [...el.querySelectorAll("img")].filter(ok);
-		if (imgs.length) found = largest(imgs);
-		if (el.matches("section")) break;
-	}
-	return found;
+
+	const own = [...link.querySelectorAll<HTMLImageElement>("img")].filter(ok);
+	if (own.length) return largest(own);
+	return undefined;
 }
 
-/** The page's main photo, if most of it is in view. */
+/** The destination page's explicit hero/cover image (never decorative plaster backgrounds!). */
 function hero(landing = false): HTMLImageElement | undefined {
-	const img = document.querySelector<HTMLImageElement>(
-		'img[fetchpriority="high"]',
+	const explicit = document.querySelector<HTMLImageElement>(
+		"img[data-vt-hero]",
 	);
-	return img && usable(img, landing) ? img : undefined;
+	if (explicit) return usable(explicit, landing) ? explicit : undefined;
+	return undefined;
 }
 
-/** The photo of a link on this page to `path` (going back: the card the visitor came from). */
+/** Locate the card photo on a hub page linking to `path` (for drill-out / Back return flight). */
 function photoLinkingTo(path: string): HTMLImageElement | undefined {
+	const target = cleanPath(path);
 	const photos: HTMLImageElement[] = [];
 	for (const a of document.querySelectorAll<HTMLAnchorElement>("a[href]")) {
-		if (a.origin !== location.origin || a.pathname !== path) continue;
+		if (a.origin !== location.origin || cleanPath(a.pathname) !== target)
+			continue;
 		const img = photoFor(a, true);
 		if (img) photos.push(img);
 	}
 	return photos.length ? largest(photos) : undefined;
 }
 
-/**
- * What is drawn on top of the photo: positioned elements that come after it (a gradient, a title,
- * a counter) inside the boxes that frame it (not much larger than the photo) and overlap it. They
- * get their own layer during the transition, so the flying photo never covers them.
- */
 function overlaysOf(img: HTMLImageElement): HTMLElement[] {
 	const r = img.getBoundingClientRect();
 	const found: HTMLElement[] = [];
 	let branch: Element = img;
-	for (let box = img.parentElement, depth = 0; box && depth < 8; depth++) {
+	for (let box = img.parentElement, depth = 0; box && depth < 6; depth++) {
 		if (box === document.body || box.matches("main, [data-navbar]")) break;
-		// Past the frame around the photo (a whole card or section): what is there is beside it.
 		const b = box.getBoundingClientRect();
 		if (b.width * b.height > r.width * r.height * 2) break;
 		for (const child of box.children) {
@@ -214,12 +240,6 @@ function overlaysOf(img: HTMLImageElement): HTMLElement[] {
 	return found.slice(0, MAX_OVERLAYS);
 }
 
-/**
- * Loads and decodes the landing photo before the old page is captured: a snapshot of a photo that
- * is not painted yet is empty. A hidden copy of the new page's <picture> picks the same file the
- * page will, and once decoded the page's own copy paints at once. Pages are prefetched with their
- * main photo (scripts/prefetch-visible), so this is usually instant.
- */
 async function warm(imgs: HTMLImageElement[]) {
 	const box = document.createElement("div");
 	box.style.cssText =
@@ -248,143 +268,201 @@ async function warm(imgs: HTMLImageElement[]) {
 	box.remove();
 }
 
-/** Elements named for the current transition, cleared when it ends. */
 let named: HTMLElement[] = [];
 function nameAs(el: HTMLElement, value: string) {
 	el.style.viewTransitionName = value;
 	named.push(el);
 }
 
-/** The photo of the page being left that flies, and how to find where it lands. */
 let flight:
 	| {
 			from: HTMLImageElement;
+			fromSrc: string;
 			fromArea: number;
 			land: () => HTMLImageElement | undefined;
 	  }
 	| undefined;
 
+let pillFlight = false;
+
 function clear() {
 	for (const el of named) el.style.viewTransitionName = "";
 	named = [];
 	flight = undefined;
+	pillFlight = false;
+	document.documentElement.removeAttribute("data-vt-mode");
+	document.documentElement.style.removeProperty("scroll-behavior");
 	sheet.replaceSync("");
+}
+
+function visibleNavPill(doc: Document = document): HTMLElement | null {
+	const pill = doc.querySelector<HTMLElement>("[data-nav-pill]");
+	if (!pill) return null;
+	if (doc === document) {
+		const r = pill.getBoundingClientRect();
+		if (!r.width || !r.height) return null;
+	}
+	return pill;
 }
 
 document.addEventListener("astro:before-preparation", (e) => {
 	clear();
 	if (!animated()) return;
-	if (e.to.pathname === e.from.pathname) return;
+	if (cleanPath(e.to.pathname) === cleanPath(e.from.pathname)) return;
 
-	const fromPath = e.from.pathname;
+	const fromPath = cleanPath(e.from.pathname);
+	const toPath = cleanPath(e.to.pathname);
+	const mode = classifyMode(fromPath, toPath, e.direction, e.sourceElement);
+	document.documentElement.dataset.vtMode = mode;
+
 	let from: HTMLImageElement | undefined;
 	let land: () => HTMLImageElement | undefined = () => undefined;
-	if (e.direction === "back") {
-		// Back to a list: this page's hero shrinks into the card that led here.
+
+	if (mode === "drill-out") {
 		from = hero();
 		land = () => photoLinkingTo(fromPath);
 	} else if (e.sourceElement instanceof HTMLAnchorElement) {
-		// Forward from a card: its photo grows into the new page's hero.
 		from = photoFor(e.sourceElement);
-		land = () => hero(true);
+		if (from) land = () => hero(true);
 	}
-	if (!from) return;
-	flight = { from, fromArea: area(from), land };
+
+	const oldPill = visibleNavPill(document);
 
 	const load = e.loader;
 	e.loader = async () => {
 		await load();
 		const doc = e.newDocument;
-		if (!flight || !doc || e.signal.aborted) return;
-		// The photos it may land on: the new page's hero, or (going back) the cards linking here.
+		if (!doc || e.signal.aborted) return;
+
+		// Glide the navbar active rose pill smoothly ONLY when both pages highlight a desktop nav tab
+		const newPill = visibleNavPill(doc);
+		if (oldPill && newPill) {
+			pillFlight = true;
+			nameAs(oldPill, NAV_PILL);
+		}
+
+		if (!from) return;
+		flight = {
+			from,
+			fromSrc: from.currentSrc || from.src,
+			fromArea: area(from),
+			land,
+		};
+
 		const targets =
-			e.direction === "back"
+			mode === "drill-out"
 				? [...doc.querySelectorAll<HTMLAnchorElement>("a[href]")]
-						.filter((a) => new URL(a.href, e.to).pathname === fromPath)
+						.filter(
+							(a) =>
+								cleanPath(new URL(a.href, e.to).pathname) ===
+								fromPath,
+						)
 						.flatMap((a) => [
 							...(
-								a.closest("[data-vt-card]") ??
-								a.parentElement?.parentElement ??
-								a
-							).querySelectorAll("img"),
+								a.closest("[data-vt-card]") ?? a
+							).querySelectorAll<HTMLImageElement>(
+								"img[data-vt-photo], img",
+							),
 						])
 						.slice(0, 4)
 				: [
 						...doc.querySelectorAll<HTMLImageElement>(
-							'img[fetchpriority="high"]',
+							"img[data-vt-hero]",
 						),
 					].slice(0, 1);
-		// Lazy photos on the page being returned to would not load in time to be captured.
+
 		for (const img of targets) img.loading = "eager";
 		await warm(targets);
 		if (!flight || e.signal.aborted) return;
-		// Named last, right before the old page is captured.
+
 		nameAs(flight.from, PHOTO);
-		for (const [i, el] of overlaysOf(flight.from).entries())
+		for (const [i, el] of overlaysOf(flight.from).entries()) {
 			nameAs(el, `vt-out-${i}`);
+		}
 	};
 });
 
 document.addEventListener("astro:before-swap", (e) => {
 	if (!animated()) return;
-	e.viewTransition.finished.finally(clear);
+	// Force instant scroll-reset before Chrome captures the incoming snapshot
+	document.documentElement.style.scrollBehavior = "auto";
+	// Preserve data-vt-mode on the incoming <html> element so CSS selectors apply cleanly
+	const mode = document.documentElement.dataset.vtMode;
+	if (mode && e.newDocument?.documentElement) {
+		e.newDocument.documentElement.dataset.vtMode = mode;
+	}
+	e.viewTransition?.finished.finally(clear);
 });
 
-// The new page is in place and scrolled (to the top, or back to where it was), but not yet
-// captured: settle it, then find where the photo lands.
 document.addEventListener("astro:after-swap", () => {
 	if (!animated()) return;
 	settle();
+
+	if (pillFlight) {
+		const nextPill = visibleNavPill(document);
+		if (nextPill) nameAs(nextPill, NAV_PILL);
+	}
+
 	if (!flight) return;
 	const next = flight.land();
 	const rules: string[] = [];
 	const leaving = named.filter((el) =>
 		el.style.viewTransitionName.startsWith("vt-out-"),
 	).length;
+
 	for (let i = 0; i < leaving; i++) {
 		rules.push(
-			`::view-transition-group(vt-out-${i}){z-index:2;animation:none}`,
+			`::view-transition-group(vt-out-${i}){z-index:13;animation:none}`,
 			`::view-transition-old(vt-out-${i}){animation:vt-fade-out ${OVERLAY_OUT_MS}ms ease both}`,
 		);
 	}
+
 	if (next) {
 		nameAs(next, PHOTO);
 		overlaysOf(next).forEach((el, i) => {
 			nameAs(el, `vt-in-${i}`);
 			rules.push(
-				`::view-transition-group(vt-in-${i}){z-index:2;animation:none}`,
+				`::view-transition-group(vt-in-${i}){z-index:13;animation:none}`,
 				`::view-transition-new(vt-in-${i}){animation:vt-fade-in ${OVERLAY_IN_MS}ms ease ${OVERLAY_IN_DELAY_MS}ms both}`,
 			);
 		});
-		// The larger picture fills the frame for the whole flight; the smaller one dissolves into
-		// it (or out of it) at its own end, while the frame is still about where it is.
-		const delay = area(next) >= flight.fromArea ? 0 : FLIGHT_MS - DISSOLVE_MS;
-		rules.push(
-			`::view-transition-new(${PHOTO}){animation:vt-fade-in ${DISSOLVE_MS}ms linear ${delay}ms both}`,
-		);
+
+		const sameImage =
+			(next.currentSrc || next.src) &&
+			(next.currentSrc || next.src) === flight.fromSrc;
+		if (sameImage) {
+			// Exact same high-res editorial image: zero crossfade ghosting — single solid photographic glide!
+			rules.push(
+				`::view-transition-old(${PHOTO}){opacity:0;animation:none}`,
+				`::view-transition-new(${PHOTO}){opacity:1;animation:none}`,
+			);
+		} else {
+			const delay =
+				area(next) >= flight.fromArea ? 0 : FLIGHT_MS - DISSOLVE_MS;
+			rules.push(
+				`::view-transition-new(${PHOTO}){animation:vt-fade-in ${DISSOLVE_MS}ms linear ${delay}ms both}`,
+			);
+		}
 	} else {
-		// Nowhere to land in view: the photo fades out with the page it was on.
 		rules.push(
 			`::view-transition-group(${PHOTO}){animation:none}`,
 			`::view-transition-old(${PHOTO}){animation:vt-fade-out 180ms ease both}`,
 		);
 	}
+
 	sheet.replaceSync(rules.join(""));
 });
 
-/**
- * Puts the new page in the state it settles in before it is captured, so nothing moves once it
- * shows: centered carousels are centered now (scripts/carousel does it again on page load),
- * entrance animations of text are skipped (the page fade is the entrance), and elements that
- * reveal on scroll and are already in view show at once.
- */
 function settle() {
 	const preCenter = (
 		window as Window & { __carouselPreCenter?: (root: HTMLElement) => void }
 	).__carouselPreCenter;
-	if (preCenter)
-		for (const c of document.querySelectorAll<HTMLElement>("[data-carousel]"))
+	if (preCenter) {
+		for (const c of document.querySelectorAll<HTMLElement>(
+			"[data-carousel]",
+		))
 			preCenter(c);
+	}
 	for (const el of document.querySelectorAll<HTMLElement>(".motion-enter"))
 		el.style.animation = "none";
 	for (const el of document.querySelectorAll<HTMLElement>(".motion-inview")) {

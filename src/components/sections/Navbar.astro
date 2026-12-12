@@ -20,7 +20,7 @@ const links = [
 	{ label: "Contacto", href: "/contacto" },
 ];
 
-const pathname = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+const pathname = Astro.url.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "").replace(/\/$/, "") || "/";
 const isActive = (href: string) => {
 	if (href.includes("#")) return false;
 	if (href === "/") return pathname === "/";
@@ -49,20 +49,30 @@ const isActive = (href: string) => {
 
 			<div class="hidden lg:flex items-center gap-0.5">
 				{
-					links.map((link) => (
-						<a
-							href={link.href}
-							aria-current={isActive(link.href) ? "page" : undefined}
-							class:list={[
-								"whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition-colors duration-150",
-								isActive(link.href)
-									? "bg-[#DA5F6F]/10 font-medium text-[#A63A49]"
-									: "text-[oklch(40%_0.005_12)] hover:text-[oklch(22%_0.005_12)]",
-							]}
-						>
-							{link.label}
-						</a>
-					))
+					links.map((link) => {
+						const active = isActive(link.href);
+						return (
+							<a
+								href={link.href}
+								aria-current={active ? "page" : undefined}
+								class:list={[
+									"relative whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition-colors duration-150",
+									active
+										? "font-medium text-[#A63A49]"
+										: "text-[#574E4A] hover:text-[#1C1615]",
+								]}
+							>
+								{active && (
+									<span
+										aria-hidden="true"
+										data-nav-pill
+										class="pointer-events-none absolute inset-0 rounded-full bg-[#C54B5B]/12"
+									></span>
+								)}
+								<span class="relative z-10">{link.label}</span>
+							</a>
+						);
+					})
 				}
 			</div>
 
